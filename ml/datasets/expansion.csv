@@ -1,0 +1,911 @@
+text,label,language,family,split
+"please put in a request to see somebody",book_appointment,English,v2/book_appointment/0,train
+"could you give me a time to come for a checkup",book_appointment,English,v2/book_appointment/0,train
+"I want to make my own booking",book_appointment,English,v2/book_appointment/0,train
+"help me set a date with a physician",book_appointment,English,v2/book_appointment/0,train
+"I'd like to get on the appointment list",book_appointment,English,v2/book_appointment/0,train
+"reserve the afternoon for a dental visit",book_appointment,English,v2/book_appointment/1,train
+"could you set me up for a cleaning",book_appointment,English,v2/book_appointment/1,train
+"I want an appointment for a filling",book_appointment,English,v2/book_appointment/1,train
+"book a dental check for Saturday",book_appointment,English,v2/book_appointment/1,train
+"put me down to have my teeth looked at",book_appointment,English,v2/book_appointment/1,train
+"my GP referred me and I need to book in",book_appointment,English,v2/book_appointment/2,train
+"can I arrange a specialist visit with a referral",book_appointment,English,v2/book_appointment/2,train
+"I'm calling to make the consultation they suggested",book_appointment,English,v2/book_appointment/2,train
+"I have the referral now please schedule me",book_appointment,English,v2/book_appointment/2,train
+"the hospital asked me to arrange a follow up here",book_appointment,English,v2/book_appointment/2,train
+"one booking for each of my girls please",book_appointment,English,v2/book_appointment/3,train
+"can you get my parents two appointments together",book_appointment,English,v2/book_appointment/3,train
+"I need two consecutive slots for the family",book_appointment,English,v2/book_appointment/3,train
+"add a separate visit for my wife too",book_appointment,English,v2/book_appointment/3,train
+"we both want to book on the same date",book_appointment,English,v2/book_appointment/3,train
+"yes reserve the earlier time for me",book_appointment,English,v2/book_appointment/4,train
+"I'll go ahead with the appointment you offered",book_appointment,English,v2/book_appointment/4,train
+"that one at eleven works book it",book_appointment,English,v2/book_appointment/4,train
+"put me in the slot after lunch please",book_appointment,English,v2/book_appointment/4,train
+"save me the last appointment of the day",book_appointment,English,v2/book_appointment/4,train
+"book a routine physical before I travel",book_appointment,English,v2/book_appointment/5,train
+"I'd like to fix a date for my yearly exam",book_appointment,English,v2/book_appointment/5,train
+"I need to schedule my annual review",book_appointment,English,v2/book_appointment/5,train
+"sign me up for a regular check up",book_appointment,English,v2/book_appointment/5,train
+"plan a wellness visit for this month",book_appointment,English,v2/book_appointment/5,train
+"want to book with a lady doctor",book_appointment,English,v2/book_appointment/6,train
+"please get me a consultation in general medicine",book_appointment,English,v2/book_appointment/6,train
+"let's schedule with Dr Siddiqui",book_appointment,English,v2/book_appointment/6,train
+"make an appointment in cardiology on my behalf",book_appointment,English,v2/book_appointment/6,train
+"can I get a skin check booked",book_appointment,English,v2/book_appointment/6,train
+"need a new appoint meant for a patient",book_appointment,English,v2/book_appointment/7,train
+"wanna book erm for next weekend",book_appointment,English,v2/book_appointment/7,train
+"please could you uh make a booking for Ali",book_appointment,English,v2/book_appointment/7,train
+"can I schedule an app ointment please",book_appointment,English,v2/book_appointment/7,train
+"one doc visit book it for me",book_appointment,English,v2/book_appointment/7,train
+"add me to today's waiting list for a visit",book_appointment,English,v2/book_appointment/8,train
+"I haven't booked yet please do it now",book_appointment,English,v2/book_appointment/8,train
+"make a fresh appointment after my discharge",book_appointment,English,v2/book_appointment/8,train
+"you can schedule me for any free day",book_appointment,English,v2/book_appointment/8,train
+"I need a confirmed slot before the end of the week",book_appointment,English,v2/book_appointment/8,train
+"mujhe naye doctor se appointment chahiye",book_appointment,Roman Urdu or mixed,v2/book_appointment/9,train
+"meri beti ka check up book karna hai",book_appointment,Roman Urdu or mixed,v2/book_appointment/9,train
+"doctor se mulaqat ka waqt likh lein",book_appointment,Roman Urdu or mixed,v2/book_appointment/9,train
+"aaj shaam ki booking laga dein",book_appointment,Roman Urdu or mixed,v2/book_appointment/9,train
+"main apna naam likhwana chahta hoon",book_appointment,Roman Urdu or mixed,v2/book_appointment/9,train
+"kal subah ke liye number lagwana hai",book_appointment,Roman Urdu or mixed,v2/book_appointment/10,train
+"ammi ko dikhana hai time de dain",book_appointment,Roman Urdu or mixed,v2/book_appointment/10,train
+"pehli dafa aa raha hun appointment rakh dein",book_appointment,Roman Urdu or mixed,v2/book_appointment/10,train
+"meri taraf se slot reserve kar lo",book_appointment,Roman Urdu or mixed,v2/book_appointment/10,train
+"monday ko doctor ka time lena tha",book_appointment,Roman Urdu or mixed,v2/book_appointment/10,train
+"danton ka checkup karwana hai booking kar dein",book_appointment,Roman Urdu or mixed,v2/book_appointment/11,train
+"bachay ke liye parchi katwa dein",book_appointment,Roman Urdu or mixed,v2/book_appointment/11,train
+"heart specialist se milna hai appointment dein",book_appointment,Roman Urdu or mixed,v2/book_appointment/11,train
+"mujhay skin doctor ko dikhana tha",book_appointment,Roman Urdu or mixed,v2/book_appointment/11,train
+"agla token mere naam kar dijiye",book_appointment,Roman Urdu or mixed,v2/book_appointment/11,train
+"my sister's expecting us to book a clinic visit for her",book_appointment,English,v2/book_appointment/val,validation
+"I'd like to secure a Saturday consultation if I can",book_appointment,English,v2/book_appointment/val,validation
+"line me up for a check up once the holidays end",book_appointment,English,v2/book_appointment/val,validation
+"meri taraf se kisi physician ka number laga dena",book_appointment,Roman Urdu or mixed,v2/book_appointment/val,validation
+"mujhe shaam ka appointment mil jaye please",book_appointment,Roman Urdu or mixed,v2/book_appointment/val,validation
+"take my appointment out of your system",cancel_appointment,English,v2/cancel_appointment/0,train
+"please strike my visit from the calendar",cancel_appointment,English,v2/cancel_appointment/0,train
+"can you remove the slot held for me",cancel_appointment,English,v2/cancel_appointment/0,train
+"clear the booking under my number",cancel_appointment,English,v2/cancel_appointment/0,train
+"drop the reservation against my name",cancel_appointment,English,v2/cancel_appointment/0,train
+"cancel both of my visits",cancel_appointment,English,v2/cancel_appointment/1,train
+"please keep one slot and cancel the duplicate",cancel_appointment,English,v2/cancel_appointment/1,train
+"the second booking was a mistake remove it",cancel_appointment,English,v2/cancel_appointment/1,train
+"I booked twice please cancel one",cancel_appointment,English,v2/cancel_appointment/1,train
+"cancel only the appointment in the morning",cancel_appointment,English,v2/cancel_appointment/1,train
+"something came up I have to cancel today",cancel_appointment,English,v2/cancel_appointment/2,train
+"I've got work and won't make my checkup",cancel_appointment,English,v2/cancel_appointment/2,train
+"my car broke down cancel the consultation",cancel_appointment,English,v2/cancel_appointment/2,train
+"I can't attend because I'm travelling",cancel_appointment,English,v2/cancel_appointment/2,train
+"I have an exam please call off my visit",cancel_appointment,English,v2/cancel_appointment/2,train
+"I booked somewhere else so cancel here",cancel_appointment,English,v2/cancel_appointment/3,train
+"I won't be needing that time after all",cancel_appointment,English,v2/cancel_appointment/3,train
+"we saw someone yesterday drop our appointment",cancel_appointment,English,v2/cancel_appointment/3,train
+"the consultation is no longer needed",cancel_appointment,English,v2/cancel_appointment/3,train
+"I am feeling better and want to cancel",cancel_appointment,English,v2/cancel_appointment/3,train
+"let another patient have my time",cancel_appointment,English,v2/cancel_appointment/4,train
+"open my slot back up to others",cancel_appointment,English,v2/cancel_appointment/4,train
+"give that space to the next caller",cancel_appointment,English,v2/cancel_appointment/4,train
+"please let my appointment go",cancel_appointment,English,v2/cancel_appointment/4,train
+"I want to release the reservation",cancel_appointment,English,v2/cancel_appointment/4,train
+"am I too late to cancel this visit",cancel_appointment,English,v2/cancel_appointment/5,train
+"what's the process to cancel a reservation",cancel_appointment,English,v2/cancel_appointment/5,train
+"can I get this appointment cancelled over the phone",cancel_appointment,English,v2/cancel_appointment/5,train
+"please help me with my cancellation request",cancel_appointment,English,v2/cancel_appointment/5,train
+"could you cancel without rebooking",cancel_appointment,English,v2/cancel_appointment/5,train
+"my father can't make his appointment cancel it",cancel_appointment,English,v2/cancel_appointment/6,train
+"take my little boy off the list",cancel_appointment,English,v2/cancel_appointment/6,train
+"we won't bring Mum for her review",cancel_appointment,English,v2/cancel_appointment/6,train
+"my wife's visit should be cancelled",cancel_appointment,English,v2/cancel_appointment/6,train
+"cancel the family booking under Tariq",cancel_appointment,English,v2/cancel_appointment/6,train
+"need to can sell a booking",cancel_appointment,English,v2/cancel_appointment/7,train
+"cancel my uh nine thirty",cancel_appointment,English,v2/cancel_appointment/7,train
+"I wanna cancel not change it",cancel_appointment,English,v2/cancel_appointment/7,train
+"scratch that appt with the skin doc",cancel_appointment,English,v2/cancel_appointment/7,train
+"cancell today's appoint ment",cancel_appointment,English,v2/cancel_appointment/7,train
+"don't move it just remove it",cancel_appointment,English,v2/cancel_appointment/8,train
+"I wish to withdraw from tomorrow's clinic",cancel_appointment,English,v2/cancel_appointment/8,train
+"cancel reference four seven two",cancel_appointment,English,v2/cancel_appointment/8,train
+"please mark me as not coming",cancel_appointment,English,v2/cancel_appointment/8,train
+"tell the dentist I'm cancelling my time",cancel_appointment,English,v2/cancel_appointment/8,train
+"aaj ka appointment cancel kar dein",cancel_appointment,Roman Urdu or mixed,v2/cancel_appointment/9,train
+"mujhe nahi aana naam nikaal dein",cancel_appointment,Roman Urdu or mixed,v2/cancel_appointment/9,train
+"mera token wapas le lein",cancel_appointment,Roman Urdu or mixed,v2/cancel_appointment/9,train
+"kal ki booking hata dain",cancel_appointment,Roman Urdu or mixed,v2/cancel_appointment/9,train
+"parchi cancel ho sakti hai",cancel_appointment,Roman Urdu or mixed,v2/cancel_appointment/9,train
+"main shehar se bahar hun time cancel karo",cancel_appointment,Roman Urdu or mixed,v2/cancel_appointment/10,train
+"checkup nahi karwana booking khatam kar dein",cancel_appointment,Roman Urdu or mixed,v2/cancel_appointment/10,train
+"dono appointments mansookh karni hain",cancel_appointment,Roman Urdu or mixed,v2/cancel_appointment/10,train
+"doctor ka waqt chhorna hai",cancel_appointment,Roman Urdu or mixed,v2/cancel_appointment/10,train
+"ab zarurat nahi hai naam kaat dein",cancel_appointment,Roman Urdu or mixed,v2/cancel_appointment/10,train
+"bachay ki appointment cancel karni thi",cancel_appointment,Roman Urdu or mixed,v2/cancel_appointment/11,train
+"abu ki booking hata dejiye",cancel_appointment,Roman Urdu or mixed,v2/cancel_appointment/11,train
+"mera number list se nikal dein",cancel_appointment,Roman Urdu or mixed,v2/cancel_appointment/11,train
+"hum nahi aa rahe slot kisi aur ko de do",cancel_appointment,Roman Urdu or mixed,v2/cancel_appointment/11,train
+"jo time liya tha usko cancel karna hai",cancel_appointment,Roman Urdu or mixed,v2/cancel_appointment/11,train
+"could you void the appointment I just made",cancel_appointment,English,v2/cancel_appointment/val,validation
+"those plans fell through cancel the slot please",cancel_appointment,English,v2/cancel_appointment/val,validation
+"please take that checkup off the books",cancel_appointment,English,v2/cancel_appointment/val,validation
+"jo kal ka appointment banaya tha rehne dein",cancel_appointment,Roman Urdu or mixed,v2/cancel_appointment/val,validation
+"main apni booking cancel karwana chahta hun",cancel_appointment,Roman Urdu or mixed,v2/cancel_appointment/val,validation
+"my booking needs a different time",reschedule_appointment,English,v2/reschedule_appointment/0,train
+"I called to rearrange an appointment",reschedule_appointment,English,v2/reschedule_appointment/0,train
+"change the day on my reservation",reschedule_appointment,English,v2/reschedule_appointment/0,train
+"can we revise the time we agreed",reschedule_appointment,English,v2/reschedule_appointment/0,train
+"I have a visit scheduled and want it moved",reschedule_appointment,English,v2/reschedule_appointment/0,train
+"I want to switch slots with my sister",reschedule_appointment,English,v2/reschedule_appointment/1,train
+"can you exchange my appointment with another one",reschedule_appointment,English,v2/reschedule_appointment/1,train
+"move the two bookings further apart",reschedule_appointment,English,v2/reschedule_appointment/1,train
+"could my children be rescheduled together",reschedule_appointment,English,v2/reschedule_appointment/1,train
+"can we swap the family visits around",reschedule_appointment,English,v2/reschedule_appointment/1,train
+"shift my Friday booking to after prayers",reschedule_appointment,English,v2/reschedule_appointment/2,train
+"I need the appointment after school instead",reschedule_appointment,English,v2/reschedule_appointment/2,train
+"move my time to my lunch break",reschedule_appointment,English,v2/reschedule_appointment/2,train
+"I now need an evening appointment instead of morning",reschedule_appointment,English,v2/reschedule_appointment/2,train
+"can you push it past office hours",reschedule_appointment,English,v2/reschedule_appointment/2,train
+"can you put off the follow up for two weeks",reschedule_appointment,English,v2/reschedule_appointment/3,train
+"defer my appointment to next month",reschedule_appointment,English,v2/reschedule_appointment/3,train
+"please postpone it until after Eid",reschedule_appointment,English,v2/reschedule_appointment/3,train
+"delay the dental visit until I'm back",reschedule_appointment,English,v2/reschedule_appointment/3,train
+"move that consultation a few days later",reschedule_appointment,English,v2/reschedule_appointment/3,train
+"can I take an earlier cancellation instead",reschedule_appointment,English,v2/reschedule_appointment/4,train
+"pull my slot forward to this week",reschedule_appointment,English,v2/reschedule_appointment/4,train
+"advance my consultation by an hour",reschedule_appointment,English,v2/reschedule_appointment/4,train
+"change to the earliest time in the morning",reschedule_appointment,English,v2/reschedule_appointment/4,train
+"can I move up from next month to this one",reschedule_appointment,English,v2/reschedule_appointment/4,train
+"got the time wrong need to switch",reschedule_appointment,English,v2/reschedule_appointment/5,train
+"the date on my booking isn't right please change it",reschedule_appointment,English,v2/reschedule_appointment/5,train
+"I selected Tuesday by accident can you move me",reschedule_appointment,English,v2/reschedule_appointment/5,train
+"please fix my appointment date",reschedule_appointment,English,v2/reschedule_appointment/5,train
+"can the desk correct my scheduled time",reschedule_appointment,English,v2/reschedule_appointment/5,train
+"change the slot but keep my booking active",reschedule_appointment,English,v2/reschedule_appointment/6,train
+"don't cancel just move the visit",reschedule_appointment,English,v2/reschedule_appointment/6,train
+"same appointment on another day please",reschedule_appointment,English,v2/reschedule_appointment/6,train
+"transfer my current booking to a new time",reschedule_appointment,English,v2/reschedule_appointment/6,train
+"can I retain the doctor and shift the date",reschedule_appointment,English,v2/reschedule_appointment/6,train
+"reskedule the visit with Malik",reschedule_appointment,English,v2/reschedule_appointment/7,train
+"re shedule my booking",reschedule_appointment,English,v2/reschedule_appointment/7,train
+"can you uh shift it over to Thursday",reschedule_appointment,English,v2/reschedule_appointment/7,train
+"move me from nine AM to noon",reschedule_appointment,English,v2/reschedule_appointment/7,train
+"I need a time change for my appoint mint",reschedule_appointment,English,v2/reschedule_appointment/7,train
+"our transport fell through could we rearrange",reschedule_appointment,English,v2/reschedule_appointment/8,train
+"I can't come then can I come at four",reschedule_appointment,English,v2/reschedule_appointment/8,train
+"we're stuck in traffic could you push the time back",reschedule_appointment,English,v2/reschedule_appointment/8,train
+"I missed my appointment arrange it again",reschedule_appointment,English,v2/reschedule_appointment/8,train
+"flight got delayed need to rebook",reschedule_appointment,English,v2/reschedule_appointment/8,train
+"mera appointment doosray din kar dein",reschedule_appointment,Roman Urdu or mixed,v2/reschedule_appointment/9,train
+"pehle se booking hai date badalni hai",reschedule_appointment,Roman Urdu or mixed,v2/reschedule_appointment/9,train
+"aaj se kal shift kar dain",reschedule_appointment,Roman Urdu or mixed,v2/reschedule_appointment/9,train
+"mera time subah ki bajaye shaam rakh dein",reschedule_appointment,Roman Urdu or mixed,v2/reschedule_appointment/9,train
+"kya main appointment ka din tabdeel kar sakta hun",reschedule_appointment,Roman Urdu or mixed,v2/reschedule_appointment/9,train
+"slot aagay peechay ho sakta hai",reschedule_appointment,Roman Urdu or mixed,v2/reschedule_appointment/10,train
+"appointment ko ek hafta late kar dein",reschedule_appointment,Roman Urdu or mixed,v2/reschedule_appointment/10,train
+"mera checkup agle mahine karwa dein",reschedule_appointment,Roman Urdu or mixed,v2/reschedule_appointment/10,train
+"parson ka time tha ab monday kar dain",reschedule_appointment,Roman Urdu or mixed,v2/reschedule_appointment/10,train
+"doctor ka time reschedule karwana hai",reschedule_appointment,Roman Urdu or mixed,v2/reschedule_appointment/10,train
+"mujhe jaldi ka waqt chahiye booking badal dein",reschedule_appointment,Roman Urdu or mixed,v2/reschedule_appointment/11,train
+"timing change ho sakti hai kya",reschedule_appointment,Roman Urdu or mixed,v2/reschedule_appointment/11,train
+"ammi ka appointment aagey karna tha",reschedule_appointment,Roman Urdu or mixed,v2/reschedule_appointment/11,train
+"kal nahi aa sakta naya time de dein",reschedule_appointment,Roman Urdu or mixed,v2/reschedule_appointment/11,train
+"date wohi rakhain sirf waqt badal dain",reschedule_appointment,Roman Urdu or mixed,v2/reschedule_appointment/11,train
+"could I move the same visit to your other shift",reschedule_appointment,English,v2/reschedule_appointment/val,validation
+"I'd like to adjust the appointment by half an hour",reschedule_appointment,English,v2/reschedule_appointment/val,validation
+"the visit is on a school day change it please",reschedule_appointment,English,v2/reschedule_appointment/val,validation
+"waqt ki tabdeeli ke liye call ki hai",reschedule_appointment,Roman Urdu or mixed,v2/reschedule_appointment/val,validation
+"booking aik din pehle kar sakte ho",reschedule_appointment,Roman Urdu or mixed,v2/reschedule_appointment/val,validation
+"could you check for vacant times with Malik",doctor_availability,English,v2/doctor_availability/0,train
+"does Dr Omar have a slot after four",doctor_availability,English,v2/doctor_availability/0,train
+"when can I find Dr Shah in clinic",doctor_availability,English,v2/doctor_availability/0,train
+"is Dr Siddiqui taking patients today",doctor_availability,English,v2/doctor_availability/0,train
+"will Dr Sana be in on Tuesday",doctor_availability,English,v2/doctor_availability/0,train
+"is there space for one more patient",doctor_availability,English,v2/doctor_availability/1,train
+"any slots left for this afternoon",doctor_availability,English,v2/doctor_availability/1,train
+"what times are still unbooked",doctor_availability,English,v2/doctor_availability/1,train
+"how many appointments are open tomorrow",doctor_availability,English,v2/doctor_availability/1,train
+"has everything been taken already",doctor_availability,English,v2/doctor_availability/1,train
+"how far out is the doctor booked",doctor_availability,English,v2/doctor_availability/2,train
+"when is the next available visit",doctor_availability,English,v2/doctor_availability/2,train
+"which appointment could I have soonest",doctor_availability,English,v2/doctor_availability/2,train
+"what is the waiting time to see a consultant",doctor_availability,English,v2/doctor_availability/2,train
+"is there an earlier opening with her",doctor_availability,English,v2/doctor_availability/2,train
+"what is the cardiologist's weekly rota",doctor_availability,English,v2/doctor_availability/3,train
+"tell me the paediatrician's working hours",doctor_availability,English,v2/doctor_availability/3,train
+"which days does the eye doctor consult",doctor_availability,English,v2/doctor_availability/3,train
+"when is the dental surgeon on shift",doctor_availability,English,v2/doctor_availability/3,train
+"is the dermatologist there on alternate days",doctor_availability,English,v2/doctor_availability/3,train
+"is any consultant seeing walk ins at the moment",doctor_availability,English,v2/doctor_availability/4,train
+"can someone see me this morning",doctor_availability,English,v2/doctor_availability/4,train
+"is there a doctor on call tonight",doctor_availability,English,v2/doctor_availability/4,train
+"who has a free time around noon",doctor_availability,English,v2/doctor_availability/4,train
+"are there any doctors available right away",doctor_availability,English,v2/doctor_availability/4,train
+"is there a slot before school tomorrow",doctor_availability,English,v2/doctor_availability/5,train
+"can you check availability after office hours",doctor_availability,English,v2/doctor_availability/5,train
+"does the dentist have time on the weekend",doctor_availability,English,v2/doctor_availability/5,train
+"any chance of a Saturday opening",doctor_availability,English,v2/doctor_availability/5,train
+"can a physician see me before lunch",doctor_availability,English,v2/doctor_availability/5,train
+"has a slot opened up from the waiting list",doctor_availability,English,v2/doctor_availability/6,train
+"did anybody cancel with Dr Farooq for today",doctor_availability,English,v2/doctor_availability/6,train
+"any last minute openings in skin clinic",doctor_availability,English,v2/doctor_availability/6,train
+"has a time become free yet",doctor_availability,English,v2/doctor_availability/6,train
+"is the next appointment still available",doctor_availability,English,v2/doctor_availability/6,train
+"is the surgeon off on leave next week",doctor_availability,English,v2/doctor_availability/7,train
+"when does my doctor get back from holiday",doctor_availability,English,v2/doctor_availability/7,train
+"is Dr Ali away or in practice this month",doctor_availability,English,v2/doctor_availability/7,train
+"has the consultant resumed seeing patients",doctor_availability,English,v2/doctor_availability/7,train
+"is there a substitute doctor in today",doctor_availability,English,v2/doctor_availability/7,train
+"avail able times with the doc",doctor_availability,English,v2/doctor_availability/8,train
+"is the doctor free at uh one fifteen",doctor_availability,English,v2/doctor_availability/8,train
+"doctor a veil ability please",doctor_availability,English,v2/doctor_availability/8,train
+"any open appointments for tomorrow morning",doctor_availability,English,v2/doctor_availability/8,train
+"which time slots have you got",doctor_availability,English,v2/doctor_availability/8,train
+"doctor aaj kis time available hain",doctor_availability,Roman Urdu or mixed,v2/doctor_availability/9,train
+"koi doctor abhi free hai",doctor_availability,Roman Urdu or mixed,v2/doctor_availability/9,train
+"shaam ko slot mil sakta hai",doctor_availability,Roman Urdu or mixed,v2/doctor_availability/9,train
+"skin walay doctor kab aate hain",doctor_availability,Roman Urdu or mixed,v2/doctor_availability/9,train
+"kya kal Dr Malik ka time khali hai",doctor_availability,Roman Urdu or mixed,v2/doctor_availability/9,train
+"doctor sahib ka schedule bata dein",doctor_availability,Roman Urdu or mixed,v2/doctor_availability/10,train
+"haftay mein kis din bethte hain",doctor_availability,Roman Urdu or mixed,v2/doctor_availability/10,train
+"aaj doctor ki chutti hai kya",doctor_availability,Roman Urdu or mixed,v2/doctor_availability/10,train
+"doctor kitne baje tak milain gay",doctor_availability,Roman Urdu or mixed,v2/doctor_availability/10,train
+"kal subah doctor honge",doctor_availability,Roman Urdu or mixed,v2/doctor_availability/10,train
+"kisi ka number khali hua hai",doctor_availability,Roman Urdu or mixed,v2/doctor_availability/11,train
+"sab se pehla slot kab ka hai",doctor_availability,Roman Urdu or mixed,v2/doctor_availability/11,train
+"aaj ki sari appointments full hain kya",doctor_availability,Roman Urdu or mixed,v2/doctor_availability/11,train
+"dentist ka time abhi mil jaye ga",doctor_availability,Roman Urdu or mixed,v2/doctor_availability/11,train
+"kya jumay ko bachon ke doctor bethtay hain",doctor_availability,Roman Urdu or mixed,v2/doctor_availability/11,train
+"does anyone have room on their list for me",doctor_availability,English,v2/doctor_availability/val,validation
+"is there a physician free at about half past four",doctor_availability,English,v2/doctor_availability/val,validation
+"when is the consultant next in the building",doctor_availability,English,v2/doctor_availability/val,validation
+"dr ali ka kab ka slot bachaa hai",doctor_availability,Roman Urdu or mixed,v2/doctor_availability/val,validation
+"shaam ko kis doctor ki duty hoti hai",doctor_availability,Roman Urdu or mixed,v2/doctor_availability/val,validation
+"could you introduce the doctors at this branch",doctor_information,English,v2/doctor_information/0,train
+"send me a list of consultant names",doctor_information,English,v2/doctor_information/0,train
+"who are the physicians in your team",doctor_information,English,v2/doctor_information/0,train
+"which doctors practise at MediCare",doctor_information,English,v2/doctor_information/0,train
+"how many clinicians have you got",doctor_information,English,v2/doctor_information/0,train
+"can you tell me whether Dr Hira is with you",doctor_information,English,v2/doctor_information/1,train
+"is this where Dr Ahmed practises",doctor_information,English,v2/doctor_information/1,train
+"does Dr Bilal work at your branch",doctor_information,English,v2/doctor_information/1,train
+"I can't remember if you have a doctor called Sana",doctor_information,English,v2/doctor_information/1,train
+"is Noor Ali one of your consultants",doctor_information,English,v2/doctor_information/1,train
+"who is the most senior paediatrician",doctor_information,English,v2/doctor_information/2,train
+"what experience does the eye doctor have",doctor_information,English,v2/doctor_information/2,train
+"is the specialist newly qualified",doctor_information,English,v2/doctor_information/2,train
+"how many years has Dr Malik been in practice",doctor_information,English,v2/doctor_information/2,train
+"tell me about the dentist's background",doctor_information,English,v2/doctor_information/2,train
+"can you read out the consultant's credentials",doctor_information,English,v2/doctor_information/3,train
+"does he hold an MD",doctor_information,English,v2/doctor_information/3,train
+"where was this physician educated",doctor_information,English,v2/doctor_information/3,train
+"is your skin doctor qualified in dermatology",doctor_information,English,v2/doctor_information/3,train
+"what qualifications are listed for Dr Mir",doctor_information,English,v2/doctor_information/3,train
+"what does your doctor specialise in",doctor_information,English,v2/doctor_information/4,train
+"Dr Hussain works in which field",doctor_information,English,v2/doctor_information/4,train
+"does Omar see adults or children",doctor_information,English,v2/doctor_information/4,train
+"what kind of doctor is Dr Iqbal",doctor_information,English,v2/doctor_information/4,train
+"is he trained as a cardiologist",doctor_information,English,v2/doctor_information/4,train
+"which of your doctors is female",doctor_information,English,v2/doctor_information/5,train
+"is there a woman on the dental team",doctor_information,English,v2/doctor_information/5,train
+"tell me the lady consultant's name",doctor_information,English,v2/doctor_information/5,train
+"are there male specialists in this department",doctor_information,English,v2/doctor_information/5,train
+"can you identify a female doctor in general medicine",doctor_information,English,v2/doctor_information/5,train
+"who is in charge of the heart clinic",doctor_information,English,v2/doctor_information/6,train
+"which physician looks after skin patients",doctor_information,English,v2/doctor_information/6,train
+"can you name someone who does eye exams",doctor_information,English,v2/doctor_information/6,train
+"I want the name of your bone specialist",doctor_information,English,v2/doctor_information/6,train
+"who are the doctors in your children's department",doctor_information,English,v2/doctor_information/6,train
+"can I have the full name of the doctor",doctor_information,English,v2/doctor_information/7,train
+"how do you spell the consultant's surname",doctor_information,English,v2/doctor_information/7,train
+"what's Dr Khan's first name",doctor_information,English,v2/doctor_information/7,train
+"which Dr Ahmed is this",doctor_information,English,v2/doctor_information/7,train
+"I'm looking for the physician called Mariam",doctor_information,English,v2/doctor_information/7,train
+"uh doctor in formation for Bilal",doctor_information,English,v2/doctor_information/8,train
+"tell me a bit about doc Malik",doctor_information,English,v2/doctor_information/8,train
+"I need Doctor Ay sha's details",doctor_information,English,v2/doctor_information/8,train
+"gimme the names of the specialists",doctor_information,English,v2/doctor_information/8,train
+"what can you tell me about her as a doctor",doctor_information,English,v2/doctor_information/8,train
+"konsa doctor bachon ko dekhta hai",doctor_information,Roman Urdu or mixed,v2/doctor_information/9,train
+"doctor sahiba ka naam kya hai",doctor_information,Roman Urdu or mixed,v2/doctor_information/9,train
+"skin ke specialist kaun hain",doctor_information,Roman Urdu or mixed,v2/doctor_information/9,train
+"dil walay doctor ka naam bata dain",doctor_information,Roman Urdu or mixed,v2/doctor_information/9,train
+"yahan kaun kaun se doctors kaam karte hain",doctor_information,Roman Urdu or mixed,v2/doctor_information/9,train
+"doctor ki qualification kya hai",doctor_information,Roman Urdu or mixed,v2/doctor_information/10,train
+"kitne saal ka experience hai doctor ko",doctor_information,Roman Urdu or mixed,v2/doctor_information/10,train
+"yeh kis cheez ke specialist hain",doctor_information,Roman Urdu or mixed,v2/doctor_information/10,train
+"Dr Omar ki degree bata sakte hain",doctor_information,Roman Urdu or mixed,v2/doctor_information/10,train
+"kya woh senior doctor hain",doctor_information,Roman Urdu or mixed,v2/doctor_information/10,train
+"kya Dr Raza yahan practice karte hain",doctor_information,Roman Urdu or mixed,v2/doctor_information/11,train
+"lady specialist ka naam chahiye",doctor_information,Roman Urdu or mixed,v2/doctor_information/11,train
+"doctor ke baray mein kuch bataiye",doctor_information,Roman Urdu or mixed,v2/doctor_information/11,train
+"in doctors mein se dentist kaun hai",doctor_information,Roman Urdu or mixed,v2/doctor_information/11,train
+"Dr Hira ka pura naam kya hai",doctor_information,Roman Urdu or mixed,v2/doctor_information/11,train
+"tell me which doctors have a fellowship",doctor_information,English,v2/doctor_information/val,validation
+"may I know the name of your general physician",doctor_information,English,v2/doctor_information/val,validation
+"what is the speciality of the lady consultant",doctor_information,English,v2/doctor_information/val,validation
+"doctor ka profile samjha dein",doctor_information,Roman Urdu or mixed,v2/doctor_information/val,validation
+"aap ke haan koi khatoon doctor hain",doctor_information,Roman Urdu or mixed,v2/doctor_information/val,validation
+"what types of care are your departments set up for",specialty_information,English,v2/specialty_information/0,train
+"which medical branches do you cover",specialty_information,English,v2/specialty_information/0,train
+"give me an overview of your specialties",specialty_information,English,v2/specialty_information/0,train
+"could you name each department there",specialty_information,English,v2/specialty_information/0,train
+"how many different fields are represented",specialty_information,English,v2/specialty_information/0,train
+"is there a specialist department for skin problems",specialty_information,English,v2/specialty_information/1,train
+"do you cover hair and nail conditions in dermatology",specialty_information,English,v2/specialty_information/1,train
+"what kind of cases does the skin unit see",specialty_information,English,v2/specialty_information/1,train
+"is dermatology part of this clinic",specialty_information,English,v2/specialty_information/1,train
+"what specialty would hair care fall under",specialty_information,English,v2/specialty_information/1,train
+"is the heart clinic part of your practice",specialty_information,English,v2/specialty_information/2,train
+"are cardiac consultations a specialty here",specialty_information,English,v2/specialty_information/2,train
+"which section looks after heart care",specialty_information,English,v2/specialty_information/2,train
+"is there a cardiology unit on site",specialty_information,English,v2/specialty_information/2,train
+"does internal medicine include a heart department",specialty_information,English,v2/specialty_information/2,train
+"what is paediatrics exactly",specialty_information,English,v2/specialty_information/3,train
+"do you have a separate department for babies",specialty_information,English,v2/specialty_information/3,train
+"up to what age does the child clinic see patients",specialty_information,English,v2/specialty_information/3,train
+"which section is for teenagers",specialty_information,English,v2/specialty_information/3,train
+"is child health a specialty you cover",specialty_information,English,v2/specialty_information/3,train
+"do you have a women's department at this branch",specialty_information,English,v2/specialty_information/4,train
+"is there a separate gynae unit",specialty_information,English,v2/specialty_information/4,train
+"are obstetrics and gynaecology covered here",specialty_information,English,v2/specialty_information/4,train
+"which department deals with maternity care",specialty_information,English,v2/specialty_information/4,train
+"does this clinic include women's health",specialty_information,English,v2/specialty_information/4,train
+"what specialty is responsible for joints",specialty_information,English,v2/specialty_information/5,train
+"can you tell me what orthopaedics is",specialty_information,English,v2/specialty_information/5,train
+"is orthopedics one of the departments",specialty_information,English,v2/specialty_information/5,train
+"is there a bone and joint unit here",specialty_information,English,v2/specialty_information/5,train
+"does the hospital cover musculoskeletal care",specialty_information,English,v2/specialty_information/5,train
+"is there a department just for vision",specialty_information,English,v2/specialty_information/6,train
+"is eye care included in the list of specialties",specialty_information,English,v2/specialty_information/6,train
+"what does an ophthalmology department cover",specialty_information,English,v2/specialty_information/6,train
+"could I ask what the eye section is called",specialty_information,English,v2/specialty_information/6,train
+"does your clinic have an eye unit",specialty_information,English,v2/specialty_information/6,train
+"what department covers teeth and gums",specialty_information,English,v2/specialty_information/7,train
+"do you run a separate dental practice",specialty_information,English,v2/specialty_information/7,train
+"is there a dental unit in the building",specialty_information,English,v2/specialty_information/7,train
+"can you explain what dentistry covers",specialty_information,English,v2/specialty_information/7,train
+"do you have oral surgery as a specialty",specialty_information,English,v2/specialty_information/7,train
+"is this a general practice or a specialist clinic",specialty_information,English,v2/specialty_information/8,train
+"do you have urology or nephrology",specialty_information,English,v2/specialty_information/8,train
+"is mental health a specialty you offer",specialty_information,English,v2/specialty_information/8,train
+"I wanted to know about your ENT department",specialty_information,English,v2/specialty_information/8,train
+"does multi speciality include neurology",specialty_information,English,v2/specialty_information/8,train
+"clinic mein kon se shobay hain",specialty_information,Roman Urdu or mixed,v2/specialty_information/9,train
+"kya skin ka department bhi hai",specialty_information,Roman Urdu or mixed,v2/specialty_information/9,train
+"aap ke haan dil ka department hai kya",specialty_information,Roman Urdu or mixed,v2/specialty_information/9,train
+"bachon ka alag shoba hai",specialty_information,Roman Urdu or mixed,v2/specialty_information/9,train
+"yahan konsi specialties hoti hain",specialty_information,Roman Urdu or mixed,v2/specialty_information/9,train
+"ankhon ka department hai aap ke paas",specialty_information,Roman Urdu or mixed,v2/specialty_information/10,train
+"danton ka section bhi hai kya",specialty_information,Roman Urdu or mixed,v2/specialty_information/10,train
+"haddiyon ko konsa department dekhta hai",specialty_information,Roman Urdu or mixed,v2/specialty_information/10,train
+"gynae ka department hai yahan",specialty_information,Roman Urdu or mixed,v2/specialty_information/10,train
+"general medicine mein kya hota hai",specialty_information,Roman Urdu or mixed,v2/specialty_information/10,train
+"speciality ki list suna dein",specialty_information,Roman Urdu or mixed,v2/specialty_information/11,train
+"aap ke clinic mein kitne departments hain",specialty_information,Roman Urdu or mixed,v2/specialty_information/11,train
+"kya aap ke paas ENT ka shoba hai",specialty_information,Roman Urdu or mixed,v2/specialty_information/11,train
+"orthopaedics kis cheez ka department hai",specialty_information,Roman Urdu or mixed,v2/specialty_information/11,train
+"pediatrics ka matlab kya hai",specialty_information,Roman Urdu or mixed,v2/specialty_information/11,train
+"are there separate departments for adults and children",specialty_information,English,v2/specialty_information/val,validation
+"does your branch cover surgical specialties",specialty_information,English,v2/specialty_information/val,validation
+"what field of medicine is offered for vision",specialty_information,English,v2/specialty_information/val,validation
+"kin kin cheezon ke shobay hain",specialty_information,Roman Urdu or mixed,v2/specialty_information/val,validation
+"bachon ke department ko kya kehte hain",specialty_information,Roman Urdu or mixed,v2/specialty_information/val,validation
+"what time is the clinic open from and to",clinic_timings,English,v2/clinic_timings/0,train
+"please share your business hours",clinic_timings,English,v2/clinic_timings/0,train
+"how early and how late can patients visit",clinic_timings,English,v2/clinic_timings/0,train
+"I want to know the clinic schedule for the week",clinic_timings,English,v2/clinic_timings/0,train
+"what are the regular opening times",clinic_timings,English,v2/clinic_timings/0,train
+"are you still taking people at reception",clinic_timings,English,v2/clinic_timings/1,train
+"is the front door open yet",clinic_timings,English,v2/clinic_timings/1,train
+"has the clinic opened for the day",clinic_timings,English,v2/clinic_timings/1,train
+"is it too late to come to the clinic now",clinic_timings,English,v2/clinic_timings/1,train
+"can you tell me if you're open at the moment",clinic_timings,English,v2/clinic_timings/1,train
+"what's the latest time I can check in",clinic_timings,English,v2/clinic_timings/2,train
+"what time does the desk shut down for the day",clinic_timings,English,v2/clinic_timings/2,train
+"how long till you close tonight",clinic_timings,English,v2/clinic_timings/2,train
+"will the doors still be open past seven",clinic_timings,English,v2/clinic_timings/2,train
+"when does the evening session end",clinic_timings,English,v2/clinic_timings/2,train
+"do you open before nine on weekdays",clinic_timings,English,v2/clinic_timings/3,train
+"what time can I come first thing",clinic_timings,English,v2/clinic_timings/3,train
+"how early does the front desk open",clinic_timings,English,v2/clinic_timings/3,train
+"when does your morning session begin",clinic_timings,English,v2/clinic_timings/3,train
+"can I get in before work starts",clinic_timings,English,v2/clinic_timings/3,train
+"does reception run through lunchtime",clinic_timings,English,v2/clinic_timings/4,train
+"when does your afternoon shift begin",clinic_timings,English,v2/clinic_timings/4,train
+"how long is the clinic closed for lunch",clinic_timings,English,v2/clinic_timings/4,train
+"do you take a break around noon",clinic_timings,English,v2/clinic_timings/4,train
+"is there a gap between morning and evening hours",clinic_timings,English,v2/clinic_timings/4,train
+"do you stay open after midnight",clinic_timings,English,v2/clinic_timings/5,train
+"is there round the clock reception",clinic_timings,English,v2/clinic_timings/5,train
+"what hours do you work at night",clinic_timings,English,v2/clinic_timings/5,train
+"does the clinic run an evening shift",clinic_timings,English,v2/clinic_timings/5,train
+"are you open beyond normal working hours",clinic_timings,English,v2/clinic_timings/5,train
+"do your hours change during Ramadan",clinic_timings,English,v2/clinic_timings/6,train
+"will you be closed over the Eid break",clinic_timings,English,v2/clinic_timings/6,train
+"are you operating on Independence Day",clinic_timings,English,v2/clinic_timings/6,train
+"please tell me the holiday opening times",clinic_timings,English,v2/clinic_timings/6,train
+"is tomorrow a day off at the clinic",clinic_timings,English,v2/clinic_timings/6,train
+"are Saturdays half days",clinic_timings,English,v2/clinic_timings/7,train
+"is this clinic open every day of the week",clinic_timings,English,v2/clinic_timings/7,train
+"are you closed the whole weekend",clinic_timings,English,v2/clinic_timings/7,train
+"does the clinic operate on Friday afternoon",clinic_timings,English,v2/clinic_timings/7,train
+"is Sunday a working day at your branch",clinic_timings,English,v2/clinic_timings/7,train
+"what's the time table for the clinic",clinic_timings,English,v2/clinic_timings/8,train
+"open or shut right now",clinic_timings,English,v2/clinic_timings/8,train
+"your working ours today please",clinic_timings,English,v2/clinic_timings/8,train
+"how late's the clinic open till",clinic_timings,English,v2/clinic_timings/8,train
+"clinic timing for next week please",clinic_timings,English,v2/clinic_timings/8,train
+"aap log subah kab kholtay hain",clinic_timings,Roman Urdu or mixed,v2/clinic_timings/9,train
+"clinic raat ko kitne baje tak khula hai",clinic_timings,Roman Urdu or mixed,v2/clinic_timings/9,train
+"hospital ki timing bata dijiye",clinic_timings,Roman Urdu or mixed,v2/clinic_timings/9,train
+"aaj band to nahi hai",clinic_timings,Roman Urdu or mixed,v2/clinic_timings/9,train
+"kya clinic roz khulta hai",clinic_timings,Roman Urdu or mixed,v2/clinic_timings/9,train
+"jumay ke din clinic ka time kya hai",clinic_timings,Roman Urdu or mixed,v2/clinic_timings/10,train
+"sunday ko aap ki chutti hoti hai",clinic_timings,Roman Urdu or mixed,v2/clinic_timings/10,train
+"kal reception khuli hogi",clinic_timings,Roman Urdu or mixed,v2/clinic_timings/10,train
+"eid par clinic khula ho ga",clinic_timings,Roman Urdu or mixed,v2/clinic_timings/10,train
+"haftay walay din kab tak kholte hain",clinic_timings,Roman Urdu or mixed,v2/clinic_timings/10,train
+"dopahar ko break kis waqt hoti hai",clinic_timings,Roman Urdu or mixed,v2/clinic_timings/11,train
+"abhi clinic band ho gaya hai kya",clinic_timings,Roman Urdu or mixed,v2/clinic_timings/11,train
+"raat ko bhi khulay hotay hain",clinic_timings,Roman Urdu or mixed,v2/clinic_timings/11,train
+"shaam ki timing kya hogi",clinic_timings,Roman Urdu or mixed,v2/clinic_timings/11,train
+"aap ki opening aur closing timing bata dein",clinic_timings,Roman Urdu or mixed,v2/clinic_timings/11,train
+"what are the opening times for your building",clinic_timings,English,v2/clinic_timings/val,validation
+"can I visit reception late in the evening",clinic_timings,English,v2/clinic_timings/val,validation
+"do you operate for half the day on Friday",clinic_timings,English,v2/clinic_timings/val,validation
+"subah ka pehla time kab start hota hai",clinic_timings,Roman Urdu or mixed,v2/clinic_timings/val,validation
+"reception kab tak khuli rehti hai",clinic_timings,Roman Urdu or mixed,v2/clinic_timings/val,validation
+"what would the initial visit cost me",consultation_fees,English,v2/consultation_fees/0,train
+"how much is the first appointment with a specialist",consultation_fees,English,v2/consultation_fees/0,train
+"what price do you put on a new consultation",consultation_fees,English,v2/consultation_fees/0,train
+"any extra charges for a first time patient",consultation_fees,English,v2/consultation_fees/0,train
+"how much do new patients pay to see a doctor",consultation_fees,English,v2/consultation_fees/0,train
+"could you quote the fee for the general physician",consultation_fees,English,v2/consultation_fees/1,train
+"cost for me to see a heart specialist",consultation_fees,English,v2/consultation_fees/1,train
+"how much does a children's doctor charge",consultation_fees,English,v2/consultation_fees/1,train
+"what's the normal rate for a skin consultation",consultation_fees,English,v2/consultation_fees/1,train
+"what are the dental visit charges",consultation_fees,English,v2/consultation_fees/1,train
+"how much is a review with the same doctor",consultation_fees,English,v2/consultation_fees/2,train
+"is there a fee for showing the reports again",consultation_fees,English,v2/consultation_fees/2,train
+"do I have to pay again for my second appointment",consultation_fees,English,v2/consultation_fees/2,train
+"what's the follow up rate within a week",consultation_fees,English,v2/consultation_fees/2,train
+"are repeat visits charged in full",consultation_fees,English,v2/consultation_fees/2,train
+"which doctor has the lowest consultation charge",consultation_fees,English,v2/consultation_fees/3,train
+"give me a range of fees for your specialists",consultation_fees,English,v2/consultation_fees/3,train
+"do fees vary from one clinician to another",consultation_fees,English,v2/consultation_fees/3,train
+"is it cheaper to see a general doctor",consultation_fees,English,v2/consultation_fees/3,train
+"who charges less for a consultation",consultation_fees,English,v2/consultation_fees/3,train
+"will there be a fee just to register",consultation_fees,English,v2/consultation_fees/4,train
+"does making an appointment cost anything",consultation_fees,English,v2/consultation_fees/4,train
+"is the booking amount part of the consultation fee",consultation_fees,English,v2/consultation_fees/4,train
+"should I leave a deposit for the doctor",consultation_fees,English,v2/consultation_fees/4,train
+"any service charge on top of the doctor's price",consultation_fees,English,v2/consultation_fees/4,train
+"does the fee cover the whole checkup",consultation_fees,English,v2/consultation_fees/5,train
+"do I pay separately for the doctor's time",consultation_fees,English,v2/consultation_fees/5,train
+"what does a consultation include for that money",consultation_fees,English,v2/consultation_fees/5,train
+"is the reported amount inclusive of tax",consultation_fees,English,v2/consultation_fees/5,train
+"how much extra is a longer consultation",consultation_fees,English,v2/consultation_fees/5,train
+"how much cash would cover the appointment",consultation_fees,English,v2/consultation_fees/6,train
+"what's the price in Pakistani rupees",consultation_fees,English,v2/consultation_fees/6,train
+"I'm trying to budget for a doctor's visit",consultation_fees,English,v2/consultation_fees/6,train
+"is two thousand enough for a consultation",consultation_fees,English,v2/consultation_fees/6,train
+"what is the amount due at check in",consultation_fees,English,v2/consultation_fees/6,train
+"fees for an appoint mint with doctor Mir",consultation_fees,English,v2/consultation_fees/7,train
+"how much would it be for Dr Ayesha",consultation_fees,English,v2/consultation_fees/7,train
+"what does Dr Hamza take per patient",consultation_fees,English,v2/consultation_fees/7,train
+"can you check the charges for Dr Siddiqui",consultation_fees,English,v2/consultation_fees/7,train
+"need Dr Shah's consultation price",consultation_fees,English,v2/consultation_fees/7,train
+"any concessions on doctor fees for seniors",consultation_fees,English,v2/consultation_fees/8,train
+"is the visit free for children",consultation_fees,English,v2/consultation_fees/8,train
+"how much of the fee does insurance cover",consultation_fees,English,v2/consultation_fees/8,train
+"can a student get a reduced consultation rate",consultation_fees,English,v2/consultation_fees/8,train
+"are the specialist fees discounted today",consultation_fees,English,v2/consultation_fees/8,train
+"doctor ko dikhane ka kitna lagay ga",consultation_fees,Roman Urdu or mixed,v2/consultation_fees/9,train
+"consultation ki fees kya chal rahi hai",consultation_fees,Roman Urdu or mixed,v2/consultation_fees/9,train
+"pehli dafa checkup ke kitne charges hain",consultation_fees,Roman Urdu or mixed,v2/consultation_fees/9,train
+"doctor sahab kitna lete hain",consultation_fees,Roman Urdu or mixed,v2/consultation_fees/9,train
+"kitne rupay ki parchi hai",consultation_fees,Roman Urdu or mixed,v2/consultation_fees/9,train
+"dobara doctor ko dikhana free hai",consultation_fees,Roman Urdu or mixed,v2/consultation_fees/10,train
+"follow up ka bhi paisa dena hoga",consultation_fees,Roman Urdu or mixed,v2/consultation_fees/10,train
+"reports dikhane ki fees hai kya",consultation_fees,Roman Urdu or mixed,v2/consultation_fees/10,train
+"bachay ke checkup ka rate poochna tha",consultation_fees,Roman Urdu or mixed,v2/consultation_fees/10,train
+"appointment ki koi extra fee hai",consultation_fees,Roman Urdu or mixed,v2/consultation_fees/10,train
+"mujhe Malik ki fee maloom karni hai",consultation_fees,Roman Urdu or mixed,v2/consultation_fees/11,train
+"skin specialist ke kitnay paisay lagtay hain",consultation_fees,Roman Urdu or mixed,v2/consultation_fees/11,train
+"general doctor ki fees kitni hoti hai",consultation_fees,Roman Urdu or mixed,v2/consultation_fees/11,train
+"sasta checkup kis doctor ka hai",consultation_fees,Roman Urdu or mixed,v2/consultation_fees/11,train
+"heart doctor ki consultation ka kharcha bata dein",consultation_fees,Roman Urdu or mixed,v2/consultation_fees/11,train
+"are doctor consultations charged by the hour",consultation_fees,English,v2/consultation_fees/val,validation
+"will I need to pay a second consultation fee",consultation_fees,English,v2/consultation_fees/val,validation
+"what are you charging to see a specialist these days",consultation_fees,English,v2/consultation_fees/val,validation
+"mujhe checkup ki fees poochni hai",consultation_fees,Roman Urdu or mixed,v2/consultation_fees/val,validation
+"kya doctor ko dikhana muft hai",consultation_fees,Roman Urdu or mixed,v2/consultation_fees/val,validation
+"could you explain the services at this clinic",service_information,English,v2/service_information/0,train
+"send me the list of procedures you perform",service_information,English,v2/service_information/0,train
+"what health checks can you do on site",service_information,English,v2/service_information/0,train
+"what facilities can patients use here",service_information,English,v2/service_information/0,train
+"which kinds of medical tests do you offer",service_information,English,v2/service_information/0,train
+"can I have my blood count checked there",service_information,English,v2/service_information/1,train
+"do you take blood samples for a lipid profile",service_information,English,v2/service_information/1,train
+"I'm asking about the glucose test",service_information,English,v2/service_information/1,train
+"how much is a CBC at your laboratory",service_information,English,v2/service_information/1,train
+"can a patient get lab tests done without a visit",service_information,English,v2/service_information/1,train
+"do you offer ultrasound scans at this location",service_information,English,v2/service_information/2,train
+"how much do you charge for a chest x ray",service_information,English,v2/service_information/2,train
+"I'm looking for an imaging facility",service_information,English,v2/service_information/2,train
+"can your lab do an MRI scan",service_information,English,v2/service_information/2,train
+"what radiology services are there",service_information,English,v2/service_information/2,train
+"what does the ECG test cost",service_information,English,v2/service_information/3,train
+"do you have a machine for an echocardiogram",service_information,English,v2/service_information/3,train
+"what heart screening tests can be done here",service_information,English,v2/service_information/3,train
+"can someone measure my blood pressure at reception",service_information,English,v2/service_information/3,train
+"do you provide a resting ECG",service_information,English,v2/service_information/3,train
+"is dental scaling on your list of services",service_information,English,v2/service_information/4,train
+"what kind of fillings do you do",service_information,English,v2/service_information/4,train
+"can you do routine dental cleanings",service_information,English,v2/service_information/4,train
+"tell me about tooth extraction services",service_information,English,v2/service_information/4,train
+"what's the rate for a single filling",service_information,English,v2/service_information/4,train
+"do you do eye tests for glasses",service_information,English,v2/service_information/5,train
+"how much for a vision check",service_information,English,v2/service_information/5,train
+"do you perform a full eye examination",service_information,English,v2/service_information/5,train
+"I want details of the refraction test",service_information,English,v2/service_information/5,train
+"can I get my eyesight measured there",service_information,English,v2/service_information/5,train
+"do you offer nutrition sessions",service_information,English,v2/service_information/6,train
+"what is included in the annual health package",service_information,English,v2/service_information/6,train
+"are child growth reviews done here",service_information,English,v2/service_information/6,train
+"is antenatal care offered at the clinic",service_information,English,v2/service_information/6,train
+"do you run a physiotherapy service",service_information,English,v2/service_information/6,train
+"is there a medicine counter in your building",service_information,English,v2/service_information/7,train
+"can a lab report be sent to my house",service_information,English,v2/service_information/7,train
+"I wanted information about collecting results",service_information,English,v2/service_information/7,train
+"are online appointments with a doctor offered",service_information,English,v2/service_information/7,train
+"will a doctor visit me at home",service_information,English,v2/service_information/7,train
+"do you do E K G or echo tests",service_information,English,v2/service_information/8,train
+"is there a blood sugar testing facility",service_information,English,v2/service_information/8,train
+"how much for physio therapy",service_information,English,v2/service_information/8,train
+"any xray services at MediCare",service_information,English,v2/service_information/8,train
+"I'd like to ask about dental scale ing",service_information,English,v2/service_information/8,train
+"kya apke yahan ultrasound hota hai",service_information,Roman Urdu or mixed,v2/service_information/9,train
+"lab mein khoon ka test karwa sakte hain",service_information,Roman Urdu or mixed,v2/service_information/9,train
+"ECG ke charges kya hain",service_information,Roman Urdu or mixed,v2/service_information/9,train
+"eye test ki facility hai",service_information,Roman Urdu or mixed,v2/service_information/9,train
+"danton ki safai hoti hai kya",service_information,Roman Urdu or mixed,v2/service_information/9,train
+"sugar check karte ho aap",service_information,Roman Urdu or mixed,v2/service_information/10,train
+"blood pressure check ho sakta hai",service_information,Roman Urdu or mixed,v2/service_information/10,train
+"xray ki qeemat bata den",service_information,Roman Urdu or mixed,v2/service_information/10,train
+"kya ghar se sample lete hain",service_information,Roman Urdu or mixed,v2/service_information/10,train
+"mujhe lab report kab mile gi",service_information,Roman Urdu or mixed,v2/service_information/10,train
+"services ki list batayen zara",service_information,Roman Urdu or mixed,v2/service_information/11,train
+"clinic mein pharmacy bhi hai kya",service_information,Roman Urdu or mixed,v2/service_information/11,train
+"physiotherapy ki sahulat milti hai",service_information,Roman Urdu or mixed,v2/service_information/11,train
+"kya video pe consultation hoti hai",service_information,Roman Urdu or mixed,v2/service_information/11,train
+"annual checkup mein kya kya shamil hai",service_information,Roman Urdu or mixed,v2/service_information/11,train
+"can I get a fasting sugar test from you",service_information,English,v2/service_information/val,validation
+"do you run a lab within the clinic",service_information,English,v2/service_information/val,validation
+"are physical therapy appointments offered here",service_information,English,v2/service_information/val,validation
+"lab test karwane ka tareeqa kya hai",service_information,Roman Urdu or mixed,v2/service_information/val,validation
+"kya dil ki echo hoti hai yahan",service_information,Roman Urdu or mixed,v2/service_information/val,validation
+"how do I reach MediCare from the main road",location_information,English,v2/location_information/0,train
+"could you talk me through the directions",location_information,English,v2/location_information/0,train
+"which turn do I take to get to your clinic",location_information,English,v2/location_information/0,train
+"I need the route to your branch",location_information,English,v2/location_information/0,train
+"my driver is asking how to get there",location_information,English,v2/location_information/0,train
+"where exactly is your building",location_information,English,v2/location_information/1,train
+"can you read out the full postal address",location_information,English,v2/location_information/1,train
+"please repeat the street and house number",location_information,English,v2/location_information/1,train
+"I need an address to give to the taxi",location_information,English,v2/location_information/1,train
+"what road are you located on",location_information,English,v2/location_information/1,train
+"what part of Lahore is the practice in",location_information,English,v2/location_information/2,train
+"do you have another branch in Islamabad",location_information,English,v2/location_information/2,train
+"which area is this clinic in",location_information,English,v2/location_information/2,train
+"what town do I need to come to",location_information,English,v2/location_information/2,train
+"are you close to Model Town park",location_information,English,v2/location_information/2,train
+"is there somewhere to park a bike",location_information,English,v2/location_information/3,train
+"where is the patient parking entrance",location_information,English,v2/location_information/3,train
+"do visitors have a car park at the clinic",location_information,English,v2/location_information/3,train
+"where can a taxi drop off my father",location_information,English,v2/location_information/3,train
+"which side of the building has parking",location_information,English,v2/location_information/3,train
+"how far is the bus stop from reception",location_information,English,v2/location_information/4,train
+"what public transport goes past your clinic",location_information,English,v2/location_information/4,train
+"can you give me the nearest metro station",location_information,English,v2/location_information/4,train
+"how do I reach you by local bus",location_information,English,v2/location_information/4,train
+"is the clinic within walking distance of the stop",location_information,English,v2/location_information/4,train
+"what's the nearest famous building",location_information,English,v2/location_information/5,train
+"can you mention a landmark near the clinic",location_information,English,v2/location_information/5,train
+"which shop are you next to",location_information,English,v2/location_information/5,train
+"is your entrance across from the school",location_information,English,v2/location_information/5,train
+"what should I look out for to find you",location_information,English,v2/location_information/5,train
+"which entrance should I come through",location_information,English,v2/location_information/6,train
+"where is the registration counter inside the clinic",location_information,English,v2/location_information/6,train
+"what floor is the heart clinic on",location_information,English,v2/location_information/6,train
+"how do I get to the lab from the lift",location_information,English,v2/location_information/6,train
+"where do I find the children's waiting area",location_information,English,v2/location_information/6,train
+"can you text a location pin to my driver",location_information,English,v2/location_information/7,train
+"is the clinic listed on Google maps",location_information,English,v2/location_information/7,train
+"could I have a link to the directions",location_information,English,v2/location_information/7,train
+"where should I set my ride destination",location_information,English,v2/location_information/7,train
+"I need a map of how to get there",location_information,English,v2/location_information/7,train
+"loca shun of medical center please",location_information,English,v2/location_information/8,train
+"where exactly are you guys based",location_information,English,v2/location_information/8,train
+"which street is the place on",location_information,English,v2/location_information/8,train
+"clinic ka address in English please",location_information,English,v2/location_information/8,train
+"I'm outside but can't see your gate",location_information,English,v2/location_information/8,train
+"clinic ka mukammal address bata dein",location_information,Roman Urdu or mixed,v2/location_information/9,train
+"aap kis ilaqay mein hain",location_information,Roman Urdu or mixed,v2/location_information/9,train
+"MediCare ka rasta poochna tha",location_information,Roman Urdu or mixed,v2/location_information/9,train
+"model town mein kidhar hai",location_information,Roman Urdu or mixed,v2/location_information/9,train
+"location whatsapp kar sakte hain kya",location_information,Roman Urdu or mixed,v2/location_information/9,train
+"koi nishani bata dein qareeb ki",location_information,Roman Urdu or mixed,v2/location_information/10,train
+"kis road pe clinic hai",location_information,Roman Urdu or mixed,v2/location_information/10,train
+"gaari kahan khari karni hai",location_information,Roman Urdu or mixed,v2/location_information/10,train
+"main gate kidhar hai",location_information,Roman Urdu or mixed,v2/location_information/10,train
+"clinic tak bus jaati hai kya",location_information,Roman Urdu or mixed,v2/location_information/10,train
+"kis manzil par reception hai",location_information,Roman Urdu or mixed,v2/location_information/11,train
+"mujhe aap ka pata chahiye",location_information,Roman Urdu or mixed,v2/location_information/11,train
+"clinic Lahore mein kahan milega",location_information,Roman Urdu or mixed,v2/location_information/11,train
+"aapki branch kis side pe hai",location_information,Roman Urdu or mixed,v2/location_information/11,train
+"clinic ki location ka pin send kar dein",location_information,Roman Urdu or mixed,v2/location_information/11,train
+"which way do I go from the bus stop",location_information,English,v2/location_information/val,validation
+"does the address include a block number",location_information,English,v2/location_information/val,validation
+"is the clinic on the east side of the park",location_information,English,v2/location_information/val,validation
+"raasta batao main naya hun yahan",location_information,Roman Urdu or mixed,v2/location_information/val,validation
+"clinic ke samne kya nishani hai",location_information,Roman Urdu or mixed,v2/location_information/val,validation
+"hello is this the medical centre speaking",greeting,English,v2/greeting/0,train
+"hi there am I through to reception",greeting,English,v2/greeting/0,train
+"good morning have I reached MediCare",greeting,English,v2/greeting/0,train
+"hello did I call the clinic",greeting,English,v2/greeting/0,train
+"hey is this the right place for patients",greeting,English,v2/greeting/0,train
+"hi there good to speak to you",greeting,English,v2/greeting/1,train
+"well hello how are things",greeting,English,v2/greeting/1,train
+"hey doc how are you today",greeting,English,v2/greeting/1,train
+"hello hope all is well",greeting,English,v2/greeting/1,train
+"a very good evening to you",greeting,English,v2/greeting/1,train
+"hello am I audible now",greeting,English,v2/greeting/2,train
+"hi is the line clear at your end",greeting,English,v2/greeting/2,train
+"hello are you getting my voice",greeting,English,v2/greeting/2,train
+"can anybody hear me on this call",greeting,English,v2/greeting/2,train
+"hello is someone listening",greeting,English,v2/greeting/2,train
+"salaam good morning everyone",greeting,English,v2/greeting/3,train
+"as salamu alaykum doctor",greeting,English,v2/greeting/3,train
+"walaikum assalam good afternoon",greeting,English,v2/greeting/3,train
+"assalamualaikum to the clinic team",greeting,English,v2/greeting/3,train
+"salaam how are things",greeting,English,v2/greeting/3,train
+"this is Farah speaking hello",greeting,English,v2/greeting/4,train
+"hi can I introduce myself",greeting,English,v2/greeting/4,train
+"hello my name's Junaid",greeting,English,v2/greeting/4,train
+"good afternoon speaking from Multan",greeting,English,v2/greeting/4,train
+"hey you've got Ali on the phone",greeting,English,v2/greeting/4,train
+"hello again it's been a while",greeting,English,v2/greeting/5,train
+"hey I'm calling you back again",greeting,English,v2/greeting/5,train
+"good to talk to you again hello",greeting,English,v2/greeting/5,train
+"hi it's me from yesterday",greeting,English,v2/greeting/5,train
+"hello I'm back on the line",greeting,English,v2/greeting/5,train
+"well hi there",greeting,English,v2/greeting/6,train
+"hey good afternoon",greeting,English,v2/greeting/6,train
+"okay hello doctor",greeting,English,v2/greeting/6,train
+"hi everyone at the desk",greeting,English,v2/greeting/6,train
+"morning how are we",greeting,English,v2/greeting/6,train
+"hi am I speaking to a machine",greeting,English,v2/greeting/7,train
+"hello is this the AI desk",greeting,English,v2/greeting/7,train
+"hey who am I talking with",greeting,English,v2/greeting/7,train
+"hi are you the clinic assistant",greeting,English,v2/greeting/7,train
+"salaam is that reception on the phone",greeting,English,v2/greeting/7,train
+"hallo anybody home",greeting,English,v2/greeting/8,train
+"hey uh hi",greeting,English,v2/greeting/8,train
+"hell low good evening",greeting,English,v2/greeting/8,train
+"good morn in doctor",greeting,English,v2/greeting/8,train
+"hi hi is this on",greeting,English,v2/greeting/8,train
+"assalamualaikum aap kaise hain",greeting,Roman Urdu or mixed,v2/greeting/9,train
+"jee salam meri awaaz aa rahi hai",greeting,Roman Urdu or mixed,v2/greeting/9,train
+"salam doctor sahib kaisay hain",greeting,Roman Urdu or mixed,v2/greeting/9,train
+"hello ji sab theek hai",greeting,Roman Urdu or mixed,v2/greeting/9,train
+"adaab arz hai",greeting,Roman Urdu or mixed,v2/greeting/9,train
+"hello kya yeh MediCare hai",greeting,Roman Urdu or mixed,v2/greeting/10,train
+"jee clinic se bol rahe hain",greeting,Roman Urdu or mixed,v2/greeting/10,train
+"hello aap sun rahe hain mujhe",greeting,Roman Urdu or mixed,v2/greeting/10,train
+"salam kya haal chaal hain",greeting,Roman Urdu or mixed,v2/greeting/10,train
+"ji wa alaikum assalam",greeting,Roman Urdu or mixed,v2/greeting/10,train
+"hello main Zain bol raha hoon",greeting,Roman Urdu or mixed,v2/greeting/11,train
+"salam ma'am kaisi hain",greeting,Roman Urdu or mixed,v2/greeting/11,train
+"assalam o alaikum kya aap reception se hain",greeting,Roman Urdu or mixed,v2/greeting/11,train
+"salam subah bakhair",greeting,Roman Urdu or mixed,v2/greeting/11,train
+"hello ji kaun bol raha hai",greeting,Roman Urdu or mixed,v2/greeting/11,train
+"hey did the call connect",greeting,English,v2/greeting/val,validation
+"greetings from Karachi",greeting,English,v2/greeting/val,validation
+"good evening who is this speaking",greeting,English,v2/greeting/val,validation
+"assalam alaikum janab",greeting,Roman Urdu or mixed,v2/greeting/val,validation
+"hello meri baat sunai de rahi hai",greeting,Roman Urdu or mixed,v2/greeting/val,validation
+"is there a human who could help instead",human_assistance,English,v2/human_assistance/0,train
+"I want someone I can actually talk to",human_assistance,English,v2/human_assistance/0,train
+"let me speak to a member of staff",human_assistance,English,v2/human_assistance/0,train
+"can you connect me with a live person",human_assistance,English,v2/human_assistance/0,train
+"I need assistance from somebody at the clinic",human_assistance,English,v2/human_assistance/0,train
+"put me through to the main desk",human_assistance,English,v2/human_assistance/1,train
+"let reception pick up the call",human_assistance,English,v2/human_assistance/1,train
+"can you pass the line to your colleague",human_assistance,English,v2/human_assistance/1,train
+"I'd rather speak directly with the receptionist",human_assistance,English,v2/human_assistance/1,train
+"please transfer this call to the counter",human_assistance,English,v2/human_assistance/1,train
+"can I leave a message for Dr Malik",human_assistance,English,v2/human_assistance/2,train
+"I have something to pass on to my doctor",human_assistance,English,v2/human_assistance/2,train
+"please write down a note for the nurse",human_assistance,English,v2/human_assistance/2,train
+"could you relay a request to reception",human_assistance,English,v2/human_assistance/2,train
+"take a message for your supervisor",human_assistance,English,v2/human_assistance/2,train
+"can a staff member phone me after lunch",human_assistance,English,v2/human_assistance/3,train
+"please arrange for somebody to call back",human_assistance,English,v2/human_assistance/3,train
+"I want the doctor to return my call",human_assistance,English,v2/human_assistance/3,train
+"could they contact me when they're free",human_assistance,English,v2/human_assistance/3,train
+"let them know I'm waiting for a callback",human_assistance,English,v2/human_assistance/3,train
+"I need to raise an issue with your manager",human_assistance,English,v2/human_assistance/4,train
+"who can I talk to about a complaint",human_assistance,English,v2/human_assistance/4,train
+"let me speak to whoever is in charge",human_assistance,English,v2/human_assistance/4,train
+"could you escalate my concern to management",human_assistance,English,v2/human_assistance/4,train
+"I want to report a problem with reception",human_assistance,English,v2/human_assistance/4,train
+"can I be transferred to the billing office",human_assistance,English,v2/human_assistance/5,train
+"connect me to the records clerk",human_assistance,English,v2/human_assistance/5,train
+"I need someone from administration on the phone",human_assistance,English,v2/human_assistance/5,train
+"please get the lab staff on the line",human_assistance,English,v2/human_assistance/5,train
+"could I talk directly to a nurse",human_assistance,English,v2/human_assistance/5,train
+"I don't think the bot understands please transfer me",human_assistance,English,v2/human_assistance/6,train
+"how do I reach a human operator",human_assistance,English,v2/human_assistance/6,train
+"can I skip this menu and talk to someone",human_assistance,English,v2/human_assistance/6,train
+"give me a live representative please",human_assistance,English,v2/human_assistance/6,train
+"I am done with this robot put someone on",human_assistance,English,v2/human_assistance/6,train
+"won't discuss that with a computer get me staff",human_assistance,English,v2/human_assistance/7,train
+"please let a person handle this privately",human_assistance,English,v2/human_assistance/7,train
+"I have a sensitive message for a human",human_assistance,English,v2/human_assistance/7,train
+"can a real person sort out my booking",human_assistance,English,v2/human_assistance/7,train
+"please have reception explain the problem",human_assistance,English,v2/human_assistance/7,train
+"could ya patch me through to a person",human_assistance,English,v2/human_assistance/8,train
+"human agent uh please",human_assistance,English,v2/human_assistance/8,train
+"call back from the front desk",human_assistance,English,v2/human_assistance/8,train
+"need to speak to the recep tionist",human_assistance,English,v2/human_assistance/8,train
+"an operator if possible",human_assistance,English,v2/human_assistance/8,train
+"mujhe kisi bande se baat karni hai",human_assistance,Roman Urdu or mixed,v2/human_assistance/9,train
+"staff ko phone dein please",human_assistance,Roman Urdu or mixed,v2/human_assistance/9,train
+"kya aap receptionist se mila sakte hain",human_assistance,Roman Urdu or mixed,v2/human_assistance/9,train
+"asli insan se baat kara do",human_assistance,Roman Urdu or mixed,v2/human_assistance/9,train
+"operator ko line pe le aao",human_assistance,Roman Urdu or mixed,v2/human_assistance/9,train
+"mera message doctor ko de dena",human_assistance,Roman Urdu or mixed,v2/human_assistance/10,train
+"mujhe wapas phone karwa dein",human_assistance,Roman Urdu or mixed,v2/human_assistance/10,train
+"kisi se kehna call kar lein",human_assistance,Roman Urdu or mixed,v2/human_assistance/10,train
+"nurse ke liye paigham likh lein",human_assistance,Roman Urdu or mixed,v2/human_assistance/10,train
+"reception se callback chahiye",human_assistance,Roman Urdu or mixed,v2/human_assistance/10,train
+"meri shikayat manager tak pohncha dein",human_assistance,Roman Urdu or mixed,v2/human_assistance/11,train
+"machine se baat nahi karni insan chahiye",human_assistance,Roman Urdu or mixed,v2/human_assistance/11,train
+"call transfer kar dein staff ko",human_assistance,Roman Urdu or mixed,v2/human_assistance/11,train
+"mujhe office walay se baat karni thi",human_assistance,Roman Urdu or mixed,v2/human_assistance/11,train
+"kisi zimmedar se milwa dain",human_assistance,Roman Urdu or mixed,v2/human_assistance/11,train
+"someone at the clinic needs to return my call",human_assistance,English,v2/human_assistance/val,validation
+"I need a word with the duty manager",human_assistance,English,v2/human_assistance/val,validation
+"can I record a message for someone there",human_assistance,English,v2/human_assistance/val,validation
+"mujhay doctor se phone par baat karni hai",human_assistance,Roman Urdu or mixed,v2/human_assistance/val,validation
+"plz call receptionist ko forward kardo",human_assistance,Roman Urdu or mixed,v2/human_assistance/val,validation
+"I can barely breathe right now",emergency,English,v2/emergency/0,train
+"my son has stopped breathing please help",emergency,English,v2/emergency/0,train
+"she's gasping and can't catch her breath",emergency,English,v2/emergency/0,train
+"I have severe trouble breathing",emergency,English,v2/emergency/0,train
+"he is choking on something and turning blue",emergency,English,v2/emergency/0,train
+"there is a crushing pain across my chest",emergency,English,v2/emergency/1,train
+"my father is having a heart attack",emergency,English,v2/emergency/1,train
+"I have chest pressure and feel faint",emergency,English,v2/emergency/1,train
+"sudden chest pain I need urgent help",emergency,English,v2/emergency/1,train
+"my chest is tight I can hardly breathe",emergency,English,v2/emergency/1,train
+"she fell down and is not responding",emergency,English,v2/emergency/2,train
+"my baby won't wake up at all",emergency,English,v2/emergency/2,train
+"he passed out and is still unconscious",emergency,English,v2/emergency/2,train
+"I've found someone unconscious on the floor",emergency,English,v2/emergency/2,train
+"my mother collapsed and isn't moving",emergency,English,v2/emergency/2,train
+"the cut won't stop bleeding",emergency,English,v2/emergency/3,train
+"a lot of blood is coming out and he's faint",emergency,English,v2/emergency/3,train
+"she is bleeding badly after an accident",emergency,English,v2/emergency/3,train
+"we can't control the bleeding",emergency,English,v2/emergency/3,train
+"there's heavy bleeding I need an ambulance",emergency,English,v2/emergency/3,train
+"my dad's face has suddenly drooped on one side",emergency,English,v2/emergency/4,train
+"he can't speak properly I think it's a stroke",emergency,English,v2/emergency/4,train
+"her arm went weak and her speech is slurred",emergency,English,v2/emergency/4,train
+"my face is numb all of a sudden and I can't talk",emergency,English,v2/emergency/4,train
+"we think she's having a stroke right now",emergency,English,v2/emergency/4,train
+"my child may have swallowed poison",emergency,English,v2/emergency/5,train
+"someone has taken a whole bottle of pills",emergency,English,v2/emergency/5,train
+"I took an overdose and need help",emergency,English,v2/emergency/5,train
+"he drank something poisonous",emergency,English,v2/emergency/5,train
+"my friend says he's going to kill himself",emergency,English,v2/emergency/5,train
+"I need emergency help right away",emergency,English,v2/emergency/6,train
+"where is the ambulance please hurry",emergency,English,v2/emergency/6,train
+"a serious accident just happened send help",emergency,English,v2/emergency/6,train
+"this is a medical emergency somebody help us",emergency,English,v2/emergency/6,train
+"get an ambulance quickly he's badly hurt",emergency,English,v2/emergency/6,train
+"he's having a seizure and it's not stopping",emergency,English,v2/emergency/7,train
+"she can't breathe after a severe allergic reaction",emergency,English,v2/emergency/7,train
+"my tongue is swelling and throat feels closed",emergency,English,v2/emergency/7,train
+"the baby is having convulsions",emergency,English,v2/emergency/7,train
+"my brother has a bad head injury and is unresponsive",emergency,English,v2/emergency/7,train
+"can't breeth properly need help",emergency,English,v2/emergency/8,train
+"she's having a heart a tack",emergency,English,v2/emergency/8,train
+"we need an am bu lance urgently",emergency,English,v2/emergency/8,train
+"un conscious after a fall",emergency,English,v2/emergency/8,train
+"he has sudden pains in the chest help",emergency,English,v2/emergency/8,train
+"saans lene mein bohat mushkil ho rahi hai",emergency,Roman Urdu or mixed,v2/emergency/9,train
+"bachay ki saans ruk gayi hai",emergency,Roman Urdu or mixed,v2/emergency/9,train
+"seena dard kar raha hai saans nahi aa rahi",emergency,Roman Urdu or mixed,v2/emergency/9,train
+"abu ko heart attack ho raha hai",emergency,Roman Urdu or mixed,v2/emergency/9,train
+"mera dum ghut raha hai jaldi madad karein",emergency,Roman Urdu or mixed,v2/emergency/9,train
+"ammi behosh ho gayi hain uth nahi rahi",emergency,Roman Urdu or mixed,v2/emergency/10,train
+"accident hua hai bohat khoon nikal raha hai",emergency,Roman Urdu or mixed,v2/emergency/10,train
+"bleeding ruk nahi rahi ambulance chahiye",emergency,Roman Urdu or mixed,v2/emergency/10,train
+"jaldi ambulance bhej dein emergency hai",emergency,Roman Urdu or mixed,v2/emergency/10,train
+"bachay ne zehar pee liya hai",emergency,Roman Urdu or mixed,v2/emergency/10,train
+"mareez ko hosh nahi aa raha",emergency,Roman Urdu or mixed,v2/emergency/11,train
+"seene mein shadeed dard ho raha hai",emergency,Roman Urdu or mixed,v2/emergency/11,train
+"achanak bol nahi pa rahe stroke lagta hai",emergency,Roman Urdu or mixed,v2/emergency/11,train
+"unhein doray par rahe hain emergency hai",emergency,Roman Urdu or mixed,v2/emergency/11,train
+"meri saans band ho rahi hai help",emergency,Roman Urdu or mixed,v2/emergency/11,train
+"my sister is struggling for breath and went blue",emergency,English,v2/emergency/val,validation
+"blood is pouring from a wound and he fainted",emergency,English,v2/emergency/val,validation
+"somebody is having a seizure in the car",emergency,English,v2/emergency/val,validation
+"foran madad chahiye saans ruk rahi hai",emergency,Roman Urdu or mixed,v2/emergency/val,validation
+"patient behosh para hai ambulance bhejen",emergency,Roman Urdu or mixed,v2/emergency/val,validation
+"can you tell me if I have diabetes",other,English,v2/other/0,train
+"is this rash serious",other,English,v2/other/0,train
+"what should I take for a headache",other,English,v2/other/0,train
+"I want to know if this medicine is safe",other,English,v2/other/0,train
+"can you explain my symptoms",other,English,v2/other/0,train
+"what did my blood report say",other,English,v2/other/1,train
+"read me the results please",other,English,v2/other/1,train
+"can you interpret the scan for me",other,English,v2/other/1,train
+"do my test numbers look normal",other,English,v2/other/1,train
+"please explain the findings in my report",other,English,v2/other/1,train
+"my prescription ran out can you refill it",other,English,v2/other/2,train
+"could you renew my sick note",other,English,v2/other/2,train
+"please change the medication on my chart",other,English,v2/other/2,train
+"I need a medical certificate for work",other,English,v2/other/2,train
+"write me a prescription today",other,English,v2/other/2,train
+"all right that's enough",other,English,v2/other/3,train
+"thank you for your time goodbye",other,English,v2/other/3,train
+"no more questions from me",other,English,v2/other/3,train
+"okay you can hang up now",other,English,v2/other/3,train
+"thanks that was all I needed",other,English,v2/other/3,train
+"I missed the last bit could you repeat",other,English,v2/other/4,train
+"please speak more clearly",other,English,v2/other/4,train
+"give me a minute to check",other,English,v2/other/4,train
+"let me find a pen first",other,English,v2/other/4,train
+"the sound keeps cutting out",other,English,v2/other/4,train
+"yes that's correct",other,English,v2/other/5,train
+"no it's not that one",other,English,v2/other/5,train
+"perhaps I'll decide later",other,English,v2/other/5,train
+"I think the second one",other,English,v2/other/5,train
+"I have no idea what you mean",other,English,v2/other/5,train
+"is there a vacancy for a nurse",other,English,v2/other/6,train
+"I'm a vendor calling about a delivery",other,English,v2/other/6,train
+"we supply office chairs",other,English,v2/other/6,train
+"I want to send a job application",other,English,v2/other/6,train
+"can I submit a CV here",other,English,v2/other/6,train
+"I dialled you by mistake",other,English,v2/other/7,train
+"you're not who I meant to call",other,English,v2/other/7,train
+"I was looking for a pizza shop",other,English,v2/other/7,train
+"somebody gave me the wrong number",other,English,v2/other/7,train
+"I think I called the wrong place",other,English,v2/other/7,train
+"what's the cricket score today",other,English,v2/other/8,train
+"can you speak a bit of French",other,English,v2/other/8,train
+"tell me a story please",other,English,v2/other/8,train
+"what are you made of",other,English,v2/other/8,train
+"can you help me fix my phone",other,English,v2/other/8,train
+"mujhe dawai ka naam bata dein",other,Roman Urdu or mixed,v2/other/9,train
+"kya meri report theek hai",other,Roman Urdu or mixed,v2/other/9,train
+"is dard ke liye kya loon",other,Roman Urdu or mixed,v2/other/9,train
+"dawa kitni baar leni hai",other,Roman Urdu or mixed,v2/other/9,train
+"prescription dobara likh dein",other,Roman Urdu or mixed,v2/other/9,train
+"jee haan bilkul",other,Roman Urdu or mixed,v2/other/10,train
+"nahi abhi nahi chahiye",other,Roman Urdu or mixed,v2/other/10,train
+"acha phir kabhi sahi",other,Roman Urdu or mixed,v2/other/10,train
+"bas itna hi poochna tha shukriya",other,Roman Urdu or mixed,v2/other/10,train
+"khuda hafiz",other,Roman Urdu or mixed,v2/other/10,train
+"awaaz kat rahi hai",other,Roman Urdu or mixed,v2/other/11,train
+"dobara aahista se batain",other,Roman Urdu or mixed,v2/other/11,train
+"ek minute ruk jayein",other,Roman Urdu or mixed,v2/other/11,train
+"galat number lag gaya",other,Roman Urdu or mixed,v2/other/11,train
+"mujhe naukri chahiye",other,Roman Urdu or mixed,v2/other/11,train
+"this number is saved under the wrong name",other,English,v2/other/val,validation
+"sorry I didn't get any of that",other,English,v2/other/val,validation
+"I'm in a noisy place hold on",other,English,v2/other/val,validation
+"abhi kuch samajh nahi aaya",other,Roman Urdu or mixed,v2/other/val,validation
+"mujhe bus ka ticket chahiye",other,Roman Urdu or mixed,v2/other/val,validation

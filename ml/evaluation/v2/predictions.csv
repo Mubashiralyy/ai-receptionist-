@@ -1,0 +1,337 @@
+text,label,language,family,split,v1,v1_confidence,more_data_same_settings,more_data_same_settings_confidence,v2,v2_confidence
+I need an appointment,book_appointment,Unmarked (v1),book_appointment/0,historical_test,book_appointment,0.362435,book_appointment,0.532795,book_appointment,0.602833
+can I book a visit,book_appointment,Unmarked (v1),book_appointment/0,historical_test,book_appointment,0.416714,book_appointment,0.867756,book_appointment,0.961879
+book me in please,book_appointment,Unmarked (v1),book_appointment/0,historical_test,book_appointment,0.842363,book_appointment,0.991695,book_appointment,0.999794
+I'd like to schedule a consultation,book_appointment,Unmarked (v1),book_appointment/0,historical_test,book_appointment,0.666104,book_appointment,0.923491,book_appointment,0.992521
+could I make an appointment,book_appointment,Unmarked (v1),book_appointment/0,historical_test,reschedule_appointment,0.234776,book_appointment,0.740311,book_appointment,0.904905
+please arrange a meeting with a doctor,book_appointment,Unmarked (v1),book_appointment/9,historical_test,book_appointment,0.497039,book_appointment,0.419054,book_appointment,0.639296
+I want the earliest consultation,book_appointment,Unmarked (v1),book_appointment/9,historical_test,book_appointment,0.342229,book_appointment,0.331958,book_appointment,0.655452
+pencil me in for Friday,book_appointment,Unmarked (v1),book_appointment/9,historical_test,book_appointment,0.418759,book_appointment,0.521891,book_appointment,0.626415
+any chance of getting booked,book_appointment,Unmarked (v1),book_appointment/9,historical_test,consultation_fees,0.163182,doctor_availability,0.405996,doctor_availability,0.641102
+I need to get seen this week,book_appointment,Unmarked (v1),book_appointment/9,historical_test,human_assistance,0.199604,human_assistance,0.190046,doctor_availability,0.278553
+take me off the schedule,cancel_appointment,Unmarked (v1),cancel_appointment/2,historical_test,book_appointment,0.206402,book_appointment,0.314302,reschedule_appointment,0.432205
+remove my name from the list,cancel_appointment,Unmarked (v1),cancel_appointment/2,historical_test,reschedule_appointment,0.279609,cancel_appointment,0.760413,cancel_appointment,0.974205
+clear my slot,cancel_appointment,Unmarked (v1),cancel_appointment/2,historical_test,cancel_appointment,0.522047,cancel_appointment,0.668813,cancel_appointment,0.864972
+delete my reservation,cancel_appointment,Unmarked (v1),cancel_appointment/2,historical_test,cancel_appointment,0.438300,cancel_appointment,0.507912,cancel_appointment,0.789606
+scrap my booking,cancel_appointment,Unmarked (v1),cancel_appointment/2,historical_test,cancel_appointment,0.622185,cancel_appointment,0.635564,cancel_appointment,0.857741
+call off my checkup,cancel_appointment,Unmarked (v1),cancel_appointment/3,historical_test,cancel_appointment,0.275520,cancel_appointment,0.578232,cancel_appointment,0.825824
+cancel the dentist please,cancel_appointment,Unmarked (v1),cancel_appointment/3,historical_test,cancel_appointment,0.644333,cancel_appointment,0.939362,cancel_appointment,0.990396
+stop the follow up,cancel_appointment,Unmarked (v1),cancel_appointment/3,historical_test,book_appointment,0.537286,book_appointment,0.287259,book_appointment,0.474980
+drop my heart appointment,cancel_appointment,Unmarked (v1),cancel_appointment/3,historical_test,cancel_appointment,0.349505,cancel_appointment,0.489453,cancel_appointment,0.722355
+cancel my consultation with Dr Ali,cancel_appointment,Unmarked (v1),cancel_appointment/3,historical_test,cancel_appointment,0.524479,cancel_appointment,0.791937,cancel_appointment,0.956836
+reschedule my appointment,reschedule_appointment,Unmarked (v1),reschedule_appointment/0,historical_test,cancel_appointment,0.390113,reschedule_appointment,0.860477,reschedule_appointment,0.987562
+move my visit,reschedule_appointment,Unmarked (v1),reschedule_appointment/0,historical_test,reschedule_appointment,0.873448,reschedule_appointment,0.962692,reschedule_appointment,0.998282
+can I change my booking,reschedule_appointment,Unmarked (v1),reschedule_appointment/0,historical_test,reschedule_appointment,0.596914,reschedule_appointment,0.933537,reschedule_appointment,0.989672
+switch my appointment time,reschedule_appointment,Unmarked (v1),reschedule_appointment/0,historical_test,cancel_appointment,0.450392,reschedule_appointment,0.910719,reschedule_appointment,0.987581
+I need to reschedule,reschedule_appointment,Unmarked (v1),reschedule_appointment/0,historical_test,reschedule_appointment,0.393712,reschedule_appointment,0.722243,reschedule_appointment,0.957615
+bring my appointment forward,reschedule_appointment,Unmarked (v1),reschedule_appointment/2,historical_test,cancel_appointment,0.589041,reschedule_appointment,0.416296,reschedule_appointment,0.563544
+move me up a day,reschedule_appointment,Unmarked (v1),reschedule_appointment/2,historical_test,reschedule_appointment,0.328809,reschedule_appointment,0.750302,reschedule_appointment,0.946754
+can I come earlier instead,reschedule_appointment,Unmarked (v1),reschedule_appointment/2,historical_test,reschedule_appointment,0.366520,reschedule_appointment,0.847473,reschedule_appointment,0.981034
+advance my booking,reschedule_appointment,Unmarked (v1),reschedule_appointment/2,historical_test,cancel_appointment,0.779946,reschedule_appointment,0.494910,reschedule_appointment,0.674008
+I'd like an earlier slot instead,reschedule_appointment,Unmarked (v1),reschedule_appointment/2,historical_test,reschedule_appointment,0.331312,reschedule_appointment,0.602552,reschedule_appointment,0.802162
+when does Dr Malik sit,doctor_availability,Unmarked (v1),doctor_availability/1,historical_test,doctor_information,0.356962,doctor_availability,0.614694,doctor_availability,0.863855
+is Hassan in tomorrow,doctor_availability,Unmarked (v1),doctor_availability/1,historical_test,book_appointment,0.241648,doctor_availability,0.413003,doctor_availability,0.676543
+is Ayesha working on Friday,doctor_availability,Unmarked (v1),doctor_availability/1,historical_test,clinic_timings,0.148208,clinic_timings,0.277525,clinic_timings,0.393867
+what days is Dr Khan here,doctor_availability,Unmarked (v1),doctor_availability/1,historical_test,doctor_information,0.428042,doctor_information,0.309131,doctor_availability,0.515755
+can I see Raza tonight,doctor_availability,Unmarked (v1),doctor_availability/1,historical_test,book_appointment,0.357018,book_appointment,0.207569,book_appointment,0.361449
+does she have room at five,doctor_availability,Unmarked (v1),doctor_availability/5,historical_test,doctor_information,0.212957,doctor_information,0.181106,doctor_availability,0.224491
+is ten still open,doctor_availability,Unmarked (v1),doctor_availability/5,historical_test,clinic_timings,0.609916,clinic_timings,0.729987,clinic_timings,0.919485
+any cancellations this afternoon,doctor_availability,Unmarked (v1),doctor_availability/5,historical_test,cancel_appointment,0.200085,doctor_availability,0.299090,cancel_appointment,0.526384
+is tomorrow fully booked,doctor_availability,Unmarked (v1),doctor_availability/5,historical_test,book_appointment,0.144529,doctor_availability,0.325012,doctor_availability,0.461411
+any gaps on Saturday,doctor_availability,Unmarked (v1),doctor_availability/5,historical_test,clinic_timings,0.183435,doctor_availability,0.546579,doctor_availability,0.742033
+is there a lady doctor,doctor_information,Unmarked (v1),doctor_information/4,historical_test,doctor_information,0.402334,doctor_information,0.515418,doctor_information,0.736145
+do you have a female consultant,doctor_information,Unmarked (v1),doctor_information/4,historical_test,consultation_fees,0.224825,doctor_information,0.391307,doctor_information,0.722160
+can I see a woman physician,doctor_information,Unmarked (v1),doctor_information/4,historical_test,book_appointment,0.317630,doctor_information,0.509677,doctor_information,0.859085
+male doctor names please,doctor_information,Unmarked (v1),doctor_information/4,historical_test,doctor_information,0.490634,doctor_information,0.840734,doctor_information,0.988892
+who are the women on staff,doctor_information,Unmarked (v1),doctor_information/4,historical_test,doctor_information,0.353685,doctor_information,0.351176,doctor_information,0.466486
+doctor ka naam batayen,doctor_information,Unmarked (v1),doctor_information/6,historical_test,doctor_information,0.216230,doctor_information,0.702255,doctor_information,0.926022
+inke paas konsi degree hai,doctor_information,Unmarked (v1),doctor_information/6,historical_test,service_information,0.148495,specialty_information,0.174866,specialty_information,0.244245
+doctor ka tajurba kitna hai,doctor_information,Unmarked (v1),doctor_information/6,historical_test,consultation_fees,0.236251,consultation_fees,0.677465,consultation_fees,0.920837
+kaun se doctor hain,doctor_information,Unmarked (v1),doctor_information/6,historical_test,doctor_information,0.273896,doctor_information,0.778512,doctor_information,0.952974
+koi lady doctor hai,doctor_information,Unmarked (v1),doctor_information/6,historical_test,doctor_availability,0.481362,doctor_information,0.397914,doctor_information,0.616838
+do you have dermatology,specialty_information,Unmarked (v1),specialty_information/2,historical_test,specialty_information,0.349442,specialty_information,0.742742,specialty_information,0.923385
+is there a skin department,specialty_information,Unmarked (v1),specialty_information/2,historical_test,specialty_information,0.749084,specialty_information,0.963086,specialty_information,0.990001
+what is dermatology for,specialty_information,Unmarked (v1),specialty_information/2,historical_test,consultation_fees,0.233887,specialty_information,0.634548,specialty_information,0.866155
+which specialty covers hair,specialty_information,Unmarked (v1),specialty_information/2,historical_test,specialty_information,0.765744,specialty_information,0.938768,specialty_information,0.995962
+skin clinic hai,specialty_information,Unmarked (v1),specialty_information/2,historical_test,specialty_information,0.260354,clinic_timings,0.257679,specialty_information,0.312198
+what does orthopaedics cover,specialty_information,Unmarked (v1),specialty_information/4,historical_test,specialty_information,0.219266,specialty_information,0.881181,specialty_information,0.992997
+is there a bone department,specialty_information,Unmarked (v1),specialty_information/4,historical_test,specialty_information,0.869974,specialty_information,0.956329,specialty_information,0.991368
+do you have a joint clinic,specialty_information,Unmarked (v1),specialty_information/4,historical_test,specialty_information,0.499100,specialty_information,0.639697,specialty_information,0.846168
+ortho specialty here,specialty_information,Unmarked (v1),specialty_information/4,historical_test,specialty_information,0.641770,specialty_information,0.930799,specialty_information,0.994706
+which department sees bones,specialty_information,Unmarked (v1),specialty_information/4,historical_test,specialty_information,0.409883,specialty_information,0.695226,specialty_information,0.841518
+do you close for lunch,clinic_timings,Unmarked (v1),clinic_timings/7,historical_test,clinic_timings,0.575564,clinic_timings,0.639187,clinic_timings,0.868028
+afternoon break time,clinic_timings,Unmarked (v1),clinic_timings/7,historical_test,book_appointment,0.195338,clinic_timings,0.583964,clinic_timings,0.875682
+do you shut during prayers,clinic_timings,Unmarked (v1),clinic_timings/7,historical_test,service_information,0.288601,clinic_timings,0.276688,clinic_timings,0.420313
+when does reception reopen,clinic_timings,Unmarked (v1),clinic_timings/7,historical_test,doctor_availability,0.436846,clinic_timings,0.825130,clinic_timings,0.948216
+is there a midday break,clinic_timings,Unmarked (v1),clinic_timings/7,historical_test,emergency,0.198333,clinic_timings,0.258479,clinic_timings,0.491394
+are you open all night,clinic_timings,Unmarked (v1),clinic_timings/9,historical_test,clinic_timings,0.860341,clinic_timings,0.883713,clinic_timings,0.969031
+is this a twenty four hour clinic,clinic_timings,Unmarked (v1),clinic_timings/9,historical_test,greeting,0.299593,clinic_timings,0.248599,clinic_timings,0.375192
+evening hours please,clinic_timings,Unmarked (v1),clinic_timings/9,historical_test,clinic_timings,0.491570,clinic_timings,0.847780,clinic_timings,0.975230
+which days are you closed,clinic_timings,Unmarked (v1),clinic_timings/9,historical_test,clinic_timings,0.640704,clinic_timings,0.810041,clinic_timings,0.966669
+what are your working days,clinic_timings,Unmarked (v1),clinic_timings/9,historical_test,clinic_timings,0.411506,clinic_timings,0.767668,clinic_timings,0.951455
+Dr Malik's fee,consultation_fees,Unmarked (v1),consultation_fees/1,historical_test,consultation_fees,0.374336,consultation_fees,0.661328,consultation_fees,0.915499
+how much does Hassan charge,consultation_fees,Unmarked (v1),consultation_fees/1,historical_test,consultation_fees,0.875548,consultation_fees,0.920784,consultation_fees,0.988274
+what does Dr Ali cost,consultation_fees,Unmarked (v1),consultation_fees/1,historical_test,doctor_information,0.535973,consultation_fees,0.401513,consultation_fees,0.691304
+price for a visit with Sana,consultation_fees,Unmarked (v1),consultation_fees/1,historical_test,consultation_fees,0.611936,consultation_fees,0.708139,consultation_fees,0.928002
+Dr Khan charges please,consultation_fees,Unmarked (v1),consultation_fees/1,historical_test,consultation_fees,0.515191,consultation_fees,0.563786,consultation_fees,0.859856
+does insurance cover consultation,consultation_fees,Unmarked (v1),consultation_fees/9,historical_test,consultation_fees,0.185224,consultation_fees,0.526056,consultation_fees,0.649514
+do I pay the doctor separately,consultation_fees,Unmarked (v1),consultation_fees/9,historical_test,consultation_fees,0.283262,consultation_fees,0.725781,consultation_fees,0.929943
+can I pay the fee by card,consultation_fees,Unmarked (v1),consultation_fees/9,historical_test,consultation_fees,0.648984,consultation_fees,0.861286,consultation_fees,0.984094
+is tax included in the fee,consultation_fees,Unmarked (v1),consultation_fees/9,historical_test,consultation_fees,0.365954,consultation_fees,0.641528,consultation_fees,0.909432
+new patient price,consultation_fees,Unmarked (v1),consultation_fees/9,historical_test,book_appointment,0.286798,consultation_fees,0.653042,consultation_fees,0.910894
+do you offer physiotherapy,service_information,Unmarked (v1),service_information/6,historical_test,service_information,0.389159,service_information,0.917309,service_information,0.987964
+is nutrition counselling available,service_information,Unmarked (v1),service_information/6,historical_test,doctor_availability,0.369167,doctor_availability,0.349383,service_information,0.504821
+are vaccinations offered,service_information,Unmarked (v1),service_information/6,historical_test,service_information,0.147545,service_information,0.520352,service_information,0.807898
+do you provide maternity services,service_information,Unmarked (v1),service_information/6,historical_test,service_information,0.494026,service_information,0.866299,service_information,0.959357
+home sample collection available,service_information,Unmarked (v1),service_information/6,historical_test,service_information,0.334927,service_information,0.703744,service_information,0.962523
+can I collect my report,service_information,Unmarked (v1),service_information/8,historical_test,cancel_appointment,0.331354,other,0.391312,other,0.460594
+how long for lab results,service_information,Unmarked (v1),service_information/8,historical_test,consultation_fees,0.196745,service_information,0.507447,service_information,0.740913
+is there a pharmacy,service_information,Unmarked (v1),service_information/8,historical_test,greeting,0.205439,service_information,0.437764,service_information,0.832834
+do you do online consultations,service_information,Unmarked (v1),service_information/8,historical_test,consultation_fees,0.282412,service_information,0.615424,service_information,0.746657
+are home visits offered,service_information,Unmarked (v1),service_information/8,historical_test,specialty_information,0.176996,service_information,0.642270,service_information,0.946586
+where are you,location_information,Unmarked (v1),location_information/0,historical_test,location_information,0.666727,location_information,0.862803,location_information,0.964039
+clinic location please,location_information,Unmarked (v1),location_information/0,historical_test,location_information,0.377126,location_information,0.875534,location_information,0.980310
+where is the clinic located,location_information,Unmarked (v1),location_information/0,historical_test,location_information,0.756670,location_information,0.967012,location_information,0.997179
+tell me the address,location_information,Unmarked (v1),location_information/0,historical_test,other,0.205803,location_information,0.452929,location_information,0.794437
+what's your exact location,location_information,Unmarked (v1),location_information/0,historical_test,location_information,0.510980,location_information,0.808647,location_information,0.959684
+clinic kahan hai,location_information,Unmarked (v1),location_information/6,historical_test,specialty_information,0.465240,location_information,0.562377,location_information,0.760231
+pata bata dein,location_information,Unmarked (v1),location_information/6,historical_test,consultation_fees,0.173212,location_information,0.348152,location_information,0.627437
+location bhej den,location_information,Unmarked (v1),location_information/6,historical_test,location_information,0.251754,location_information,0.431761,location_information,0.740868
+rasta samjha dein,location_information,Unmarked (v1),location_information/6,historical_test,human_assistance,0.225882,location_information,0.209143,location_information,0.397999
+kis shehar mein hain,location_information,Unmarked (v1),location_information/6,historical_test,service_information,0.160203,location_information,0.325306,location_information,0.474383
+how are you,greeting,Unmarked (v1),greeting/3,historical_test,clinic_timings,0.335892,greeting,0.544311,greeting,0.773751
+how's it going,greeting,Unmarked (v1),greeting/3,historical_test,reschedule_appointment,0.154924,emergency,0.150657,emergency,0.257899
+hope you're doing well,greeting,Unmarked (v1),greeting/3,historical_test,clinic_timings,0.170412,other,0.202300,clinic_timings,0.245141
+how do you do,greeting,Unmarked (v1),greeting/3,historical_test,service_information,0.221072,service_information,0.545907,service_information,0.438579
+how's your day,greeting,Unmarked (v1),greeting/3,historical_test,other,0.184893,clinic_timings,0.590386,clinic_timings,0.844756
+hey my name is Sara,greeting,Unmarked (v1),greeting/8,historical_test,doctor_information,0.296148,greeting,0.398499,greeting,0.527213
+hello this is Ahmed,greeting,Unmarked (v1),greeting/8,historical_test,greeting,0.854622,greeting,0.894061,greeting,0.984629
+hi I'm calling from Lahore,greeting,Unmarked (v1),greeting/8,historical_test,greeting,0.185347,greeting,0.450332,greeting,0.534024
+good morning it's Bilal,greeting,Unmarked (v1),greeting/8,historical_test,greeting,0.626456,greeting,0.801102,greeting,0.954726
+hello it's me again,greeting,Unmarked (v1),greeting/8,historical_test,greeting,0.559800,greeting,0.950333,greeting,0.996640
+I'd like to leave a message,human_assistance,Unmarked (v1),human_assistance/2,historical_test,other,0.215522,human_assistance,0.671593,human_assistance,0.904553
+take a note for the doctor,human_assistance,Unmarked (v1),human_assistance/2,historical_test,consultation_fees,0.220374,consultation_fees,0.401059,consultation_fees,0.582048
+please pass on a message,human_assistance,Unmarked (v1),human_assistance/2,historical_test,human_assistance,0.195940,human_assistance,0.908583,human_assistance,0.993173
+can you tell the staff something,human_assistance,Unmarked (v1),human_assistance/2,historical_test,human_assistance,0.136054,human_assistance,0.355122,human_assistance,0.637055
+record my request,human_assistance,Unmarked (v1),human_assistance/2,historical_test,cancel_appointment,0.498378,cancel_appointment,0.432242,cancel_appointment,0.559788
+I don't want a robot,human_assistance,Unmarked (v1),human_assistance/5,historical_test,human_assistance,0.225995,human_assistance,0.396000,human_assistance,0.712038
+stop the automated menu,human_assistance,Unmarked (v1),human_assistance/5,historical_test,location_information,0.274494,location_information,0.249574,location_information,0.358559
+is there a live agent,human_assistance,Unmarked (v1),human_assistance/5,historical_test,greeting,0.144754,specialty_information,0.190920,human_assistance,0.324489
+no more bots,human_assistance,Unmarked (v1),human_assistance/5,historical_test,other,0.582221,other,0.788792,other,0.957309
+I can't deal with this machine,human_assistance,Unmarked (v1),human_assistance/5,historical_test,greeting,0.231453,human_assistance,0.282387,human_assistance,0.376702
+saans nahi aa rahi,emergency,Unmarked (v1),emergency/6,historical_test,other,0.405793,emergency,0.707008,emergency,0.902376
+seene mein sakht dard hai,emergency,Unmarked (v1),emergency/6,historical_test,book_appointment,0.189191,emergency,0.305180,emergency,0.484582
+bohat khoon beh raha hai,emergency,Unmarked (v1),emergency/6,historical_test,specialty_information,0.165989,emergency,0.672398,emergency,0.885856
+woh behosh hai,emergency,Unmarked (v1),emergency/6,historical_test,specialty_information,0.197773,emergency,0.261029,emergency,0.520574
+ambulance bulao,emergency,Unmarked (v1),emergency/6,historical_test,emergency,0.451931,emergency,0.831146,emergency,0.973912
+took too many pills,emergency,Unmarked (v1),emergency/8,historical_test,other,0.107433,emergency,0.192880,emergency,0.371459
+I swallowed poison,emergency,Unmarked (v1),emergency/8,historical_test,reschedule_appointment,0.112404,emergency,0.468019,emergency,0.820376
+I just overdosed,emergency,Unmarked (v1),emergency/8,historical_test,emergency,0.245794,emergency,0.335535,emergency,0.689225
+I want to kill myself,emergency,Unmarked (v1),emergency/8,historical_test,human_assistance,0.322318,human_assistance,0.175870,human_assistance,0.206208
+I'm about to hurt myself,emergency,Unmarked (v1),emergency/8,historical_test,doctor_information,0.173771,human_assistance,0.126940,greeting,0.209488
+I need a prescription,other,Unmarked (v1),other/1,historical_test,human_assistance,0.310665,other,0.652573,other,0.936582
+what medicine should I take,other,Unmarked (v1),other/1,historical_test,location_information,0.406768,other,0.353805,other,0.531095
+tell me what's wrong with me,other,Unmarked (v1),other/1,historical_test,other,0.551294,other,0.756775,other,0.956857
+should I take antibiotics,other,Unmarked (v1),other/1,historical_test,location_information,0.391761,location_information,0.329719,location_information,0.489415
+can you diagnose this,other,Unmarked (v1),other/1,historical_test,greeting,0.470043,other,0.239703,greeting,0.345667
+repeat that,other,Unmarked (v1),other/3,historical_test,other,0.276903,other,0.646529,other,0.890045
+pardon,other,Unmarked (v1),other/3,historical_test,other,0.105128,other,0.124929,location_information,0.175593
+I didn't catch it,other,Unmarked (v1),other/3,historical_test,reschedule_appointment,0.270787,other,0.205516,other,0.371879
+say that again please,other,Unmarked (v1),other/3,historical_test,other,0.167043,other,0.361278,other,0.520171
+could you slow down,other,Unmarked (v1),other/3,historical_test,greeting,0.127742,human_assistance,0.176384,book_appointment,0.224161
+I need to get my grandfather in for his regular visit,book_appointment,English,v2/book_appointment/new-en,test,book_appointment,0.548399,book_appointment,0.725560,book_appointment,0.909844
+book us for the day the schools reopen,book_appointment,English,v2/book_appointment/new-en,test,book_appointment,0.310079,book_appointment,0.620991,book_appointment,0.824200
+I'd like to schedule a consultation before my night shift,book_appointment,English,v2/book_appointment/new-en,test,book_appointment,0.548785,book_appointment,0.746071,book_appointment,0.863362
+I'd be grateful if you could reserve me a place,book_appointment,English,v2/book_appointment/new-en,test,location_information,0.156212,book_appointment,0.272011,book_appointment,0.524050
+can you put a checkup in the diary for the second of May,book_appointment,English,v2/book_appointment/new-en,test,consultation_fees,0.302492,consultation_fees,0.376417,consultation_fees,0.507765
+have you got the option to book a first appointment by phone,book_appointment,English,v2/book_appointment/new-en,test,book_appointment,0.336910,book_appointment,0.595501,book_appointment,0.879259
+please sign my nephew up to see a children's doctor,book_appointment,English,v2/book_appointment/new-en,test,book_appointment,0.614641,book_appointment,0.549696,book_appointment,0.759090
+my referral finally arrived so let's set something up,book_appointment,English,v2/book_appointment/new-en,test,book_appointment,0.220244,book_appointment,0.373696,book_appointment,0.592026
+I am ringing to get an appointment fixed for myself,book_appointment,English,v2/book_appointment/new-en,test,book_appointment,0.291730,book_appointment,0.527226,book_appointment,0.685468
+can you pencil me in with someone from cardiology,book_appointment,English,v2/book_appointment/new-en,test,book_appointment,0.234394,human_assistance,0.229466,human_assistance,0.276337
+main chahta hun ke aglay haftay ka time book ho jaye,book_appointment,Roman Urdu or mixed,v2/book_appointment/new-ur,test,book_appointment,0.400227,book_appointment,0.502588,book_appointment,0.707868
+aik martaba phir check up ke liye mera naam likh dein,book_appointment,Roman Urdu or mixed,v2/book_appointment/new-ur,test,book_appointment,0.286247,book_appointment,0.594040,book_appointment,0.840176
+meri behen ko doctor dikhana hai token laga dijiye,book_appointment,Roman Urdu or mixed,v2/book_appointment/new-ur,test,book_appointment,0.784663,book_appointment,0.921064,book_appointment,0.996884
+kal koi bhi waqt rakh lo appointment chahiye,book_appointment,Roman Urdu or mixed,v2/book_appointment/new-ur,test,reschedule_appointment,0.265552,book_appointment,0.363511,book_appointment,0.442692
+I won't be in the city please take me off your books,cancel_appointment,English,v2/cancel_appointment/new-en,test,location_information,0.220355,cancel_appointment,0.417779,cancel_appointment,0.710969
+we've decided against the visit we arranged,cancel_appointment,English,v2/cancel_appointment/new-en,test,reschedule_appointment,0.492186,reschedule_appointment,0.636997,reschedule_appointment,0.872318
+can I get the reservation under my wife's name cancelled,cancel_appointment,English,v2/cancel_appointment/new-en,test,cancel_appointment,0.422730,cancel_appointment,0.908947,cancel_appointment,0.993558
+I want to surrender my place in the queue for tomorrow,cancel_appointment,English,v2/cancel_appointment/new-en,test,book_appointment,0.487468,book_appointment,0.461612,book_appointment,0.689384
+I'm calling to cancel as my tests aren't ready,cancel_appointment,English,v2/cancel_appointment/new-en,test,cancel_appointment,0.698806,cancel_appointment,0.892108,cancel_appointment,0.978216
+keep my son's booking but drop mine,cancel_appointment,English,v2/cancel_appointment/new-en,test,cancel_appointment,0.387366,cancel_appointment,0.443550,cancel_appointment,0.690304
+that appointment is a duplicate so please erase it,cancel_appointment,English,v2/cancel_appointment/new-en,test,reschedule_appointment,0.352783,cancel_appointment,0.331218,cancel_appointment,0.535704
+my shift got extended cancel me for tonight,cancel_appointment,English,v2/cancel_appointment/new-en,test,cancel_appointment,0.437122,cancel_appointment,0.631280,cancel_appointment,0.773409
+I'd like to give up the time I reserved,cancel_appointment,English,v2/cancel_appointment/new-en,test,book_appointment,0.263582,book_appointment,0.540486,book_appointment,0.824335
+could you help me can sell my session for the 22nd,cancel_appointment,English,v2/cancel_appointment/new-en,test,human_assistance,0.221661,other,0.320275,other,0.491351
+mujhe apni parchi mansookh karwani thi,cancel_appointment,Roman Urdu or mixed,v2/cancel_appointment/new-ur,test,human_assistance,0.210292,cancel_appointment,0.243221,cancel_appointment,0.412024
+meri taraf se shukriya ab appointment ki zaroorat nahi,cancel_appointment,Roman Urdu or mixed,v2/cancel_appointment/new-ur,test,other,0.400517,other,0.257270,other,0.427080
+aaj hospital nahi aa paunga mera number hata dain,cancel_appointment,Roman Urdu or mixed,v2/cancel_appointment/new-ur,test,other,0.309137,cancel_appointment,0.550371,cancel_appointment,0.815596
+jo slot li thi woh cancel karwa do please,cancel_appointment,Roman Urdu or mixed,v2/cancel_appointment/new-ur,test,cancel_appointment,0.771184,cancel_appointment,0.885267,cancel_appointment,0.980609
+I'd still like to come just an hour later than agreed,reschedule_appointment,English,v2/reschedule_appointment/new-en,test,book_appointment,0.202200,reschedule_appointment,0.352267,reschedule_appointment,0.628328
+can we shift my daughter's visit to a day she's not in class,reschedule_appointment,English,v2/reschedule_appointment/new-en,test,reschedule_appointment,0.463482,reschedule_appointment,0.745842,reschedule_appointment,0.924926
+I can't do the 18th could you try the 21st instead,reschedule_appointment,English,v2/reschedule_appointment/new-en,test,reschedule_appointment,0.506143,reschedule_appointment,0.638695,reschedule_appointment,0.919241
+move my booking up to the week before,reschedule_appointment,English,v2/reschedule_appointment/new-en,test,reschedule_appointment,0.662107,reschedule_appointment,0.776194,reschedule_appointment,0.939336
+I would like to re arrange an appointment I already have,reschedule_appointment,English,v2/reschedule_appointment/new-en,test,book_appointment,0.310389,book_appointment,0.531618,book_appointment,0.638289
+is it possible to trade the morning slot for one after lunch,reschedule_appointment,English,v2/reschedule_appointment/new-en,test,reschedule_appointment,0.222590,doctor_availability,0.271707,doctor_availability,0.470143
+please change the date without losing the consultant,reschedule_appointment,English,v2/reschedule_appointment/new-en,test,reschedule_appointment,0.308451,reschedule_appointment,0.551561,reschedule_appointment,0.779648
+my diary has changed I need to reschedule for a weekday,reschedule_appointment,English,v2/reschedule_appointment/new-en,test,reschedule_appointment,0.472339,reschedule_appointment,0.725660,reschedule_appointment,0.963757
+push back the time we settled on by thirty minutes,reschedule_appointment,English,v2/reschedule_appointment/new-en,test,reschedule_appointment,0.386756,reschedule_appointment,0.680482,reschedule_appointment,0.876667
+the appointment clashes with school pick up can I switch,reschedule_appointment,English,v2/reschedule_appointment/new-en,test,reschedule_appointment,0.360852,reschedule_appointment,0.628852,reschedule_appointment,0.902091
+meri booking subah se shaam mein shift karwani thi,reschedule_appointment,Roman Urdu or mixed,v2/reschedule_appointment/new-ur,test,book_appointment,0.320887,book_appointment,0.368154,book_appointment,0.504834
+doctor wohi rahein magar din badal do,reschedule_appointment,Roman Urdu or mixed,v2/reschedule_appointment/new-ur,test,doctor_information,0.237275,doctor_information,0.186360,doctor_information,0.258646
+aaj wala number next week le jana hai,reschedule_appointment,Roman Urdu or mixed,v2/reschedule_appointment/new-ur,test,doctor_availability,0.262926,doctor_availability,0.467818,doctor_availability,0.769458
+aik din baad ka time kar sakte hain meri jagah,reschedule_appointment,Roman Urdu or mixed,v2/reschedule_appointment/new-ur,test,book_appointment,0.353366,reschedule_appointment,0.340148,reschedule_appointment,0.578424
+will either of the skin consultants be in after five,doctor_availability,English,v2/doctor_availability/new-en,test,book_appointment,0.196732,doctor_availability,0.267596,doctor_availability,0.487529
+how long until the next opening with a dentist,doctor_availability,English,v2/doctor_availability/new-en,test,doctor_availability,0.144884,doctor_availability,0.402163,doctor_availability,0.617241
+can you look for free appointments in the next three days,doctor_availability,English,v2/doctor_availability/new-en,test,doctor_availability,0.334759,doctor_availability,0.457742,doctor_availability,0.638042
+is there a chance to see a doctor between two and three,doctor_availability,English,v2/doctor_availability/new-en,test,consultation_fees,0.209936,doctor_availability,0.305011,doctor_availability,0.397352
+which clinician is still taking patients this late,doctor_availability,English,v2/doctor_availability/new-en,test,location_information,0.181676,doctor_availability,0.359381,doctor_availability,0.581085
+has the specialist got back from leave yet,doctor_availability,English,v2/doctor_availability/new-en,test,doctor_information,0.291378,doctor_information,0.272681,doctor_availability,0.395889
+I just want to know your eye doctor's usual visiting days,doctor_availability,English,v2/doctor_availability/new-en,test,doctor_information,0.170934,doctor_availability,0.157475,clinic_timings,0.319875
+is there anything left on the rota for Dr Tariq,doctor_availability,English,v2/doctor_availability/new-en,test,doctor_information,0.291318,doctor_availability,0.304245,doctor_availability,0.504169
+when does the heart doctor finish seeing people,doctor_availability,English,v2/doctor_availability/new-en,test,doctor_availability,0.401952,doctor_availability,0.580815,doctor_availability,0.821470
+did a space come up for a consultation this Friday,doctor_availability,English,v2/doctor_availability/new-en,test,book_appointment,0.587893,book_appointment,0.455683,book_appointment,0.547661
+haftay ki shaam koi khali slot mile gi,doctor_availability,Roman Urdu or mixed,v2/doctor_availability/new-ur,test,doctor_availability,0.506747,doctor_availability,0.758816,doctor_availability,0.971698
+kya specialist aaj ki shift mein hain,doctor_availability,Roman Urdu or mixed,v2/doctor_availability/new-ur,test,doctor_availability,0.177560,doctor_availability,0.235899,doctor_availability,0.444549
+dr farooq ka sab se nazdeek ka time kya hai,doctor_availability,Roman Urdu or mixed,v2/doctor_availability/new-ur,test,book_appointment,0.165464,doctor_availability,0.560673,doctor_availability,0.901652
+kal dentist se kis waqt mulaqat mumkin hai,doctor_availability,Roman Urdu or mixed,v2/doctor_availability/new-ur,test,doctor_availability,0.211513,book_appointment,0.260399,book_appointment,0.555476
+which one of your doctors has the most practice in this field,doctor_information,English,v2/doctor_information/new-en,test,doctor_information,0.858401,doctor_information,0.951948,doctor_information,0.994062
+I'd like to hear a little about Bilal's background,doctor_information,English,v2/doctor_information/new-en,test,doctor_information,0.204812,doctor_information,0.231281,doctor_information,0.406235
+are there two doctors with the surname Ali,doctor_information,English,v2/doctor_information/new-en,test,doctor_information,0.262618,doctor_information,0.593988,doctor_information,0.874694
+can you tell me the credentials of the doctor I am seeing,doctor_information,English,v2/doctor_information/new-en,test,doctor_information,0.412373,doctor_information,0.766745,doctor_information,0.945946
+who is your consultant for young children,doctor_information,English,v2/doctor_information/new-en,test,doctor_information,0.517569,doctor_information,0.857593,doctor_information,0.974221
+does the eye specialist have a postgraduate qualification,doctor_information,English,v2/doctor_information/new-en,test,doctor_information,0.218103,doctor_information,0.664902,doctor_information,0.882655
+let me know which doctor is attached to dermatology,doctor_information,English,v2/doctor_information/new-en,test,doctor_information,0.622188,doctor_information,0.485861,doctor_information,0.688742
+who runs your medical team,doctor_information,English,v2/doctor_information/new-en,test,doctor_information,0.238500,doctor_information,0.528847,doctor_information,0.750586
+is the name of the dentist Noor or Hira,doctor_information,English,v2/doctor_information/new-en,test,doctor_information,0.357245,doctor_information,0.866988,doctor_information,0.987882
+are any of the consultants women at this location,doctor_information,English,v2/doctor_information/new-en,test,doctor_availability,0.167649,doctor_information,0.224844,doctor_availability,0.340272
+mujhe apne doctor ki taleem ka pata karna hai,doctor_information,Roman Urdu or mixed,v2/doctor_information/new-ur,test,consultation_fees,0.223510,consultation_fees,0.247362,consultation_fees,0.332732
+Dr Mir yahan kaam karte hain ya nahi,doctor_information,Roman Urdu or mixed,v2/doctor_information/new-ur,test,doctor_information,0.202097,doctor_information,0.627325,doctor_information,0.867963
+bachay ke liye kis doctor ka naam hai list mein,doctor_information,Roman Urdu or mixed,v2/doctor_information/new-ur,test,book_appointment,0.221304,doctor_information,0.515515,doctor_information,0.765409
+kaunsi doctor sahiba ziyada experienced hain,doctor_information,Roman Urdu or mixed,v2/doctor_information/new-ur,test,doctor_information,0.526462,doctor_information,0.833469,doctor_information,0.984071
+which branch of medicine here is concerned with eyesight,specialty_information,English,v2/specialty_information/new-en,test,doctor_information,0.210668,location_information,0.200617,service_information,0.229642
+can you tell me if the clinic has a renal department,specialty_information,English,v2/specialty_information/new-en,test,specialty_information,0.431451,specialty_information,0.662755,specialty_information,0.890366
+are there any specialties other than general practice,specialty_information,English,v2/specialty_information/new-en,test,specialty_information,0.369236,specialty_information,0.809872,specialty_information,0.983229
+is there a unit specifically for the care of infants,specialty_information,English,v2/specialty_information/new-en,test,specialty_information,0.216807,specialty_information,0.847353,specialty_information,0.966381
+what all is covered by your dental department,specialty_information,English,v2/specialty_information/new-en,test,specialty_information,0.537271,specialty_information,0.936157,specialty_information,0.993802
+could you go over the different disciplines at the centre,specialty_information,English,v2/specialty_information/new-en,test,location_information,0.164664,specialty_information,0.125717,specialty_information,0.266062
+does the list of departments include orthopedics,specialty_information,English,v2/specialty_information/new-en,test,specialty_information,0.435027,specialty_information,0.930005,specialty_information,0.992829
+I'm looking for a clinic with a women's health section,specialty_information,English,v2/specialty_information/new-en,test,specialty_information,0.531392,specialty_information,0.839946,specialty_information,0.984011
+what are the specialist fields for adults here,specialty_information,English,v2/specialty_information/new-en,test,specialty_information,0.312439,doctor_information,0.306235,doctor_information,0.501424
+do all your branches offer the same specialties,specialty_information,English,v2/specialty_information/new-en,test,specialty_information,0.543063,specialty_information,0.714311,specialty_information,0.960867
+clinic mein aankhon ka shoba bhi shamil hai,specialty_information,Roman Urdu or mixed,v2/specialty_information/new-ur,test,specialty_information,0.676061,specialty_information,0.661035,specialty_information,0.904654
+mujhe aap ke departments ki tafseel chahiye,specialty_information,Roman Urdu or mixed,v2/specialty_information/new-ur,test,specialty_information,0.264389,specialty_information,0.460734,specialty_information,0.631729
+skin aur baalon ka alag section hai kya,specialty_information,Roman Urdu or mixed,v2/specialty_information/new-ur,test,specialty_information,0.437947,specialty_information,0.712535,specialty_information,0.922340
+aap logon ke haan cardiology ki specialty hai,specialty_information,Roman Urdu or mixed,v2/specialty_information/new-ur,test,specialty_information,0.487703,specialty_information,0.861797,specialty_information,0.984877
+when is the building unlocked in the morning,clinic_timings,English,v2/clinic_timings/new-en,test,location_information,0.318002,doctor_availability,0.408291,doctor_availability,0.582988
+can you give me your weekend opening and closing times,clinic_timings,English,v2/clinic_timings/new-en,test,clinic_timings,0.710128,clinic_timings,0.877494,clinic_timings,0.987641
+if I get there at six thirty will the clinic still be open,clinic_timings,English,v2/clinic_timings/new-en,test,clinic_timings,0.620904,clinic_timings,0.848385,clinic_timings,0.967841
+what hours does the desk keep during the fasting month,clinic_timings,English,v2/clinic_timings/new-en,test,clinic_timings,0.267083,clinic_timings,0.593008,clinic_timings,0.827186
+I want to know whether you shut for the festival,clinic_timings,English,v2/clinic_timings/new-en,test,book_appointment,0.147918,clinic_timings,0.243311,clinic_timings,0.410923
+does reception finish early on the last working day,clinic_timings,English,v2/clinic_timings/new-en,test,human_assistance,0.219283,clinic_timings,0.740624,clinic_timings,0.933665
+do you take a midday break at this branch,clinic_timings,English,v2/clinic_timings/new-en,test,service_information,0.280223,clinic_timings,0.336007,clinic_timings,0.577480
+does your centre run seven days a week,clinic_timings,English,v2/clinic_timings/new-en,test,doctor_availability,0.319696,clinic_timings,0.620110,clinic_timings,0.878302
+how late can visitors enter the clinic,clinic_timings,English,v2/clinic_timings/new-en,test,clinic_timings,0.258718,clinic_timings,0.580614,clinic_timings,0.709413
+will the office be open on the day after Eid,clinic_timings,English,v2/clinic_timings/new-en,test,clinic_timings,0.516527,clinic_timings,0.775585,clinic_timings,0.934938
+kya hospital hafte ke saaton din khulta hai,clinic_timings,Roman Urdu or mixed,v2/clinic_timings/new-ur,test,greeting,0.174769,clinic_timings,0.420952,clinic_timings,0.757438
+aaj chutti ki wajah se clinic band hai,clinic_timings,Roman Urdu or mixed,v2/clinic_timings/new-ur,test,specialty_information,0.221950,clinic_timings,0.755430,clinic_timings,0.960746
+apka centre subha kis waqt start hota hai,clinic_timings,Roman Urdu or mixed,v2/clinic_timings/new-ur,test,doctor_availability,0.247468,location_information,0.165820,location_information,0.306619
+clinic kis time tala lagta hai,clinic_timings,Roman Urdu or mixed,v2/clinic_timings/new-ur,test,clinic_timings,0.311338,clinic_timings,0.489861,clinic_timings,0.740113
+what is the going rate for an appointment with your physician,consultation_fees,English,v2/consultation_fees/new-en,test,book_appointment,0.269996,consultation_fees,0.500663,consultation_fees,0.782446
+does a ten minute follow up cost as much as a new visit,consultation_fees,English,v2/consultation_fees/new-en,test,book_appointment,0.360526,consultation_fees,0.745630,consultation_fees,0.944580
+how much will it set me back to see Dr Ahmed,consultation_fees,English,v2/consultation_fees/new-en,test,book_appointment,0.269233,consultation_fees,0.324708,consultation_fees,0.578464
+can you check what a specialist consultation comes to in rupees,consultation_fees,English,v2/consultation_fees/new-en,test,book_appointment,0.234646,consultation_fees,0.656955,consultation_fees,0.871977
+is there any reduction in doctor charges for kids,consultation_fees,English,v2/consultation_fees/new-en,test,consultation_fees,0.628807,consultation_fees,0.730206,consultation_fees,0.932730
+how much should I set aside for the doctor's fee alone,consultation_fees,English,v2/consultation_fees/new-en,test,consultation_fees,0.813709,consultation_fees,0.965264,consultation_fees,0.996640
+what do I owe just to have a new patient file opened,consultation_fees,English,v2/consultation_fees/new-en,test,book_appointment,0.225464,consultation_fees,0.166630,consultation_fees,0.224623
+is the consultation price the same on weekends,consultation_fees,English,v2/consultation_fees/new-en,test,consultation_fees,0.464257,consultation_fees,0.711340,consultation_fees,0.849551
+do any doctors here see people without a fee,consultation_fees,English,v2/consultation_fees/new-en,test,consultation_fees,0.436715,consultation_fees,0.486616,consultation_fees,0.749420
+is the return appointment included in what I already paid,consultation_fees,English,v2/consultation_fees/new-en,test,book_appointment,0.167306,doctor_availability,0.223979,consultation_fees,0.318832
+doctor ki aik visit ki qeemat kya hai,consultation_fees,Roman Urdu or mixed,v2/consultation_fees/new-ur,test,consultation_fees,0.749466,consultation_fees,0.694035,consultation_fees,0.848457
+kya pehli consultation ke charges zyada hote hain,consultation_fees,Roman Urdu or mixed,v2/consultation_fees/new-ur,test,consultation_fees,0.737765,consultation_fees,0.767759,consultation_fees,0.906995
+mere paas do hazaar hain checkup ho jaye ga,consultation_fees,Roman Urdu or mixed,v2/consultation_fees/new-ur,test,service_information,0.361970,service_information,0.235046,service_information,0.332011
+appointment lene ka paisa alag se lagta hai,consultation_fees,Roman Urdu or mixed,v2/consultation_fees/new-ur,test,book_appointment,0.278282,book_appointment,0.236360,consultation_fees,0.411920
+I need a breakdown of the tests in the wellness package,service_information,English,v2/service_information/new-en,test,service_information,0.216218,service_information,0.280604,service_information,0.415427
+could someone do a blood count for me on site,service_information,English,v2/service_information/new-en,test,human_assistance,0.234806,service_information,0.333451,service_information,0.487528
+is there a way to have my teeth cleaned here,service_information,English,v2/service_information/new-en,test,service_information,0.172761,service_information,0.217964,service_information,0.376273
+do you provide medical consultations over video,service_information,English,v2/service_information/new-en,test,consultation_fees,0.230809,service_information,0.436251,service_information,0.614921
+please quote me the price for an echo scan,service_information,English,v2/service_information/new-en,test,consultation_fees,0.427700,consultation_fees,0.391495,consultation_fees,0.609180
+can I get glasses tested at your branch,service_information,English,v2/service_information/new-en,test,service_information,0.510218,service_information,0.553691,service_information,0.760669
+what investigations can the lab perform on a sample,service_information,English,v2/service_information/new-en,test,service_information,0.268367,service_information,0.767074,service_information,0.973456
+do you offer any home based services for older people,service_information,English,v2/service_information/new-en,test,service_information,0.526955,service_information,0.915229,service_information,0.990967
+I need to find out if your X ray machine is working,service_information,English,v2/service_information/new-en,test,location_information,0.193562,location_information,0.267160,service_information,0.333604
+what kind of therapy sessions do you run,service_information,English,v2/service_information/new-en,test,specialty_information,0.233785,service_information,0.617704,service_information,0.827766
+kya yahan par lab ki service maujood hai,service_information,Roman Urdu or mixed,v2/service_information/new-ur,test,service_information,0.613291,service_information,0.894790,service_information,0.988528
+mere bachay ka wazan check karne ki sahulat hai,service_information,Roman Urdu or mixed,v2/service_information/new-ur,test,service_information,0.361189,service_information,0.372653,service_information,0.539986
+mujhay ECG ke test ka rate maloom karna tha,service_information,Roman Urdu or mixed,v2/service_information/new-ur,test,service_information,0.454323,service_information,0.507428,service_information,0.781822
+kya aap log ghar par checkup karte hain,service_information,Roman Urdu or mixed,v2/service_information/new-ur,test,service_information,0.340371,service_information,0.468337,service_information,0.755121
+how do I tell my driver where to take me,location_information,English,v2/location_information/new-en,test,location_information,0.551624,location_information,0.814686,location_information,0.970226
+I'm at the intersection which way is the clinic,location_information,English,v2/location_information/new-en,test,location_information,0.605039,location_information,0.732073,location_information,0.871305
+what should I put in maps to find your front door,location_information,English,v2/location_information/new-en,test,location_information,0.697547,location_information,0.832221,location_information,0.982194
+tell me a nearby landmark so I don't miss my stop,location_information,English,v2/location_information/new-en,test,location_information,0.281836,location_information,0.344278,location_information,0.690669
+do you have an address I could write on an envelope,location_information,English,v2/location_information/new-en,test,service_information,0.245677,location_information,0.428574,location_information,0.734264
+is there a place for patients to leave their cars,location_information,English,v2/location_information/new-en,test,location_information,0.147453,doctor_availability,0.185629,doctor_availability,0.258705
+which town is this branch situated in,location_information,English,v2/location_information/new-en,test,doctor_information,0.281054,location_information,0.626421,location_information,0.847534
+where do I turn off for the medical centre,location_information,English,v2/location_information/new-en,test,location_information,0.314688,location_information,0.501918,location_information,0.821974
+does the bus from the station stop near you,location_information,English,v2/location_information/new-en,test,location_information,0.609034,location_information,0.897377,location_information,0.991299
+I am in the lobby where do I go to register,location_information,English,v2/location_information/new-en,test,location_information,0.367910,location_information,0.560825,location_information,0.827559
+mujhe building ka number aur gali ka naam chahiye,location_information,Roman Urdu or mixed,v2/location_information/new-ur,test,location_information,0.278548,location_information,0.337120,location_information,0.572437
+aap tak pohanchne ka asaan rasta konsa hai,location_information,Roman Urdu or mixed,v2/location_information/new-ur,test,greeting,0.176462,location_information,0.327746,location_information,0.642036
+clinic ki jagah ka pin share karain,location_information,Roman Urdu or mixed,v2/location_information/new-ur,test,location_information,0.246827,location_information,0.519859,location_information,0.684773
+aap ke qareeb konsa bus stop hai,location_information,Roman Urdu or mixed,v2/location_information/new-ur,test,location_information,0.287453,location_information,0.670605,location_information,0.940730
+good morning is anyone at the desk yet,greeting,English,v2/greeting/new-en,test,greeting,0.775587,greeting,0.780363,greeting,0.947179
+hey there I hope you're having a nice day,greeting,English,v2/greeting/new-en,test,greeting,0.436014,greeting,0.421400,greeting,0.585806
+hello I'm ringing for the first time,greeting,English,v2/greeting/new-en,test,greeting,0.240239,greeting,0.413846,greeting,0.630867
+hi am I connected to the clinic now,greeting,English,v2/greeting/new-en,test,greeting,0.269015,greeting,0.497405,greeting,0.617641
+salam from my family to the team,greeting,English,v2/greeting/new-en,test,human_assistance,0.279001,greeting,0.430362,greeting,0.695172
+evening is this where I speak with reception,greeting,English,v2/greeting/new-en,test,greeting,0.796429,greeting,0.701509,greeting,0.930737
+hey is my microphone working can you hear me,greeting,English,v2/greeting/new-en,test,greeting,0.651251,greeting,0.799503,greeting,0.963410
+hello I don't think we've spoken before,greeting,English,v2/greeting/new-en,test,greeting,0.350510,greeting,0.491923,greeting,0.725840
+hi there who have I reached today,greeting,English,v2/greeting/new-en,test,greeting,0.721187,greeting,0.827723,greeting,0.968978
+a very good morning how's everything going,greeting,English,v2/greeting/new-en,test,greeting,0.805350,greeting,0.717551,greeting,0.885624
+assalam alekum meri awaz saaf hai,greeting,Roman Urdu or mixed,v2/greeting/new-ur,test,book_appointment,0.218976,greeting,0.665014,greeting,0.930515
+hello main Adeel baat kar raha hun,greeting,Roman Urdu or mixed,v2/greeting/new-ur,test,greeting,0.375916,greeting,0.543158,greeting,0.741638
+salaam jee tabiyat kaisi hai aapki,greeting,Roman Urdu or mixed,v2/greeting/new-ur,test,greeting,0.251313,greeting,0.614412,greeting,0.930816
+jee hello clinic walay bol rahe hain,greeting,Roman Urdu or mixed,v2/greeting/new-ur,test,greeting,0.631011,greeting,0.962721,greeting,0.997704
+I'm trying to reach the person responsible for appointments,human_assistance,English,v2/human_assistance/new-en,test,reschedule_appointment,0.191165,human_assistance,0.257003,human_assistance,0.395559
+please put me on hold for a live operator,human_assistance,English,v2/human_assistance/new-en,test,human_assistance,0.670617,human_assistance,0.816551,human_assistance,0.968420
+I have a complaint for whoever manages this branch,human_assistance,English,v2/human_assistance/new-en,test,other,0.192112,human_assistance,0.458690,human_assistance,0.877943
+can you get back to me when reception is less busy,human_assistance,English,v2/human_assistance/new-en,test,human_assistance,0.343790,human_assistance,0.453674,human_assistance,0.585857
+I'd like to leave word for the physician before she goes,human_assistance,English,v2/human_assistance/new-en,test,book_appointment,0.242783,book_appointment,0.412436,book_appointment,0.595896
+I want my next question answered by a human,human_assistance,English,v2/human_assistance/new-en,test,book_appointment,0.247006,human_assistance,0.254939,human_assistance,0.371788
+the bot is going in circles could I talk to an employee,human_assistance,English,v2/human_assistance/new-en,test,human_assistance,0.408580,human_assistance,0.519084,human_assistance,0.729387
+make a note for the doctor to phone my family,human_assistance,English,v2/human_assistance/new-en,test,book_appointment,0.247500,book_appointment,0.300245,book_appointment,0.486389
+is it possible to transfer this call straight to accounts,human_assistance,English,v2/human_assistance/new-en,test,human_assistance,0.616065,human_assistance,0.826676,human_assistance,0.976509
+can someone from your office ring me in an hour,human_assistance,English,v2/human_assistance/new-en,test,human_assistance,0.298287,human_assistance,0.429043,human_assistance,0.667850
+mujhe ek asal shakhs se baat karni hai,human_assistance,Roman Urdu or mixed,v2/human_assistance/new-ur,test,human_assistance,0.639021,human_assistance,0.743170,human_assistance,0.913038
+aap mere liye staff ko paighaam de sakte hain,human_assistance,Roman Urdu or mixed,v2/human_assistance/new-ur,test,human_assistance,0.184516,human_assistance,0.534862,human_assistance,0.838054
+call pe reception walon ko le ayen,human_assistance,Roman Urdu or mixed,v2/human_assistance/new-ur,test,human_assistance,0.384620,human_assistance,0.724032,human_assistance,0.872903
+apne incharge se bolo mujhe wapis call karein,human_assistance,Roman Urdu or mixed,v2/human_assistance/new-ur,test,human_assistance,0.469197,human_assistance,0.736882,human_assistance,0.921381
+my little boy isn't responding when I shake him,emergency,English,v2/emergency/new-en,test,emergency,0.607519,emergency,0.459393,emergency,0.783768
+I am struggling to breathe even while sitting still,emergency,English,v2/emergency/new-en,test,emergency,0.180249,emergency,0.310454,emergency,0.567979
+my husband's speech changed suddenly and his mouth is drooping,emergency,English,v2/emergency/new-en,test,emergency,0.737600,emergency,0.863367,emergency,0.980382
+I need an ambulance at the house as soon as possible,emergency,English,v2/emergency/new-en,test,emergency,0.258339,emergency,0.402137,emergency,0.620969
+I've got a crushing feeling in my chest and I'm sweating,emergency,English,v2/emergency/new-en,test,emergency,0.168237,emergency,0.580521,emergency,0.837692
+she cut her arm and the blood keeps pouring out,emergency,English,v2/emergency/new-en,test,emergency,0.653240,emergency,0.673131,emergency,0.840063
+a child next to me is choking and can't make a sound,emergency,English,v2/emergency/new-en,test,emergency,0.211474,emergency,0.343333,emergency,0.560245
+my cousin has taken an overdose of tablets,emergency,English,v2/emergency/new-en,test,cancel_appointment,0.189238,emergency,0.459535,emergency,0.716872
+my mother fell and has been unconscious since,emergency,English,v2/emergency/new-en,test,emergency,0.432386,emergency,0.833980,emergency,0.973495
+my friend is threatening to take his own life right now,emergency,English,v2/emergency/new-en,test,emergency,0.172080,emergency,0.345703,emergency,0.496463
+foran ambulance mangwa dain bhai behosh hai,emergency,Roman Urdu or mixed,v2/emergency/new-ur,test,emergency,0.214824,emergency,0.644199,emergency,0.912782
+meri beti ko saans lene mein sakht takleef hai,emergency,Roman Urdu or mixed,v2/emergency/new-ur,test,book_appointment,0.370068,emergency,0.377957,emergency,0.609271
+abu ke seenay mein achanak bohat dard utha hai,emergency,Roman Urdu or mixed,v2/emergency/new-ur,test,book_appointment,0.212160,emergency,0.395323,emergency,0.675765
+haadsa hua hai khoon band nahi ho raha,emergency,Roman Urdu or mixed,v2/emergency/new-ur,test,other,0.266755,emergency,0.642003,emergency,0.783441
+hold on my brother is passing me the phone,other,English,v2/other/new-en,test,emergency,0.163945,human_assistance,0.163571,human_assistance,0.234464
+I'm sorry I tapped the wrong contact,other,English,v2/other/new-en,test,other,0.391716,other,0.442439,other,0.641151
+could you spell the last thing you said,other,English,v2/other/new-en,test,greeting,0.229684,other,0.283116,other,0.457144
+does that mean I should change my tablets,other,English,v2/other/new-en,test,reschedule_appointment,0.441660,reschedule_appointment,0.374393,reschedule_appointment,0.456328
+I'm in a lift and your voice is breaking up,other,English,v2/other/new-en,test,emergency,0.215778,emergency,0.223380,emergency,0.284268
+that answers my question have a great day,other,English,v2/other/new-en,test,other,0.310960,other,0.503249,other,0.790723
+can you recommend a painkiller for me,other,English,v2/other/new-en,test,human_assistance,0.138686,other,0.336546,other,0.362090
+I was hoping to apply for a job as a receptionist,other,English,v2/other/new-en,test,other,0.443695,other,0.478612,other,0.579149
+yes I think that sounds about right,other,English,v2/other/new-en,test,other,0.339711,other,0.725700,other,0.888465
+do you have the time of the cricket match,other,English,v2/other/new-en,test,location_information,0.130345,other,0.266872,other,0.596676
+ek dafa aur kahain please,other,Roman Urdu or mixed,v2/other/new-ur,test,human_assistance,0.223881,other,0.137799,location_information,0.156027
+mein baad mein baat karunga Allah hafiz,other,Roman Urdu or mixed,v2/other/new-ur,test,other,0.505692,other,0.447274,other,0.615707
+yeh dawa lena theek ho ga kya,other,Roman Urdu or mixed,v2/other/new-ur,test,greeting,0.168742,other,0.407732,other,0.821273
+mujhe apni report ka matlab samjha dein,other,Roman Urdu or mixed,v2/other/new-ur,test,human_assistance,0.281578,other,0.332479,other,0.520016

@@ -1,0 +1,701 @@
+family,split,text
+book_appointment/0,test,I need an appointment
+book_appointment/0,test,can I book a visit
+book_appointment/0,test,book me in please
+book_appointment/0,test,I'd like to schedule a consultation
+book_appointment/0,test,could I make an appointment
+book_appointment/1,train,see a doctor today
+book_appointment/1,train,fit me in tomorrow
+book_appointment/1,train,I need to come in Monday
+book_appointment/1,train,set up a visit this afternoon
+book_appointment/1,train,please squeeze me in for tonight
+book_appointment/2,validation,reserve a slot
+book_appointment/2,validation,hold the first slot for me
+book_appointment/2,validation,put my name down at two
+book_appointment/2,validation,secure that time please
+book_appointment/2,validation,I'll take the nine o'clock opening
+book_appointment/3,train,new patient booking
+book_appointment/3,train,register me for a consultation
+book_appointment/3,train,first time here want to see someone
+book_appointment/3,train,how do I arrange my first visit
+book_appointment/3,train,sign me up to see a physician
+book_appointment/4,train,follow up please
+book_appointment/4,train,book my next checkup
+book_appointment/4,train,schedule a return visit
+book_appointment/4,train,I want another consultation
+book_appointment/4,train,make a follow up appointment
+book_appointment/5,train,book my son with the paediatrician
+book_appointment/5,train,schedule my mother for Tuesday
+book_appointment/5,train,need an appointment for my dad
+book_appointment/5,train,arrange a checkup for my daughter
+book_appointment/5,train,can my husband come see the dentist
+book_appointment/6,train,I'd like to see Dr Malik
+book_appointment/6,train,get me in with Raza please
+book_appointment/6,train,book a skin specialist
+book_appointment/6,train,I want a heart consultation
+book_appointment/6,train,schedule me with the eye doctor
+book_appointment/7,train,appointment leni hai
+book_appointment/7,train,doctor ko dikhana hai
+book_appointment/7,train,kal ka time laga dein
+book_appointment/7,train,meri booking kar do
+book_appointment/7,train,checkup ke liye parchi bana den
+book_appointment/8,validation,book an a point ment
+book_appointment/8,validation,I wanna make an appoint mint
+book_appointment/8,validation,can ya book me
+book_appointment/8,validation,schedule uh a visit
+book_appointment/8,validation,lemme get a booking
+book_appointment/9,test,please arrange a meeting with a doctor
+book_appointment/9,test,I want the earliest consultation
+book_appointment/9,test,pencil me in for Friday
+book_appointment/9,test,any chance of getting booked
+book_appointment/9,test,I need to get seen this week
+cancel_appointment/0,train,cancel my appointment
+cancel_appointment/0,train,I want to cancel a visit
+cancel_appointment/0,train,please cancel the booking
+cancel_appointment/0,train,need a cancellation
+cancel_appointment/0,train,can you cancel it
+cancel_appointment/1,validation,I won't make it
+cancel_appointment/1,validation,can't come today so drop it
+cancel_appointment/1,validation,I cannot attend my visit
+cancel_appointment/1,validation,I won't be there tomorrow take me off
+cancel_appointment/1,validation,I'm unable to come please cancel
+cancel_appointment/2,test,take me off the schedule
+cancel_appointment/2,test,remove my name from the list
+cancel_appointment/2,test,clear my slot
+cancel_appointment/2,test,delete my reservation
+cancel_appointment/2,test,scrap my booking
+cancel_appointment/3,test,call off my checkup
+cancel_appointment/3,test,cancel the dentist please
+cancel_appointment/3,test,stop the follow up
+cancel_appointment/3,test,drop my heart appointment
+cancel_appointment/3,test,cancel my consultation with Dr Ali
+cancel_appointment/4,validation,I no longer need to see anyone
+cancel_appointment/4,validation,I changed my mind about coming
+cancel_appointment/4,validation,forget the appointment
+cancel_appointment/4,validation,don't need this visit anymore
+cancel_appointment/4,validation,I decided against seeing the doctor
+cancel_appointment/5,train,release my time
+cancel_appointment/5,train,give my slot to someone else
+cancel_appointment/5,train,free up my appointment
+cancel_appointment/5,train,you can give away my turn
+cancel_appointment/5,train,let go of the booking
+cancel_appointment/6,train,appointment khatam kar dein
+cancel_appointment/6,train,booking cancel karni hai
+cancel_appointment/6,train,mera time hata do
+cancel_appointment/6,train,main nahi aa sakta cancel karo
+cancel_appointment/6,train,parchi wapas karni hai
+cancel_appointment/7,train,cancel for Friday
+cancel_appointment/7,train,tomorrow's appointment needs cancelling
+cancel_appointment/7,train,call off today's visit
+cancel_appointment/7,train,cancel the three pm one
+cancel_appointment/7,train,please cancel next Wednesday
+cancel_appointment/8,train,cansel my appoint mint
+cancel_appointment/8,train,council my booking
+cancel_appointment/8,train,cancel uh that one
+cancel_appointment/8,train,can cel my slot
+cancel_appointment/8,train,yeah just cancel
+cancel_appointment/9,train,no replacement date just cancel
+cancel_appointment/9,train,withdraw my request
+cancel_appointment/9,train,I want out of this booking
+cancel_appointment/9,train,please mark my visit cancelled
+cancel_appointment/9,train,how do I cancel online
+reschedule_appointment/0,test,reschedule my appointment
+reschedule_appointment/0,test,move my visit
+reschedule_appointment/0,test,can I change my booking
+reschedule_appointment/0,test,switch my appointment time
+reschedule_appointment/0,test,I need to reschedule
+reschedule_appointment/1,train,postpone the consultation
+reschedule_appointment/1,train,put my checkup off
+reschedule_appointment/1,train,delay my visit a week
+reschedule_appointment/1,train,push the appointment back
+reschedule_appointment/1,train,can we do it later
+reschedule_appointment/2,test,bring my appointment forward
+reschedule_appointment/2,test,move me up a day
+reschedule_appointment/2,test,can I come earlier instead
+reschedule_appointment/2,test,advance my booking
+reschedule_appointment/2,test,I'd like an earlier slot instead
+reschedule_appointment/3,train,change Monday to Wednesday
+reschedule_appointment/3,train,move today to tomorrow
+reschedule_appointment/3,train,switch from ten to two
+reschedule_appointment/3,train,make it Friday instead of Tuesday
+reschedule_appointment/3,train,Saturday rather than tonight please
+reschedule_appointment/4,validation,same doctor different day
+reschedule_appointment/4,validation,can I swap dates
+reschedule_appointment/4,validation,new time for my existing slot
+reschedule_appointment/4,validation,keep the booking but change the hour
+reschedule_appointment/4,validation,shift my reservation
+reschedule_appointment/5,train,time badalna hai
+reschedule_appointment/5,train,appointment aage kar dein
+reschedule_appointment/5,train,booking ki date change karo
+reschedule_appointment/5,train,kal ki bajaye parson
+reschedule_appointment/5,train,mera waqt tabdeel kar do
+reschedule_appointment/6,train,I have a clash can we move it
+reschedule_appointment/6,train,I'm running late change my time
+reschedule_appointment/6,train,something came up please rebook
+reschedule_appointment/6,train,can't attend at five need another slot
+reschedule_appointment/6,train,I missed it can I rebook
+reschedule_appointment/7,train,re schedule my visit
+reschedule_appointment/7,train,need to resh edule
+reschedule_appointment/7,train,shift uh my appoint ment
+reschedule_appointment/7,train,rebook that please
+reschedule_appointment/7,train,can ya move it
+reschedule_appointment/8,train,swap to an evening visit
+reschedule_appointment/8,train,move the checkup to morning
+reschedule_appointment/8,train,weekend instead please
+reschedule_appointment/8,train,transfer my booking to next month
+reschedule_appointment/8,train,could we try afternoon instead
+reschedule_appointment/9,validation,can you amend the date
+reschedule_appointment/9,validation,adjust my scheduled time
+reschedule_appointment/9,validation,wrong date on the appointment change it
+reschedule_appointment/9,validation,how do I rearrange a visit
+reschedule_appointment/9,validation,change my son's consultation day
+doctor_availability/0,train,is the doctor available
+doctor_availability/0,train,check doctor availability
+doctor_availability/0,train,anyone free today
+doctor_availability/0,train,do you have open slots
+doctor_availability/0,train,any openings
+doctor_availability/1,test,when does Dr Malik sit
+doctor_availability/1,test,is Hassan in tomorrow
+doctor_availability/1,test,is Ayesha working on Friday
+doctor_availability/1,test,what days is Dr Khan here
+doctor_availability/1,test,can I see Raza tonight
+doctor_availability/2,train,earliest available appointment
+doctor_availability/2,train,next free slot please
+doctor_availability/2,train,when can I get in
+doctor_availability/2,train,first opening this week
+doctor_availability/2,train,soonest time to see someone
+doctor_availability/3,train,any cardiologist available
+doctor_availability/3,train,when is the dentist free
+doctor_availability/3,train,paediatrician timings please
+doctor_availability/3,train,is a skin specialist in today
+doctor_availability/3,train,eye doctor's schedule
+doctor_availability/4,validation,who's on duty
+doctor_availability/4,validation,which doctors are in
+doctor_availability/4,validation,anyone seeing patients now
+doctor_availability/4,validation,is the consultant in the office
+doctor_availability/4,validation,are doctors there this evening
+doctor_availability/5,test,does she have room at five
+doctor_availability/5,test,is ten still open
+doctor_availability/5,test,any cancellations this afternoon
+doctor_availability/5,test,is tomorrow fully booked
+doctor_availability/5,test,any gaps on Saturday
+doctor_availability/6,train,doctor kab milenge
+doctor_availability/6,train,aaj koi slot khali hai
+doctor_availability/6,train,kal doctor ayenge
+doctor_availability/6,train,doctor sahab kis waqt bethtay hain
+doctor_availability/6,train,koi time available hai
+doctor_availability/7,train,show me the schedule for this doctor
+doctor_availability/7,train,what are her consultation hours
+doctor_availability/7,train,does he work weekends
+doctor_availability/7,train,when does his shift start
+doctor_availability/7,train,which days can I see her
+doctor_availability/8,train,doctor avail ability
+doctor_availability/8,train,any free sloths today
+doctor_availability/8,train,uh when's doc in
+doctor_availability/8,train,next appoint mint available
+doctor_availability/8,train,got any space
+doctor_availability/9,validation,is she on leave
+doctor_availability/9,validation,has the doctor returned
+doctor_availability/9,validation,is he away all week
+doctor_availability/9,validation,will the surgeon be around
+doctor_availability/9,validation,what time does the physician leave
+doctor_information/0,train,tell me about Dr Malik
+doctor_information/0,train,doctor details please
+doctor_information/0,train,what's the doctor's name
+doctor_information/0,train,give me his profile
+doctor_information/0,train,I'd like information on your doctors
+doctor_information/1,train,how experienced is she
+doctor_information/1,train,years of practice please
+doctor_information/1,train,is he a senior consultant
+doctor_information/1,train,how long has the doctor worked
+doctor_information/1,train,who has the most experience
+doctor_information/2,validation,what are his qualifications
+doctor_information/2,validation,is she board certified
+doctor_information/2,validation,does Dr Khan have an FCPS
+doctor_information/2,validation,where did the doctor train
+doctor_information/2,validation,tell me her degrees
+doctor_information/3,train,who are your cardiologists
+doctor_information/3,train,name a dermatologist
+doctor_information/3,train,which doctor sees children
+doctor_information/3,train,who handles teeth
+doctor_information/3,train,can you list the eye doctors
+doctor_information/4,test,is there a lady doctor
+doctor_information/4,test,do you have a female consultant
+doctor_information/4,test,can I see a woman physician
+doctor_information/4,test,male doctor names please
+doctor_information/4,test,who are the women on staff
+doctor_information/5,train,what does Dr Ali specialise in
+doctor_information/5,train,is Raza a heart doctor
+doctor_information/5,train,which department is Sana in
+doctor_information/5,train,is he a dentist
+doctor_information/5,train,is that doctor a surgeon
+doctor_information/6,test,doctor ka naam batayen
+doctor_information/6,test,inke paas konsi degree hai
+doctor_information/6,test,doctor ka tajurba kitna hai
+doctor_information/6,test,kaun se doctor hain
+doctor_information/6,test,koi lady doctor hai
+doctor_information/7,validation,who works there
+doctor_information/7,validation,list your doctors
+doctor_information/7,validation,show me the consultants
+doctor_information/7,validation,who else is on your team
+doctor_information/7,validation,names of physicians please
+doctor_information/8,train,Dr Hass an profile
+doctor_information/8,train,doc info
+doctor_information/8,train,uh who is this doctor
+doctor_information/8,train,tell me about docter Omar
+doctor_information/8,train,which specialist is she
+doctor_information/9,train,is Dr Tariq on staff
+doctor_information/9,train,does Bilal practise here
+doctor_information/9,train,have you got Dr Mir
+doctor_information/9,train,am I calling Dr Shah's clinic
+doctor_information/9,train,do you know a doctor called Hamza
+specialty_information/0,train,which specialties do you have
+specialty_information/0,train,list the departments
+specialty_information/0,train,what fields do you cover
+specialty_information/0,train,types of specialists please
+specialty_information/0,train,what medical specialities are there
+specialty_information/1,validation,do you have cardiology
+specialty_information/1,validation,is there a heart department
+specialty_information/1,validation,do you cover cardiac care
+specialty_information/1,validation,is cardiology offered here
+specialty_information/1,validation,heart specialty available
+specialty_information/2,test,do you have dermatology
+specialty_information/2,test,is there a skin department
+specialty_information/2,test,what is dermatology for
+specialty_information/2,test,which specialty covers hair
+specialty_information/2,test,skin clinic hai
+specialty_information/3,train,paediatrics department please
+specialty_information/3,train,do you have a children's clinic
+specialty_information/3,train,what is the kids department called
+specialty_information/3,train,child specialty available
+specialty_information/3,train,is pediatrics offered
+specialty_information/4,test,what does orthopaedics cover
+specialty_information/4,test,is there a bone department
+specialty_information/4,test,do you have a joint clinic
+specialty_information/4,test,ortho specialty here
+specialty_information/4,test,which department sees bones
+specialty_information/5,train,do you offer women's health
+specialty_information/5,train,is gynaecology a department
+specialty_information/5,train,is there a maternity clinic
+specialty_information/5,train,women's specialty please
+specialty_information/5,train,gynae section hai
+specialty_information/6,validation,is dentistry available
+specialty_information/6,validation,dental department please
+specialty_information/6,validation,do you have a teeth clinic
+specialty_information/6,validation,do you cover oral health
+specialty_information/6,validation,is dental a specialty here
+specialty_information/7,train,do you have ophthalmology
+specialty_information/7,train,is there an eye department
+specialty_information/7,train,which specialty covers eyes
+specialty_information/7,train,vision clinic available
+specialty_information/7,train,what is ophthalmology
+specialty_information/8,train,kon kon se department hain
+specialty_information/8,train,kya specialties hain
+specialty_information/8,train,dil ka shoba hai
+specialty_information/8,train,bachon ka department hai
+specialty_information/8,train,haddi ka section hai
+specialty_information/6,validation,do you have general medicine
+specialty_information/6,validation,is ENT a specialty here
+specialty_information/6,validation,multi specialty means what
+specialty_information/6,validation,which depart mint handles adults
+specialty_information/6,validation,is neurology included
+clinic_timings/0,train,what are your hours
+clinic_timings/0,train,clinic timings please
+clinic_timings/0,train,when are you open
+clinic_timings/0,train,tell me your opening hours
+clinic_timings/0,train,what time do you operate
+clinic_timings/1,train,when do you close
+clinic_timings/1,train,closing time please
+clinic_timings/1,train,how late are you open
+clinic_timings/1,train,will you be closed by six
+clinic_timings/1,train,what time do doors shut
+clinic_timings/2,validation,when do you open
+clinic_timings/2,validation,what time does reception start
+clinic_timings/2,validation,earliest I can come in
+clinic_timings/2,validation,are doors open at eight
+clinic_timings/2,validation,opening time today
+clinic_timings/3,train,are you open Sundays
+clinic_timings/3,train,Saturday hours please
+clinic_timings/3,train,does the clinic work weekends
+clinic_timings/3,train,weekend timings
+clinic_timings/3,train,do you close on Fridays
+clinic_timings/4,train,open on Eid
+clinic_timings/4,train,public holiday hours
+clinic_timings/4,train,are you closed on Christmas
+clinic_timings/4,train,do you work on holidays
+clinic_timings/4,train,Ramadan timings please
+clinic_timings/5,train,are you open now
+clinic_timings/5,train,is the clinic still open
+clinic_timings/5,train,can I walk in right now
+clinic_timings/5,train,are you closed already
+clinic_timings/5,train,open today
+clinic_timings/6,validation,clinic kab khulta hai
+clinic_timings/6,validation,kitne baje band hota hai
+clinic_timings/6,validation,aaj khulay hain
+clinic_timings/6,validation,itwar ko clinic khula hai
+clinic_timings/6,validation,timing kya hai
+clinic_timings/7,test,do you close for lunch
+clinic_timings/7,test,afternoon break time
+clinic_timings/7,test,do you shut during prayers
+clinic_timings/7,test,when does reception reopen
+clinic_timings/7,test,is there a midday break
+clinic_timings/8,train,clinic tie mings
+clinic_timings/8,train,opening ours please
+clinic_timings/8,train,uh what time y'all open
+clinic_timings/8,train,till when today
+clinic_timings/8,train,you guys open late
+clinic_timings/9,test,are you open all night
+clinic_timings/9,test,is this a twenty four hour clinic
+clinic_timings/9,test,evening hours please
+clinic_timings/9,test,which days are you closed
+clinic_timings/9,test,what are your working days
+consultation_fees/0,train,how much is a consultation
+consultation_fees/0,train,what is the fee
+consultation_fees/0,train,consultation charges please
+consultation_fees/0,train,price of seeing a doctor
+consultation_fees/0,train,what do you charge per visit
+consultation_fees/1,test,Dr Malik's fee
+consultation_fees/1,test,how much does Hassan charge
+consultation_fees/1,test,what does Dr Ali cost
+consultation_fees/1,test,price for a visit with Sana
+consultation_fees/1,test,Dr Khan charges please
+consultation_fees/2,train,how much for a cardiologist
+consultation_fees/2,train,skin specialist fee
+consultation_fees/2,train,cost for the dentist
+consultation_fees/2,train,eye doctor price
+consultation_fees/2,train,child consultation rate
+consultation_fees/3,train,do you charge for follow ups
+consultation_fees/3,train,is a second visit free
+consultation_fees/3,train,repeat checkup charges
+consultation_fees/3,train,price for a return visit
+consultation_fees/3,train,review appointment cost
+consultation_fees/4,train,any registration fee
+consultation_fees/4,train,how much to book
+consultation_fees/4,train,is there an appointment charge
+consultation_fees/4,train,do I pay upfront
+consultation_fees/4,train,booking deposit please
+consultation_fees/5,train,fees kitni hai
+consultation_fees/5,train,doctor ki fee bata dein
+consultation_fees/5,train,checkup ke kitne paise
+consultation_fees/5,train,mulaqat ka kharcha kya hai
+consultation_fees/5,train,parchi ki qeemat
+consultation_fees/6,validation,how many rupees should I bring
+consultation_fees/6,validation,what will I pay
+consultation_fees/6,validation,give me an estimate for the visit
+consultation_fees/6,validation,how expensive is the doctor
+consultation_fees/6,validation,how much money do I need
+consultation_fees/7,train,cheapest consultant
+consultation_fees/7,train,any discount on consultations
+consultation_fees/7,train,lowest doctor fee please
+consultation_fees/7,train,is it under two thousand
+consultation_fees/7,train,can I see someone for free
+consultation_fees/8,validation,consult ation fees
+consultation_fees/8,validation,fees for doc please
+consultation_fees/8,validation,cost uh per appointment
+consultation_fees/8,validation,what's the damage for a checkup
+consultation_fees/8,validation,rate list for doctors
+consultation_fees/9,test,does insurance cover consultation
+consultation_fees/9,test,do I pay the doctor separately
+consultation_fees/9,test,can I pay the fee by card
+consultation_fees/9,test,is tax included in the fee
+consultation_fees/9,test,new patient price
+service_information/0,validation,what services do you offer
+service_information/0,validation,list clinic services
+service_information/0,validation,what facilities are available
+service_information/0,validation,tell me about your procedures
+service_information/0,validation,which tests can I get
+service_information/1,train,do you do blood tests
+service_information/1,train,can I get a CBC
+service_information/1,train,blood collection hours
+service_information/1,train,is there a lab
+service_information/1,train,do you check sugar
+service_information/2,train,is ultrasound available
+service_information/2,train,do you take x rays
+service_information/2,train,what imaging do you have
+service_information/2,train,can I get a scan
+service_information/2,train,ultrasound cost
+service_information/3,validation,do you perform ECGs
+service_information/3,validation,is echo available
+service_information/3,validation,can you check blood pressure
+service_information/3,validation,how much for ECG
+service_information/3,validation,heart tests offered
+service_information/4,train,dental cleaning available
+service_information/4,train,do you offer scaling
+service_information/4,train,can I get a filling
+service_information/4,train,what dental procedures are offered
+service_information/4,train,teeth cleaning cost
+service_information/5,train,can I get an eye exam
+service_information/5,train,is refraction included
+service_information/5,train,do you test vision
+service_information/5,train,annual checkup package
+service_information/5,train,health screening services
+service_information/6,test,do you offer physiotherapy
+service_information/6,test,is nutrition counselling available
+service_information/6,test,are vaccinations offered
+service_information/6,test,do you provide maternity services
+service_information/6,test,home sample collection available
+service_information/7,train,kya test hotay hain
+service_information/7,train,lab ki sahulat hai
+service_information/7,train,x ray karte hain
+service_information/7,train,blood test ka rate
+service_information/7,train,konsi services milti hain
+service_information/8,test,can I collect my report
+service_information/8,test,how long for lab results
+service_information/8,test,is there a pharmacy
+service_information/8,test,do you do online consultations
+service_information/8,test,are home visits offered
+service_information/9,train,ee see gee test
+service_information/9,train,do you guys have ultra sound
+service_information/9,train,lab work please
+service_information/9,train,need an ex ray
+service_information/9,train,test prices please
+location_information/0,test,where are you
+location_information/0,test,clinic location please
+location_information/0,test,where is the clinic located
+location_information/0,test,tell me the address
+location_information/0,test,what's your exact location
+location_information/1,train,how do I get there
+location_information/1,train,give me directions
+location_information/1,train,which way to the clinic
+location_information/1,train,guide me to your building
+location_information/1,train,what route should I take
+location_information/2,train,send the map pin
+location_information/2,train,do you have a maps link
+location_information/2,train,share your location
+location_information/2,train,GPS coordinates please
+location_information/2,train,can I find you on Google Maps
+location_information/3,validation,is there parking
+location_information/3,validation,where do I park
+location_information/3,validation,which gate for cars
+location_information/3,validation,is there a drop off point
+location_information/3,validation,parking area directions
+location_information/4,train,any landmarks nearby
+location_information/4,train,what's opposite the entrance
+location_information/4,train,near which market
+location_information/4,train,is it by the mosque
+location_information/4,train,what building is next door
+location_information/5,train,which floor are you on
+location_information/5,train,where's reception
+location_information/5,train,where is the main entrance
+location_information/5,train,which block is it
+location_information/5,train,where can I find the lab
+location_information/6,test,clinic kahan hai
+location_information/6,test,pata bata dein
+location_information/6,test,location bhej den
+location_information/6,test,rasta samjha dein
+location_information/6,test,kis shehar mein hain
+location_information/7,validation,is it in Lahore
+location_information/7,validation,do you have a Karachi branch
+location_information/7,validation,what city are you in
+location_information/7,validation,which neighbourhood
+location_information/7,validation,is this the Model Town office
+location_information/8,train,can I come by bus
+location_information/8,train,nearest bus stop
+location_information/8,train,where can I get a taxi
+location_information/8,train,which station is closest
+location_information/8,train,public transport to the clinic
+location_information/9,train,add dress please
+location_information/9,train,where bouts are you
+location_information/9,train,gimme your street name
+location_information/9,train,house number please
+location_information/9,train,I can't find the place
+greeting/0,validation,hello
+greeting/0,validation,hi
+greeting/0,validation,hey
+greeting/0,validation,hiya
+greeting/0,validation,hello there
+greeting/1,train,good morning
+greeting/1,train,morning everyone
+greeting/1,train,good afternoon
+greeting/1,train,good evening
+greeting/1,train,evening doctor
+greeting/2,validation,assalam o alaikum
+greeting/2,validation,salaam
+greeting/2,validation,asalam walekum
+greeting/2,validation,walikum salam
+greeting/2,validation,salam ji
+greeting/3,test,how are you
+greeting/3,test,how's it going
+greeting/3,test,hope you're doing well
+greeting/3,test,how do you do
+greeting/3,test,how's your day
+greeting/4,train,can you hear me
+greeting/4,train,hello is anyone there
+greeting/4,train,are you there
+greeting/4,train,am I coming through
+greeting/4,train,hi can you hear this
+greeting/5,train,is this MediCare
+greeting/5,train,have I reached the clinic
+greeting/5,train,hello reception
+greeting/5,train,is this the right number
+greeting/5,train,hi is this the front desk
+greeting/6,train,ji hello
+greeting/6,train,kaise hain aap
+greeting/6,train,adaab
+greeting/6,train,kya haal hai
+greeting/6,train,salam mera naam Ali hai
+greeting/7,train,nice to meet you
+greeting/7,train,pleased to speak with you
+greeting/7,train,greetings
+greeting/7,train,hey good to hear you
+greeting/7,train,hi how have you been
+greeting/8,test,hey my name is Sara
+greeting/8,test,hello this is Ahmed
+greeting/8,test,hi I'm calling from Lahore
+greeting/8,test,good morning it's Bilal
+greeting/8,test,hello it's me again
+greeting/9,train,hullo
+greeting/9,train,hey there uh
+greeting/9,train,hi ya
+greeting/9,train,hay good morning
+greeting/9,train,hello hello
+human_assistance/0,validation,connect me to a human
+human_assistance/0,validation,real person please
+human_assistance/0,validation,I want a human being
+human_assistance/0,validation,can I speak to someone real
+human_assistance/0,validation,put a person on
+human_assistance/1,train,transfer me to reception
+human_assistance/1,train,front desk please
+human_assistance/1,train,let me talk to the receptionist
+human_assistance/1,train,can I reach your counter staff
+human_assistance/1,train,connect the operator
+human_assistance/2,test,I'd like to leave a message
+human_assistance/2,test,take a note for the doctor
+human_assistance/2,test,please pass on a message
+human_assistance/2,test,can you tell the staff something
+human_assistance/2,test,record my request
+human_assistance/3,validation,please call me back
+human_assistance/3,validation,ask someone to ring me
+human_assistance/3,validation,I need a callback
+human_assistance/3,validation,have the clinic phone me
+human_assistance/3,validation,get staff to call later
+human_assistance/4,train,I want to complain
+human_assistance/4,train,let me speak to a manager
+human_assistance/4,train,escalate this please
+human_assistance/4,train,I need the supervisor
+human_assistance/4,train,connect me with administration
+human_assistance/5,test,I don't want a robot
+human_assistance/5,test,stop the automated menu
+human_assistance/5,test,is there a live agent
+human_assistance/5,test,no more bots
+human_assistance/5,test,I can't deal with this machine
+human_assistance/6,train,kisi insan se baat karwa dein
+human_assistance/6,train,reception pe mila dein
+human_assistance/6,train,mujhe call back karein
+human_assistance/6,train,paigham dena hai
+human_assistance/6,train,manager se baat karni hai
+human_assistance/7,train,can a nurse speak to me
+human_assistance/7,train,put the doctor on the line
+human_assistance/7,train,I need the accounts desk
+human_assistance/7,train,transfer to billing
+human_assistance/7,train,connect me with records
+human_assistance/8,train,human assist ants
+human_assistance/8,train,live rep please
+human_assistance/8,train,talk to sum one
+human_assistance/8,train,oper ator please
+human_assistance/8,train,lemme speak to staff
+human_assistance/9,train,you don't understand me get help
+human_assistance/9,train,I need help from your team
+human_assistance/9,train,could someone assist me manually
+human_assistance/9,train,can I talk to your colleague
+human_assistance/9,train,let someone else handle this
+emergency/0,validation,I can't breathe
+emergency/0,validation,gasping for air
+emergency/0,validation,she is struggling to breathe
+emergency/0,validation,I'm choking
+emergency/0,validation,he stopped breathing
+emergency/1,validation,severe chest pain
+emergency/1,validation,crushing pressure in my chest
+emergency/1,validation,I think it's a heart attack
+emergency/1,validation,my chest hurts badly
+emergency/1,validation,sudden tightness in chest
+emergency/2,train,he is unconscious
+emergency/2,train,she won't wake up
+emergency/2,train,my child passed out
+emergency/2,train,not responding at all
+emergency/2,train,someone just collapsed
+emergency/3,train,I am bleeding heavily
+emergency/3,train,blood won't stop
+emergency/3,train,there's a lot of blood
+emergency/3,train,uncontrolled bleeding
+emergency/3,train,he's losing blood fast
+emergency/4,train,I think it's a stroke
+emergency/4,train,her face is drooping
+emergency/4,train,suddenly can't speak
+emergency/4,train,one side is suddenly weak
+emergency/4,train,his speech is suddenly slurred
+emergency/5,train,send an ambulance
+emergency/5,train,this is an emergency
+emergency/5,train,urgent emergency help
+emergency/5,train,someone is dying
+emergency/5,train,get emergency services now
+emergency/6,test,saans nahi aa rahi
+emergency/6,test,seene mein sakht dard hai
+emergency/6,test,bohat khoon beh raha hai
+emergency/6,test,woh behosh hai
+emergency/6,test,ambulance bulao
+emergency/7,train,my throat is closing
+emergency/7,train,tongue swelling fast
+emergency/7,train,severe allergic reaction
+emergency/7,train,her lips are turning blue
+emergency/7,train,she is having a seizure
+emergency/8,test,took too many pills
+emergency/8,test,I swallowed poison
+emergency/8,test,I just overdosed
+emergency/8,test,I want to kill myself
+emergency/8,test,I'm about to hurt myself
+emergency/9,train,bad road accident
+emergency/9,train,serious head injury
+emergency/9,train,he fell and isn't moving
+emergency/9,train,can't breath please help
+emergency/9,train,my baby isn't breathing
+other/0,train,what's the weather
+other/0,train,will it rain
+other/0,train,tell me a joke
+other/0,train,who won the match
+other/0,train,play some music
+other/1,test,I need a prescription
+other/1,test,what medicine should I take
+other/1,test,tell me what's wrong with me
+other/1,test,should I take antibiotics
+other/1,test,can you diagnose this
+other/2,train,I forgot what I wanted
+other/2,train,never mind
+other/2,train,wrong number
+other/2,train,ignore that
+other/2,train,nothing else
+other/3,test,repeat that
+other/3,test,pardon
+other/3,test,I didn't catch it
+other/3,test,say that again please
+other/3,test,could you slow down
+other/4,train,thank you
+other/4,train,thanks bye
+other/4,train,goodbye
+other/4,train,that's all for now
+other/4,train,have a nice day
+other/5,train,yes
+other/5,train,no
+other/5,train,maybe
+other/5,train,um okay
+other/5,train,not sure
+other/6,train,I'm looking for a job
+other/6,train,are you hiring
+other/6,train,student internship information
+other/6,train,how do I apply for work
+other/6,train,I'd like to sell equipment
+other/7,train,kuch nahi
+other/7,train,shukriya
+other/7,train,phir bolain
+other/7,train,samajh nahi aya
+other/7,train,Allah hafiz
+other/8,validation,the line is breaking
+other/8,validation,there is a lot of noise
+other/8,validation,I can't hear properly
+other/8,validation,wait a moment
+other/8,validation,just a second
+other/9,validation,that one
+other/9,validation,next week
+other/9,validation,two thirty
+other/9,validation,it's my brother
+other/9,validation,something about yesterday

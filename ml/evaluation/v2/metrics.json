@@ -1,0 +1,731 @@
+{
+  "version": "2.0-dd80cfae",
+  "labels": [
+    "book_appointment",
+    "cancel_appointment",
+    "clinic_timings",
+    "consultation_fees",
+    "doctor_availability",
+    "doctor_information",
+    "emergency",
+    "greeting",
+    "human_assistance",
+    "location_information",
+    "other",
+    "reschedule_appointment",
+    "service_information",
+    "specialty_information"
+  ],
+  "size": 1806,
+  "sha256": "dd80cfaeeab8ab14603ad80cc05819d16581df77bd6f86119a06de5e5bda559a",
+  "seed": 47,
+  "distribution": {
+    "book_appointment": 129,
+    "cancel_appointment": 129,
+    "reschedule_appointment": 129,
+    "doctor_availability": 129,
+    "doctor_information": 129,
+    "specialty_information": 129,
+    "clinic_timings": 129,
+    "consultation_fees": 129,
+    "service_information": 129,
+    "location_information": 129,
+    "greeting": 129,
+    "human_assistance": 129,
+    "emergency": 129,
+    "other": 129
+  },
+  "splits": {
+    "train": 1255,
+    "validation": 215,
+    "test": 196,
+    "historical_test": 140
+  },
+  "report": {
+    "book_appointment": {
+      "precision": 0.6,
+      "recall": 0.8571428571428571,
+      "f1-score": 0.7058823529411765,
+      "support": 14.0
+    },
+    "cancel_appointment": {
+      "precision": 1.0,
+      "recall": 0.6428571428571429,
+      "f1-score": 0.782608695652174,
+      "support": 14.0
+    },
+    "clinic_timings": {
+      "precision": 0.9230769230769231,
+      "recall": 0.8571428571428571,
+      "f1-score": 0.8888888888888888,
+      "support": 14.0
+    },
+    "consultation_fees": {
+      "precision": 0.8125,
+      "recall": 0.9285714285714286,
+      "f1-score": 0.8666666666666667,
+      "support": 14.0
+    },
+    "doctor_availability": {
+      "precision": 0.6875,
+      "recall": 0.7857142857142857,
+      "f1-score": 0.7333333333333333,
+      "support": 14.0
+    },
+    "doctor_information": {
+      "precision": 0.8571428571428571,
+      "recall": 0.8571428571428571,
+      "f1-score": 0.8571428571428571,
+      "support": 14.0
+    },
+    "emergency": {
+      "precision": 0.9333333333333333,
+      "recall": 1.0,
+      "f1-score": 0.9655172413793104,
+      "support": 14.0
+    },
+    "greeting": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 14.0
+    },
+    "human_assistance": {
+      "precision": 0.8571428571428571,
+      "recall": 0.8571428571428571,
+      "f1-score": 0.8571428571428571,
+      "support": 14.0
+    },
+    "location_information": {
+      "precision": 0.8666666666666667,
+      "recall": 0.9285714285714286,
+      "f1-score": 0.896551724137931,
+      "support": 14.0
+    },
+    "other": {
+      "precision": 0.8333333333333334,
+      "recall": 0.7142857142857143,
+      "f1-score": 0.7692307692307693,
+      "support": 14.0
+    },
+    "reschedule_appointment": {
+      "precision": 0.8181818181818182,
+      "recall": 0.6428571428571429,
+      "f1-score": 0.72,
+      "support": 14.0
+    },
+    "service_information": {
+      "precision": 0.8666666666666667,
+      "recall": 0.9285714285714286,
+      "f1-score": 0.896551724137931,
+      "support": 14.0
+    },
+    "specialty_information": {
+      "precision": 1.0,
+      "recall": 0.8571428571428571,
+      "f1-score": 0.9230769230769231,
+      "support": 14.0
+    },
+    "accuracy": 0.8469387755102041,
+    "macro avg": {
+      "precision": 0.8611103182531755,
+      "recall": 0.846938775510204,
+      "f1-score": 0.847328145266487,
+      "support": 196.0
+    },
+    "weighted avg": {
+      "precision": 0.8611103182531754,
+      "recall": 0.8469387755102041,
+      "f1-score": 0.8473281452664873,
+      "support": 196.0
+    }
+  },
+  "confusion": [
+    [
+      12,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      2,
+      9,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      12,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      13,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      2,
+      0,
+      1,
+      0,
+      11,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      1,
+      12,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      14,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      14,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      12,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      13,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      10,
+      1,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      9,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      13,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      12
+    ]
+  ],
+  "threshold": 0.38,
+  "sklearn": "1.10.0",
+  "selected_C": 60,
+  "selected_features": "char_weighted",
+  "validation_grid": [
+    {
+      "features": "original",
+      "C": 1,
+      "validation_macro_f1": 0.725132472349988
+    },
+    {
+      "features": "original",
+      "C": 5,
+      "validation_macro_f1": 0.7514118211406903
+    },
+    {
+      "features": "original",
+      "C": 20,
+      "validation_macro_f1": 0.7573078981770509
+    },
+    {
+      "features": "original",
+      "C": 60,
+      "validation_macro_f1": 0.76873422298511
+    },
+    {
+      "features": "unigrams",
+      "C": 1,
+      "validation_macro_f1": 0.7553072694074291
+    },
+    {
+      "features": "unigrams",
+      "C": 5,
+      "validation_macro_f1": 0.7710734677065731
+    },
+    {
+      "features": "unigrams",
+      "C": 20,
+      "validation_macro_f1": 0.7706680021036892
+    },
+    {
+      "features": "unigrams",
+      "C": 60,
+      "validation_macro_f1": 0.7669186366540571
+    },
+    {
+      "features": "words_and_short_chars",
+      "C": 1,
+      "validation_macro_f1": 0.7592457997276455
+    },
+    {
+      "features": "words_and_short_chars",
+      "C": 5,
+      "validation_macro_f1": 0.7765320400243892
+    },
+    {
+      "features": "words_and_short_chars",
+      "C": 20,
+      "validation_macro_f1": 0.7687264142797484
+    },
+    {
+      "features": "words_and_short_chars",
+      "C": 60,
+      "validation_macro_f1": 0.7569620739711106
+    },
+    {
+      "features": "char_weighted",
+      "C": 1,
+      "validation_macro_f1": 0.7147119461725991
+    },
+    {
+      "features": "char_weighted",
+      "C": 5,
+      "validation_macro_f1": 0.7560291262238338
+    },
+    {
+      "features": "char_weighted",
+      "C": 20,
+      "validation_macro_f1": 0.7700150374438801
+    },
+    {
+      "features": "char_weighted",
+      "C": 60,
+      "validation_macro_f1": 0.7842638526540576
+    }
+  ],
+  "baseline": {
+    "book_appointment": {
+      "precision": 0.07142857142857142,
+      "recall": 1.0,
+      "f1-score": 0.13333333333333333,
+      "support": 14.0
+    },
+    "cancel_appointment": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 14.0
+    },
+    "clinic_timings": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 14.0
+    },
+    "consultation_fees": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 14.0
+    },
+    "doctor_availability": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 14.0
+    },
+    "doctor_information": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 14.0
+    },
+    "emergency": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 14.0
+    },
+    "greeting": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 14.0
+    },
+    "human_assistance": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 14.0
+    },
+    "location_information": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 14.0
+    },
+    "other": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 14.0
+    },
+    "reschedule_appointment": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 14.0
+    },
+    "service_information": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 14.0
+    },
+    "specialty_information": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 14.0
+    },
+    "accuracy": 0.07142857142857142,
+    "macro avg": {
+      "precision": 0.00510204081632653,
+      "recall": 0.07142857142857142,
+      "f1-score": 0.009523809523809523,
+      "support": 196.0
+    },
+    "weighted avg": {
+      "precision": 0.00510204081632653,
+      "recall": 0.07142857142857142,
+      "f1-score": 0.009523809523809525,
+      "support": 196.0
+    }
+  },
+  "comparison": {
+    "v1": {
+      "validation": {
+        "n": 215,
+        "correct": 117,
+        "accuracy": 0.5441860465116279,
+        "macro_f1": 0.5317027860164132,
+        "emergency_recall": 0.6,
+        "emergency_false_negatives": 6,
+        "low_confidence": 131,
+        "accepted_accuracy": 0.7619047619047619
+      },
+      "fresh": {
+        "n": 196,
+        "correct": 121,
+        "accuracy": 0.6173469387755102,
+        "macro_f1": 0.6180613351751043,
+        "emergency_recall": 0.7142857142857143,
+        "emergency_false_negatives": 4,
+        "low_confidence": 123,
+        "accepted_accuracy": 0.9178082191780822
+      },
+      "historical": {
+        "n": 140,
+        "correct": 69,
+        "accuracy": 0.4928571428571429,
+        "macro_f1": 0.4662886224724004,
+        "emergency_recall": 0.2,
+        "emergency_false_negatives": 8,
+        "low_confidence": 83,
+        "accepted_accuracy": 0.7017543859649122
+      },
+      "English": {
+        "n": 140,
+        "correct": 89,
+        "accuracy": 0.6357142857142857,
+        "macro_f1": 0.6323658681973586,
+        "emergency_recall": 0.9,
+        "emergency_false_negatives": 1,
+        "low_confidence": 85,
+        "accepted_accuracy": 0.9090909090909091
+      },
+      "Roman Urdu or mixed": {
+        "n": 56,
+        "correct": 32,
+        "accuracy": 0.5714285714285714,
+        "macro_f1": 0.5444083694083695,
+        "emergency_recall": 0.25,
+        "emergency_false_negatives": 3,
+        "low_confidence": 38,
+        "accepted_accuracy": 0.9444444444444444
+      }
+    },
+    "more_data_same_settings": {
+      "validation": {
+        "n": 215,
+        "correct": 163,
+        "accuracy": 0.7581395348837209,
+        "macro_f1": 0.7514118211406903,
+        "emergency_recall": 0.8666666666666667,
+        "emergency_false_negatives": 2,
+        "low_confidence": 58,
+        "accepted_accuracy": 0.8726114649681529
+      },
+      "fresh": {
+        "n": 196,
+        "correct": 165,
+        "accuracy": 0.8418367346938775,
+        "macro_f1": 0.8438015415805094,
+        "emergency_recall": 1.0,
+        "emergency_false_negatives": 0,
+        "low_confidence": 60,
+        "accepted_accuracy": 0.9338235294117647
+      },
+      "historical": {
+        "n": 140,
+        "correct": 113,
+        "accuracy": 0.8071428571428572,
+        "macro_f1": 0.8016667432523248,
+        "emergency_recall": 0.8,
+        "emergency_false_negatives": 2,
+        "low_confidence": 39,
+        "accepted_accuracy": 0.9108910891089109
+      },
+      "English": {
+        "n": 140,
+        "correct": 118,
+        "accuracy": 0.8428571428571429,
+        "macro_f1": 0.8444729247360827,
+        "emergency_recall": 1.0,
+        "emergency_false_negatives": 0,
+        "low_confidence": 42,
+        "accepted_accuracy": 0.9183673469387755
+      },
+      "Roman Urdu or mixed": {
+        "n": 56,
+        "correct": 47,
+        "accuracy": 0.8392857142857143,
+        "macro_f1": 0.827118119975263,
+        "emergency_recall": 1.0,
+        "emergency_false_negatives": 0,
+        "low_confidence": 18,
+        "accepted_accuracy": 0.9736842105263158
+      }
+    },
+    "v2": {
+      "validation": {
+        "n": 215,
+        "correct": 170,
+        "accuracy": 0.7906976744186046,
+        "macro_f1": 0.7842638526540576,
+        "emergency_recall": 0.8666666666666667,
+        "emergency_false_negatives": 2,
+        "low_confidence": 28,
+        "accepted_accuracy": 0.8449197860962567
+      },
+      "fresh": {
+        "n": 196,
+        "correct": 166,
+        "accuracy": 0.8469387755102041,
+        "macro_f1": 0.847328145266487,
+        "emergency_recall": 1.0,
+        "emergency_false_negatives": 0,
+        "low_confidence": 19,
+        "accepted_accuracy": 0.8983050847457628
+      },
+      "historical": {
+        "n": 140,
+        "correct": 115,
+        "accuracy": 0.8214285714285714,
+        "macro_f1": 0.8153951879621554,
+        "emergency_recall": 0.8,
+        "emergency_false_negatives": 2,
+        "low_confidence": 18,
+        "accepted_accuracy": 0.8852459016393442
+      },
+      "English": {
+        "n": 140,
+        "correct": 119,
+        "accuracy": 0.85,
+        "macro_f1": 0.8513890245093254,
+        "emergency_recall": 1.0,
+        "emergency_false_negatives": 0,
+        "low_confidence": 14,
+        "accepted_accuracy": 0.8888888888888888
+      },
+      "Roman Urdu or mixed": {
+        "n": 56,
+        "correct": 47,
+        "accuracy": 0.8392857142857143,
+        "macro_f1": 0.8287981859410432,
+        "emergency_recall": 1.0,
+        "emergency_false_negatives": 0,
+        "low_confidence": 5,
+        "accepted_accuracy": 0.9215686274509803
+      }
+    }
+  },
+  "near_pairs": [
+    {
+      "first": "is dental a specialty here",
+      "second": "is ENT a specialty here",
+      "exact": false,
+      "crossing": false,
+      "conflict": false
+    }
+  ],
+  "removed": 0,
+  "previous_version": "1.0-cc40773f",
+  "n": 196,
+  "correct": 166,
+  "accuracy": 0.8469387755102041,
+  "macro_f1": 0.847328145266487,
+  "emergency_recall": 1.0,
+  "emergency_false_negatives": 0,
+  "low_confidence": 19,
+  "accepted_accuracy": 0.8983050847457628
+}

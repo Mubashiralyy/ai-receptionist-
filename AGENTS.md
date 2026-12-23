@@ -1,0 +1,2 @@
+# Development notes
+Work from this repository in PowerShell. Read PROGRESS.md first. Preserve pre-existing data. Never print or commit .env files, passwords or access tokens. Use Python 3.12 in .venv, isolate .venv-voice, React JavaScript and PostgreSQL 18 only. Run integration tests against medicare_test exclusively. Keep model test data separate and disclose synthetic examples. Verify safety before booking. Never provision paid services or report real telephone success without an inbound call. Update PROGRESS.md when completing a milestone.

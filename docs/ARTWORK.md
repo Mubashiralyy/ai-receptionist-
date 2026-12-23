@@ -1,0 +1,7 @@
+# Clinic home page
+
+[Consultation image](../frontend/public/consultation.png) · Built-in image generation. The image illustrates a consultation and does not identify a member of staff or a patient.
+
+## Final prompt
+
+Use case: photorealistic-natural. Create an original editorial photograph for the right side of a modern multispecialty clinic website hero, horizontal 3:2 crop. A warm professional Pakistani woman doctor in her late 30s with medium brown skin, dark brown hair tied back in a neat low bun, white coat over deep teal scrubs and a single dark stethoscope around her neck, in a bright modern consultation room. She is seated, leaning forward slightly, smiling warmly at an adult female patient seated across from her on the far RIGHT, who appears only as a softly defocused shoulder and the back of a muted light sand headscarf in the extreme right foreground. Focus on the doctor's expressive face, three-quarter view turned toward the right. Her face centered near 52 percent across, eyes about 34 percent down, head entirely in frame with breathing room, visible upper torso, edge of light desk below. The left quarter of the image is airy empty pale mint-white window light, ready to blend into a light page. Diffuse daylight, softly blurred modern clinic, hint of leafy plants, soft ivory whites and sea-glass tones, lifelike skin texture, credible candid human interaction, premium natural commercial photography. No words, type, badges, logos, signage, frames, borders or graphics. No other people.

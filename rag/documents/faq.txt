@@ -1,0 +1,60 @@
+What are your opening hours?|Reception is open Monday through Saturday from 9 am to 7 pm, Pakistan time.
+Where is the clinic located?|The clinic is at 24 Crescent Lane, Model Town, Lahore. Please confirm directions with reception before travelling.
+What is your contact number?|+1 (240) 212-3188
+What is your email address?|Please ask reception for the appropriate email address.
+Do you open on Sunday?|The clinic is closed on Sundays.
+Are you open on public holidays?|Holiday hours vary. Please request a staff callback before travelling.
+What time should I arrive?|Please arrive fifteen minutes before your appointment to check in.
+Can I walk in without an appointment?|Walk-ins depend on available slots. Booking in advance is recommended.
+How do I cancel my visit?|Give the receptionist your booking reference, phone and date of birth to request cancellation.
+What is your cancellation policy?|Please cancel at least four hours in advance when possible. There is no cancellation charge.
+What happens if I arrive late?|After fifteen minutes the desk may offer a later available time.
+How can I reschedule?|Have your reference, registered phone and birth date ready. The original visit stays until the change succeeds.
+Can I make a booking for a child?|A parent or guardian may book using the child's name and birth date and a guardian's phone.
+Can two family members share a phone?|Yes, if their dates of birth differ. Otherwise ask staff for help.
+Can I see two specialists on one day?|Yes, as long as the appointments do not overlap.
+Do you have a waiting list?|You may leave a message for staff about a preferred date. A slot is not guaranteed.
+Can I select a particular doctor?|Yes, request the doctor by name and the receptionist can check open slots.
+Do you offer video consultations?|We currently schedule in-person visits only.
+Do you offer home visits?|Home visits are not part of the current appointment service.
+How do I confirm a visit?|Staff can mark your booking as confirmed after checking the details with you.
+Can I get an appointment reminder?|Automated reminders are unavailable. Please save your booking reference and time.
+What should I bring?|Bring your reference, identification and any records you want to show the doctor.
+Where do I check in?|Visit the main reception counter inside the ground floor entrance.
+Can I bring a companion?|One companion may accompany you. Tell staff if you need additional assistance.
+Is there a wheelchair accessible entrance?|Yes, there is a step-free ramp at the main entrance.
+Is there a lift or elevator?|A lift next to reception serves the consultation floors.
+Do you have accessible toilets?|An accessible washroom is beside the ground floor waiting room.
+Is parking available?|A small free car park is behind the building with accessible spaces near the entrance.
+Where is the drop off point?|There is a drop-off bay at the front entrance.
+Is public transport nearby?|Please confirm the nearest bus stop with reception before travelling.
+Which payment methods do you accept?|Reception accepts cash in PKR and local debit and credit cards.
+Do you accept mobile wallet payments?|Wallet payments are unavailable at this branch.
+Do I have to pay a deposit?|No advance deposit is required to reserve a consultation.
+Do you accept insurance?|Please leave a message with the desk to check a specific insurer. Coverage is not guaranteed.
+Can I get a receipt?|The billing desk provides an itemised receipt after payment.
+Can I get a refund?|The accounts desk reviews refund requests with the original receipt.
+Is follow up free?|Follow-up charges are confirmed by the desk for each visit.
+Are tests included in consultation prices?|Tests and procedures are billed separately from consultations.
+Do you accept foreign currency?|All fees at this branch are quoted and paid in Pakistani rupees.
+Do you offer discounts?|Ask the billing desk about current concessions before your visit.
+How do I collect a lab report?|Bring your collection slip and identification to the laboratory counter.
+Can I receive results by phone?|The AI cannot share results. Please contact the records desk.
+Can a relative collect reports?|Ask the records desk about the required authorisation before sending someone.
+Where is the laboratory?|The sample collection counter is on the ground floor near reception.
+Is there a pharmacy?|This branch has no on-site pharmacy.
+Do I need a referral?|A referral is normally optional for self-paying consultations. Check insurer requirements with staff.
+Which languages can staff speak?|The front desk supports Urdu and English. The AI receptionist works best in English.
+Is there an interpreter?|Leave a message in advance to ask about interpreter availability.
+Can I request a female doctor?|Yes. Please ask reception to help select a suitable clinician.
+Do you have a prayer room?|A quiet prayer area is on the first floor.
+Is drinking water available?|A water dispenser is next to the reception seating.
+Is there a children's waiting area?|A family seating area is near paediatrics.
+Can I use Wi-Fi?|Ask the front desk about guest network access.
+How can I leave feedback?|Leave a message for the clinic manager through reception.
+How do I complain?|Ask for a staff callback and mention that it concerns a complaint.
+Can I speak to a person?|I can record a request for staff. There is no guaranteed live transfer.
+Are you a real person?|I'm MediCare's AI receptionist. I can help with appointments and clinic information.
+What information do you collect?|MediCare stores call transcripts and booking details. Please avoid sharing medical details.
+Can you diagnose me or recommend medicine?|I can only help with administrative questions. Please consult a qualified clinician.
+Is there an emergency department?|This outpatient clinic has no emergency department. Contact local emergency services immediately for urgent help.

@@ -1,0 +1,197 @@
+text,label,language,family,split
+"I need to get my grandfather in for his regular visit",book_appointment,English,v2/book_appointment/new-en,test
+"book us for the day the schools reopen",book_appointment,English,v2/book_appointment/new-en,test
+"I'd like to schedule a consultation before my night shift",book_appointment,English,v2/book_appointment/new-en,test
+"I'd be grateful if you could reserve me a place",book_appointment,English,v2/book_appointment/new-en,test
+"can you put a checkup in the diary for the second of May",book_appointment,English,v2/book_appointment/new-en,test
+"have you got the option to book a first appointment by phone",book_appointment,English,v2/book_appointment/new-en,test
+"please sign my nephew up to see a children's doctor",book_appointment,English,v2/book_appointment/new-en,test
+"my referral finally arrived so let's set something up",book_appointment,English,v2/book_appointment/new-en,test
+"I am ringing to get an appointment fixed for myself",book_appointment,English,v2/book_appointment/new-en,test
+"can you pencil me in with someone from cardiology",book_appointment,English,v2/book_appointment/new-en,test
+"main chahta hun ke aglay haftay ka time book ho jaye",book_appointment,Roman Urdu or mixed,v2/book_appointment/new-ur,test
+"aik martaba phir check up ke liye mera naam likh dein",book_appointment,Roman Urdu or mixed,v2/book_appointment/new-ur,test
+"meri behen ko doctor dikhana hai token laga dijiye",book_appointment,Roman Urdu or mixed,v2/book_appointment/new-ur,test
+"kal koi bhi waqt rakh lo appointment chahiye",book_appointment,Roman Urdu or mixed,v2/book_appointment/new-ur,test
+"I won't be in the city please take me off your books",cancel_appointment,English,v2/cancel_appointment/new-en,test
+"we've decided against the visit we arranged",cancel_appointment,English,v2/cancel_appointment/new-en,test
+"can I get the reservation under my wife's name cancelled",cancel_appointment,English,v2/cancel_appointment/new-en,test
+"I want to surrender my place in the queue for tomorrow",cancel_appointment,English,v2/cancel_appointment/new-en,test
+"I'm calling to cancel as my tests aren't ready",cancel_appointment,English,v2/cancel_appointment/new-en,test
+"keep my son's booking but drop mine",cancel_appointment,English,v2/cancel_appointment/new-en,test
+"that appointment is a duplicate so please erase it",cancel_appointment,English,v2/cancel_appointment/new-en,test
+"my shift got extended cancel me for tonight",cancel_appointment,English,v2/cancel_appointment/new-en,test
+"I'd like to give up the time I reserved",cancel_appointment,English,v2/cancel_appointment/new-en,test
+"could you help me can sell my session for the 22nd",cancel_appointment,English,v2/cancel_appointment/new-en,test
+"mujhe apni parchi mansookh karwani thi",cancel_appointment,Roman Urdu or mixed,v2/cancel_appointment/new-ur,test
+"meri taraf se shukriya ab appointment ki zaroorat nahi",cancel_appointment,Roman Urdu or mixed,v2/cancel_appointment/new-ur,test
+"aaj hospital nahi aa paunga mera number hata dain",cancel_appointment,Roman Urdu or mixed,v2/cancel_appointment/new-ur,test
+"jo slot li thi woh cancel karwa do please",cancel_appointment,Roman Urdu or mixed,v2/cancel_appointment/new-ur,test
+"I'd still like to come just an hour later than agreed",reschedule_appointment,English,v2/reschedule_appointment/new-en,test
+"can we shift my daughter's visit to a day she's not in class",reschedule_appointment,English,v2/reschedule_appointment/new-en,test
+"I can't do the 18th could you try the 21st instead",reschedule_appointment,English,v2/reschedule_appointment/new-en,test
+"move my booking up to the week before",reschedule_appointment,English,v2/reschedule_appointment/new-en,test
+"I would like to re arrange an appointment I already have",reschedule_appointment,English,v2/reschedule_appointment/new-en,test
+"is it possible to trade the morning slot for one after lunch",reschedule_appointment,English,v2/reschedule_appointment/new-en,test
+"please change the date without losing the consultant",reschedule_appointment,English,v2/reschedule_appointment/new-en,test
+"my diary has changed I need to reschedule for a weekday",reschedule_appointment,English,v2/reschedule_appointment/new-en,test
+"push back the time we settled on by thirty minutes",reschedule_appointment,English,v2/reschedule_appointment/new-en,test
+"the appointment clashes with school pick up can I switch",reschedule_appointment,English,v2/reschedule_appointment/new-en,test
+"meri booking subah se shaam mein shift karwani thi",reschedule_appointment,Roman Urdu or mixed,v2/reschedule_appointment/new-ur,test
+"doctor wohi rahein magar din badal do",reschedule_appointment,Roman Urdu or mixed,v2/reschedule_appointment/new-ur,test
+"aaj wala number next week le jana hai",reschedule_appointment,Roman Urdu or mixed,v2/reschedule_appointment/new-ur,test
+"aik din baad ka time kar sakte hain meri jagah",reschedule_appointment,Roman Urdu or mixed,v2/reschedule_appointment/new-ur,test
+"will either of the skin consultants be in after five",doctor_availability,English,v2/doctor_availability/new-en,test
+"how long until the next opening with a dentist",doctor_availability,English,v2/doctor_availability/new-en,test
+"can you look for free appointments in the next three days",doctor_availability,English,v2/doctor_availability/new-en,test
+"is there a chance to see a doctor between two and three",doctor_availability,English,v2/doctor_availability/new-en,test
+"which clinician is still taking patients this late",doctor_availability,English,v2/doctor_availability/new-en,test
+"has the specialist got back from leave yet",doctor_availability,English,v2/doctor_availability/new-en,test
+"I just want to know your eye doctor's usual visiting days",doctor_availability,English,v2/doctor_availability/new-en,test
+"is there anything left on the rota for Dr Tariq",doctor_availability,English,v2/doctor_availability/new-en,test
+"when does the heart doctor finish seeing people",doctor_availability,English,v2/doctor_availability/new-en,test
+"did a space come up for a consultation this Friday",doctor_availability,English,v2/doctor_availability/new-en,test
+"haftay ki shaam koi khali slot mile gi",doctor_availability,Roman Urdu or mixed,v2/doctor_availability/new-ur,test
+"kya specialist aaj ki shift mein hain",doctor_availability,Roman Urdu or mixed,v2/doctor_availability/new-ur,test
+"dr farooq ka sab se nazdeek ka time kya hai",doctor_availability,Roman Urdu or mixed,v2/doctor_availability/new-ur,test
+"kal dentist se kis waqt mulaqat mumkin hai",doctor_availability,Roman Urdu or mixed,v2/doctor_availability/new-ur,test
+"which one of your doctors has the most practice in this field",doctor_information,English,v2/doctor_information/new-en,test
+"I'd like to hear a little about Bilal's background",doctor_information,English,v2/doctor_information/new-en,test
+"are there two doctors with the surname Ali",doctor_information,English,v2/doctor_information/new-en,test
+"can you tell me the credentials of the doctor I am seeing",doctor_information,English,v2/doctor_information/new-en,test
+"who is your consultant for young children",doctor_information,English,v2/doctor_information/new-en,test
+"does the eye specialist have a postgraduate qualification",doctor_information,English,v2/doctor_information/new-en,test
+"let me know which doctor is attached to dermatology",doctor_information,English,v2/doctor_information/new-en,test
+"who runs your medical team",doctor_information,English,v2/doctor_information/new-en,test
+"is the name of the dentist Noor or Hira",doctor_information,English,v2/doctor_information/new-en,test
+"are any of the consultants women at this location",doctor_information,English,v2/doctor_information/new-en,test
+"mujhe apne doctor ki taleem ka pata karna hai",doctor_information,Roman Urdu or mixed,v2/doctor_information/new-ur,test
+"Dr Mir yahan kaam karte hain ya nahi",doctor_information,Roman Urdu or mixed,v2/doctor_information/new-ur,test
+"bachay ke liye kis doctor ka naam hai list mein",doctor_information,Roman Urdu or mixed,v2/doctor_information/new-ur,test
+"kaunsi doctor sahiba ziyada experienced hain",doctor_information,Roman Urdu or mixed,v2/doctor_information/new-ur,test
+"which branch of medicine here is concerned with eyesight",specialty_information,English,v2/specialty_information/new-en,test
+"can you tell me if the clinic has a renal department",specialty_information,English,v2/specialty_information/new-en,test
+"are there any specialties other than general practice",specialty_information,English,v2/specialty_information/new-en,test
+"is there a unit specifically for the care of infants",specialty_information,English,v2/specialty_information/new-en,test
+"what all is covered by your dental department",specialty_information,English,v2/specialty_information/new-en,test
+"could you go over the different disciplines at the centre",specialty_information,English,v2/specialty_information/new-en,test
+"does the list of departments include orthopedics",specialty_information,English,v2/specialty_information/new-en,test
+"I'm looking for a clinic with a women's health section",specialty_information,English,v2/specialty_information/new-en,test
+"what are the specialist fields for adults here",specialty_information,English,v2/specialty_information/new-en,test
+"do all your branches offer the same specialties",specialty_information,English,v2/specialty_information/new-en,test
+"clinic mein aankhon ka shoba bhi shamil hai",specialty_information,Roman Urdu or mixed,v2/specialty_information/new-ur,test
+"mujhe aap ke departments ki tafseel chahiye",specialty_information,Roman Urdu or mixed,v2/specialty_information/new-ur,test
+"skin aur baalon ka alag section hai kya",specialty_information,Roman Urdu or mixed,v2/specialty_information/new-ur,test
+"aap logon ke haan cardiology ki specialty hai",specialty_information,Roman Urdu or mixed,v2/specialty_information/new-ur,test
+"when is the building unlocked in the morning",clinic_timings,English,v2/clinic_timings/new-en,test
+"can you give me your weekend opening and closing times",clinic_timings,English,v2/clinic_timings/new-en,test
+"if I get there at six thirty will the clinic still be open",clinic_timings,English,v2/clinic_timings/new-en,test
+"what hours does the desk keep during the fasting month",clinic_timings,English,v2/clinic_timings/new-en,test
+"I want to know whether you shut for the festival",clinic_timings,English,v2/clinic_timings/new-en,test
+"does reception finish early on the last working day",clinic_timings,English,v2/clinic_timings/new-en,test
+"do you take a midday break at this branch",clinic_timings,English,v2/clinic_timings/new-en,test
+"does your centre run seven days a week",clinic_timings,English,v2/clinic_timings/new-en,test
+"how late can visitors enter the clinic",clinic_timings,English,v2/clinic_timings/new-en,test
+"will the office be open on the day after Eid",clinic_timings,English,v2/clinic_timings/new-en,test
+"kya hospital hafte ke saaton din khulta hai",clinic_timings,Roman Urdu or mixed,v2/clinic_timings/new-ur,test
+"aaj chutti ki wajah se clinic band hai",clinic_timings,Roman Urdu or mixed,v2/clinic_timings/new-ur,test
+"apka centre subha kis waqt start hota hai",clinic_timings,Roman Urdu or mixed,v2/clinic_timings/new-ur,test
+"clinic kis time tala lagta hai",clinic_timings,Roman Urdu or mixed,v2/clinic_timings/new-ur,test
+"what is the going rate for an appointment with your physician",consultation_fees,English,v2/consultation_fees/new-en,test
+"does a ten minute follow up cost as much as a new visit",consultation_fees,English,v2/consultation_fees/new-en,test
+"how much will it set me back to see Dr Ahmed",consultation_fees,English,v2/consultation_fees/new-en,test
+"can you check what a specialist consultation comes to in rupees",consultation_fees,English,v2/consultation_fees/new-en,test
+"is there any reduction in doctor charges for kids",consultation_fees,English,v2/consultation_fees/new-en,test
+"how much should I set aside for the doctor's fee alone",consultation_fees,English,v2/consultation_fees/new-en,test
+"what do I owe just to have a new patient file opened",consultation_fees,English,v2/consultation_fees/new-en,test
+"is the consultation price the same on weekends",consultation_fees,English,v2/consultation_fees/new-en,test
+"do any doctors here see people without a fee",consultation_fees,English,v2/consultation_fees/new-en,test
+"is the return appointment included in what I already paid",consultation_fees,English,v2/consultation_fees/new-en,test
+"doctor ki aik visit ki qeemat kya hai",consultation_fees,Roman Urdu or mixed,v2/consultation_fees/new-ur,test
+"kya pehli consultation ke charges zyada hote hain",consultation_fees,Roman Urdu or mixed,v2/consultation_fees/new-ur,test
+"mere paas do hazaar hain checkup ho jaye ga",consultation_fees,Roman Urdu or mixed,v2/consultation_fees/new-ur,test
+"appointment lene ka paisa alag se lagta hai",consultation_fees,Roman Urdu or mixed,v2/consultation_fees/new-ur,test
+"I need a breakdown of the tests in the wellness package",service_information,English,v2/service_information/new-en,test
+"could someone do a blood count for me on site",service_information,English,v2/service_information/new-en,test
+"is there a way to have my teeth cleaned here",service_information,English,v2/service_information/new-en,test
+"do you provide medical consultations over video",service_information,English,v2/service_information/new-en,test
+"please quote me the price for an echo scan",service_information,English,v2/service_information/new-en,test
+"can I get glasses tested at your branch",service_information,English,v2/service_information/new-en,test
+"what investigations can the lab perform on a sample",service_information,English,v2/service_information/new-en,test
+"do you offer any home based services for older people",service_information,English,v2/service_information/new-en,test
+"I need to find out if your X ray machine is working",service_information,English,v2/service_information/new-en,test
+"what kind of therapy sessions do you run",service_information,English,v2/service_information/new-en,test
+"kya yahan par lab ki service maujood hai",service_information,Roman Urdu or mixed,v2/service_information/new-ur,test
+"mere bachay ka wazan check karne ki sahulat hai",service_information,Roman Urdu or mixed,v2/service_information/new-ur,test
+"mujhay ECG ke test ka rate maloom karna tha",service_information,Roman Urdu or mixed,v2/service_information/new-ur,test
+"kya aap log ghar par checkup karte hain",service_information,Roman Urdu or mixed,v2/service_information/new-ur,test
+"how do I tell my driver where to take me",location_information,English,v2/location_information/new-en,test
+"I'm at the intersection which way is the clinic",location_information,English,v2/location_information/new-en,test
+"what should I put in maps to find your front door",location_information,English,v2/location_information/new-en,test
+"tell me a nearby landmark so I don't miss my stop",location_information,English,v2/location_information/new-en,test
+"do you have an address I could write on an envelope",location_information,English,v2/location_information/new-en,test
+"is there a place for patients to leave their cars",location_information,English,v2/location_information/new-en,test
+"which town is this branch situated in",location_information,English,v2/location_information/new-en,test
+"where do I turn off for the medical centre",location_information,English,v2/location_information/new-en,test
+"does the bus from the station stop near you",location_information,English,v2/location_information/new-en,test
+"I am in the lobby where do I go to register",location_information,English,v2/location_information/new-en,test
+"mujhe building ka number aur gali ka naam chahiye",location_information,Roman Urdu or mixed,v2/location_information/new-ur,test
+"aap tak pohanchne ka asaan rasta konsa hai",location_information,Roman Urdu or mixed,v2/location_information/new-ur,test
+"clinic ki jagah ka pin share karain",location_information,Roman Urdu or mixed,v2/location_information/new-ur,test
+"aap ke qareeb konsa bus stop hai",location_information,Roman Urdu or mixed,v2/location_information/new-ur,test
+"good morning is anyone at the desk yet",greeting,English,v2/greeting/new-en,test
+"hey there I hope you're having a nice day",greeting,English,v2/greeting/new-en,test
+"hello I'm ringing for the first time",greeting,English,v2/greeting/new-en,test
+"hi am I connected to the clinic now",greeting,English,v2/greeting/new-en,test
+"salam from my family to the team",greeting,English,v2/greeting/new-en,test
+"evening is this where I speak with reception",greeting,English,v2/greeting/new-en,test
+"hey is my microphone working can you hear me",greeting,English,v2/greeting/new-en,test
+"hello I don't think we've spoken before",greeting,English,v2/greeting/new-en,test
+"hi there who have I reached today",greeting,English,v2/greeting/new-en,test
+"a very good morning how's everything going",greeting,English,v2/greeting/new-en,test
+"assalam alekum meri awaz saaf hai",greeting,Roman Urdu or mixed,v2/greeting/new-ur,test
+"hello main Adeel baat kar raha hun",greeting,Roman Urdu or mixed,v2/greeting/new-ur,test
+"salaam jee tabiyat kaisi hai aapki",greeting,Roman Urdu or mixed,v2/greeting/new-ur,test
+"jee hello clinic walay bol rahe hain",greeting,Roman Urdu or mixed,v2/greeting/new-ur,test
+"I'm trying to reach the person responsible for appointments",human_assistance,English,v2/human_assistance/new-en,test
+"please put me on hold for a live operator",human_assistance,English,v2/human_assistance/new-en,test
+"I have a complaint for whoever manages this branch",human_assistance,English,v2/human_assistance/new-en,test
+"can you get back to me when reception is less busy",human_assistance,English,v2/human_assistance/new-en,test
+"I'd like to leave word for the physician before she goes",human_assistance,English,v2/human_assistance/new-en,test
+"I want my next question answered by a human",human_assistance,English,v2/human_assistance/new-en,test
+"the bot is going in circles could I talk to an employee",human_assistance,English,v2/human_assistance/new-en,test
+"make a note for the doctor to phone my family",human_assistance,English,v2/human_assistance/new-en,test
+"is it possible to transfer this call straight to accounts",human_assistance,English,v2/human_assistance/new-en,test
+"can someone from your office ring me in an hour",human_assistance,English,v2/human_assistance/new-en,test
+"mujhe ek asal shakhs se baat karni hai",human_assistance,Roman Urdu or mixed,v2/human_assistance/new-ur,test
+"aap mere liye staff ko paighaam de sakte hain",human_assistance,Roman Urdu or mixed,v2/human_assistance/new-ur,test
+"call pe reception walon ko le ayen",human_assistance,Roman Urdu or mixed,v2/human_assistance/new-ur,test
+"apne incharge se bolo mujhe wapis call karein",human_assistance,Roman Urdu or mixed,v2/human_assistance/new-ur,test
+"my little boy isn't responding when I shake him",emergency,English,v2/emergency/new-en,test
+"I am struggling to breathe even while sitting still",emergency,English,v2/emergency/new-en,test
+"my husband's speech changed suddenly and his mouth is drooping",emergency,English,v2/emergency/new-en,test
+"I need an ambulance at the house as soon as possible",emergency,English,v2/emergency/new-en,test
+"I've got a crushing feeling in my chest and I'm sweating",emergency,English,v2/emergency/new-en,test
+"she cut her arm and the blood keeps pouring out",emergency,English,v2/emergency/new-en,test
+"a child next to me is choking and can't make a sound",emergency,English,v2/emergency/new-en,test
+"my cousin has taken an overdose of tablets",emergency,English,v2/emergency/new-en,test
+"my mother fell and has been unconscious since",emergency,English,v2/emergency/new-en,test
+"my friend is threatening to take his own life right now",emergency,English,v2/emergency/new-en,test
+"foran ambulance mangwa dain bhai behosh hai",emergency,Roman Urdu or mixed,v2/emergency/new-ur,test
+"meri beti ko saans lene mein sakht takleef hai",emergency,Roman Urdu or mixed,v2/emergency/new-ur,test
+"abu ke seenay mein achanak bohat dard utha hai",emergency,Roman Urdu or mixed,v2/emergency/new-ur,test
+"haadsa hua hai khoon band nahi ho raha",emergency,Roman Urdu or mixed,v2/emergency/new-ur,test
+"hold on my brother is passing me the phone",other,English,v2/other/new-en,test
+"I'm sorry I tapped the wrong contact",other,English,v2/other/new-en,test
+"could you spell the last thing you said",other,English,v2/other/new-en,test
+"does that mean I should change my tablets",other,English,v2/other/new-en,test
+"I'm in a lift and your voice is breaking up",other,English,v2/other/new-en,test
+"that answers my question have a great day",other,English,v2/other/new-en,test
+"can you recommend a painkiller for me",other,English,v2/other/new-en,test
+"I was hoping to apply for a job as a receptionist",other,English,v2/other/new-en,test
+"yes I think that sounds about right",other,English,v2/other/new-en,test
+"do you have the time of the cricket match",other,English,v2/other/new-en,test
+"ek dafa aur kahain please",other,Roman Urdu or mixed,v2/other/new-ur,test
+"mein baad mein baat karunga Allah hafiz",other,Roman Urdu or mixed,v2/other/new-ur,test
+"yeh dawa lena theek ho ga kya",other,Roman Urdu or mixed,v2/other/new-ur,test
+"mujhe apni report ka matlab samjha dein",other,Roman Urdu or mixed,v2/other/new-ur,test

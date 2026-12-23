@@ -1,0 +1,109 @@
+# MediCare Multispecialty Clinic
+
+MediCare combines a clinic home page, staff workspace, PostgreSQL scheduling, supervised intent classification and a LiveKit phone receptionist. The local installation uses synthetic records. It provides administrative information only. Keep real patient information out of this installation.
+
+![MediCare home page](docs/screenshots/landing.png)
+
+![Clinic overview with fictional records](docs/screenshots/dashboard.png)
+
+## Start on this laptop
+
+Run PowerShell in the repository root. PostgreSQL, both virtual environments, migration, local configuration, synthetic records and the trained model were prepared during development. Do not rerun provisioning on this installation.
+
+1. Double-click **Create clinic admin.cmd** to create the first administrator or use the PowerShell command below. Choose a private username and password at the local prompt. Typing the password does not show characters.
+
+   ```powershell
+   .\.venv\Scripts\python.exe -m backend.scripts.admin
+   ```
+2. When the servers are stopped, start them in separate terminals.
+
+   ```powershell
+   .\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+   ```
+
+   ```powershell
+   Set-Location frontend
+   npm.cmd run dev
+   ```
+
+3. Open [the clinic](http://127.0.0.1:5173/) or [staff sign-in](http://127.0.0.1:5173/login). [API health](http://127.0.0.1:8000/api/health) should report ready. Sign in with the clinic account, separate from PostgreSQL. Stop each foreground process with Ctrl+C. The avatar menu changes passwords or signs out all sessions for the account.
+4. To use an existing free telephone number, follow [the voice guide](docs/TELEPHONY.md). Check [costs and limits](docs/PROVIDER_COSTS.md) before connecting. Public calling requires a running local worker and API.
+
+## Clinic home page
+
+The home page uses the clinic database for the public phone, hours, service fees and specialty descriptions. Consultation fee ranges reflect active doctors. Administrators can update these entries under **Knowledge base**. Edit **What is your contact number?** with a number starting with + and the country code. Keep the contact number and opening hours question titles in place. Staff edits appear on reload or on the next 30-second refresh in an active tab. Updating the displayed number does not change LiveKit routing.
+
+Open **Talk in browser** on the clinic home page. Use **Start call** for hands-free appointments or the quick question box for read-only information. For calls, allow the microphone, listen for the greeting and speak when you see **Listening**. The microphone pauses during replies and resumes automatically. You can pause, type, resume or end a call. If speech is unavailable, typed turns still work. This route does not need a telephone number or a LiveKit connection. Speech recognition depends on the browser and may use its provider's servers.
+
+See the [mobile home page](docs/screenshots/landing-mobile.png), [browser conversation](docs/screenshots/reception-mobile.png) and [illustration details](docs/ARTWORK.md).
+
+## Conversation flow
+
+The staff voice console, public browser calls and the LiveKit worker share the same appointment logic. The local classifier routes requests. For a new booking, the receptionist asks for a brief reason and availability. A local vocabulary maps common concerns to clinic departments. It does not infer a disease or give medical advice. When the reason is unclear the caller can choose a general consultation or ask for staff. The receptionist checks active clinicians, their working hours, leave, breaks and existing visits. It offers up to three times with the earliest matching clinician. The clinic rechecks the slot at confirmation. Emergency rules interrupt scheduling before routine routing.
+
+A visitor's browser receives an HTTP-only cookie scoped to the individual call. It cannot open staff history. Use fictional details when testing. Call transcripts are stored in PostgreSQL and authorized staff can review them.
+
+Groq generates greetings, small talk, clarifying questions and follow-ups. The backend keeps the exact database answer and adds the conversational line. Personal fields, safety instructions, confirmations and final booking results stay under local control. In **Voice console** and **Call history** the transcript shows the ML label and confidence for classified turns, along with the source of the reply. A different routing label indicates a clarification or guard. Structured answers such as a phone number do not get a new prediction.
+
+On this installation the local backend is configured for Groq replies. Set `GROQ_REPLIES=false` in the root configuration and restart the backend to use local replies only. See [telephone configuration](docs/TELEPHONY.md) for the separate speech and language services.
+
+## Staff workflows
+
+- Open **Appointments**. Switch between list and calendar. Select an active clinician and patient. A submitted visit becomes visible after database commit. A failed time change leaves the old visit intact.
+- Open **Voice console** and select **Start call**. Say “I want to book an appointment”, then “A toothache, Monday morning”. Ask about the fee or choose “first”. Give fictional contact and birth details. Listen to the summary before confirming. Say “start over” to abandon the request.
+- In a fresh call ask “How much does Dr Raza charge?” and “Is parking available?” or request a human. Staff can review messages. No automatic transfer is claimed. Try an emergency phrase in the voice console while a booking is pending. It should end with immediate emergency guidance and no new appointment.
+- Check **Call history**, **Overview** and **Activity log**. Browser calls and telephone calls have distinct sources. The charts use the selected period in Asia/Karachi. Patient and active doctor counts are current totals. All records are fictional. The screenshots use the isolated QA database, including simulated calls.
+- Use **ML laboratory** to inspect a probability distribution, submit a correction, and review the confusion matrix. Read [the classifier study guide](docs/MACHINE_LEARNING.md) before presenting results. Model v2 trained on 1,255 of [1,806 labeled text requests](ml/evaluation/v2/labeled_dataset.csv). It scored 84.7% on 196 new synthetic test requests and 82.1% on the 140 original test requests. It missed two original emergencies. The receptionist also uses independent safety rules and database tools.
+
+## Access and storage
+
+| Role | Permissions |
+| --- | --- |
+| Administrator | Staff, audit, clinic knowledge, doctor schedules, patient and appointment management, transcripts and ML reviews |
+| Receptionist | Manage patients and visits, inspect doctors and knowledge, operate calls and propose corrections |
+| Doctor | View linked visits, linked patient demographics and the clinician directory, record attendance on own visits |
+
+Argon2 hashes passwords. A one-hour JWT is sent in an HttpOnly, SameSite Strict cookie. There is no long-lived refresh token. Password changes, logout and deactivation revoke outstanding sessions via an account version. Loopback HTTP uses COOKIE_SECURE=false. HTTPS and strengthened identity, privacy, logging, rate limiting and recovery controls are necessary before any real deployment.
+
+SQLAlchemy sessions run parameterised PostgreSQL statements. Bookings lock the doctor and patient, calculate local slots, and rely on trigger validation plus GiST exclusion constraints for both schedules. Time intervals are half-open. A unique request ID prevents duplicate submission. Appointments use timestamptz. Inactive records preserve history. The application uses logical archival instead of hard deletes. The app roles own only their respective clinic schemas and cannot create databases or roles. For deployment separate schema migration ownership from runtime grants.
+
+The application stores transcripts, messages, history, dates of birth and fictional phone numbers in local PostgreSQL. Use synthetic content. Do not expose Vite or the API to a LAN or the internet. Never upload .env files, .local, model binaries or logs. Load only Joblib artifacts you trained yourself.
+
+## Reproduce on a fresh installation
+
+Use Python 3.12, PostgreSQL 18 on 127.0.0.1:5432, Node and npm. No Docker or administrator shell is needed. The existing empty database must be named medicare_clinic. The one-time configuration tool reads the postgres password with getpass. It uses driver parameters so punctuation in the password is safe. It inspects the target before writing, provisions a role and schema and creates a separate medicare_test database if absent. Do not use it to adopt an unrelated database. It will exit on existing roles, tables or an existing test database. Existing local .env files are preserved.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r backend/requirements.lock
+.\.venv\Scripts\python.exe scripts/configure.py
+.\.venv\Scripts\python.exe -m alembic upgrade head
+.\.venv\Scripts\python.exe -m backend.scripts.seed
+.\.venv\Scripts\python.exe -m ml.training.train
+.\.venv\Scripts\python.exe -m ml.training.expand
+npm.cmd --prefix frontend ci
+npm.cmd --prefix frontend run build
+```
+
+For a manual database URL use a dedicated account with search_path=medicare. Percent-encode the username and password components using urllib.parse.quote(value, safe=""). Do not include a raw password on a shell command line. The example files contain no credentials.
+
+## Testing
+
+Run from the root. Only the isolated **medicare_test** database may be cleared. Its tables are reset for test fixtures. Use a separate PowerShell window for tests.
+
+```powershell
+$env:CLINIC_TEST='1'
+.\.venv\Scripts\python.exe -m alembic upgrade head
+.\.venv\Scripts\python.exe -m pytest -q backend/tests ml/tests
+Remove-Item Env:CLINIC_TEST
+.\.venv-voice\Scripts\python.exe -m pytest -q voice_agent/tests
+```
+
+For browser tests, after pytest start `.\.venv\Scripts\python.exe -m scripts.browser_server` in one terminal. In a second terminal run the commands below. Use a third terminal for `npm.cmd --prefix frontend test`. It opens headless Edge on localhost, using a generated account in the isolated database. Screenshots are written to docs/screenshots. Stop the QA servers afterward.
+
+```powershell
+$env:CLINIC_API='http://127.0.0.1:8010'
+npm.cmd --prefix frontend run dev -- --port 5180
+```
+
+See [progress and limitations](PROGRESS.md) for verification status and [the plan](PROJECT_PLAN.md) for scope.

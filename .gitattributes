@@ -1,0 +1,3 @@
+# Model training verifies the original dataset bytes across Windows and Linux.
+ml/datasets/* text eol=lf
+ml/evaluation/v2/labeled_dataset.csv text eol=lf

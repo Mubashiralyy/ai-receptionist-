@@ -1,0 +1,154 @@
+# book_appointment
+I need an appointment|can I book a visit|book me in please|I'd like to schedule a consultation|could I make an appointment
+see a doctor today|fit me in tomorrow|I need to come in Monday|set up a visit this afternoon|please squeeze me in for tonight
+reserve a slot|hold the first slot for me|put my name down at two|secure that time please|I'll take the nine o'clock opening
+new patient booking|register me for a consultation|first time here want to see someone|how do I arrange my first visit|sign me up to see a physician
+follow up please|book my next checkup|schedule a return visit|I want another consultation|make a follow up appointment
+book my son with the paediatrician|schedule my mother for Tuesday|need an appointment for my dad|arrange a checkup for my daughter|can my husband come see the dentist
+I'd like to see Dr Malik|get me in with Raza please|book a skin specialist|I want a heart consultation|schedule me with the eye doctor
+appointment leni hai|doctor ko dikhana hai|kal ka time laga dein|meri booking kar do|checkup ke liye parchi bana den
+book an a point ment|I wanna make an appoint mint|can ya book me|schedule uh a visit|lemme get a booking
+please arrange a meeting with a doctor|I want the earliest consultation|pencil me in for Friday|any chance of getting booked|I need to get seen this week
+# cancel_appointment
+cancel my appointment|I want to cancel a visit|please cancel the booking|need a cancellation|can you cancel it
+I won't make it|can't come today so drop it|I cannot attend my visit|I won't be there tomorrow take me off|I'm unable to come please cancel
+take me off the schedule|remove my name from the list|clear my slot|delete my reservation|scrap my booking
+call off my checkup|cancel the dentist please|stop the follow up|drop my heart appointment|cancel my consultation with Dr Ali
+I no longer need to see anyone|I changed my mind about coming|forget the appointment|don't need this visit anymore|I decided against seeing the doctor
+release my time|give my slot to someone else|free up my appointment|you can give away my turn|let go of the booking
+appointment khatam kar dein|booking cancel karni hai|mera time hata do|main nahi aa sakta cancel karo|parchi wapas karni hai
+cancel for Friday|tomorrow's appointment needs cancelling|call off today's visit|cancel the three pm one|please cancel next Wednesday
+cansel my appoint mint|council my booking|cancel uh that one|can cel my slot|yeah just cancel
+no replacement date just cancel|withdraw my request|I want out of this booking|please mark my visit cancelled|how do I cancel online
+# reschedule_appointment
+reschedule my appointment|move my visit|can I change my booking|switch my appointment time|I need to reschedule
+postpone the consultation|put my checkup off|delay my visit a week|push the appointment back|can we do it later
+bring my appointment forward|move me up a day|can I come earlier instead|advance my booking|I'd like an earlier slot instead
+change Monday to Wednesday|move today to tomorrow|switch from ten to two|make it Friday instead of Tuesday|Saturday rather than tonight please
+same doctor different day|can I swap dates|new time for my existing slot|keep the booking but change the hour|shift my reservation
+time badalna hai|appointment aage kar dein|booking ki date change karo|kal ki bajaye parson|mera waqt tabdeel kar do
+I have a clash can we move it|I'm running late change my time|something came up please rebook|can't attend at five need another slot|I missed it can I rebook
+re schedule my visit|need to resh edule|shift uh my appoint ment|rebook that please|can ya move it
+swap to an evening visit|move the checkup to morning|weekend instead please|transfer my booking to next month|could we try afternoon instead
+can you amend the date|adjust my scheduled time|wrong date on the appointment change it|how do I rearrange a visit|change my son's consultation day
+# doctor_availability
+is the doctor available|check doctor availability|anyone free today|do you have open slots|any openings
+when does Dr Malik sit|is Hassan in tomorrow|is Ayesha working on Friday|what days is Dr Khan here|can I see Raza tonight
+earliest available appointment|next free slot please|when can I get in|first opening this week|soonest time to see someone
+any cardiologist available|when is the dentist free|paediatrician timings please|is a skin specialist in today|eye doctor's schedule
+who's on duty|which doctors are in|anyone seeing patients now|is the consultant in the office|are doctors there this evening
+does she have room at five|is ten still open|any cancellations this afternoon|is tomorrow fully booked|any gaps on Saturday
+doctor kab milenge|aaj koi slot khali hai|kal doctor ayenge|doctor sahab kis waqt bethtay hain|koi time available hai
+show me the schedule for this doctor|what are her consultation hours|does he work weekends|when does his shift start|which days can I see her
+doctor avail ability|any free sloths today|uh when's doc in|next appoint mint available|got any space
+is she on leave|has the doctor returned|is he away all week|will the surgeon be around|what time does the physician leave
+# doctor_information
+tell me about Dr Malik|doctor details please|what's the doctor's name|give me his profile|I'd like information on your doctors
+how experienced is she|years of practice please|is he a senior consultant|how long has the doctor worked|who has the most experience
+what are his qualifications|is she board certified|does Dr Khan have an FCPS|where did the doctor train|tell me her degrees
+who are your cardiologists|name a dermatologist|which doctor sees children|who handles teeth|can you list the eye doctors
+is there a lady doctor|do you have a female consultant|can I see a woman physician|male doctor names please|who are the women on staff
+what does Dr Ali specialise in|is Raza a heart doctor|which department is Sana in|is he a dentist|is that doctor a surgeon
+doctor ka naam batayen|inke paas konsi degree hai|doctor ka tajurba kitna hai|kaun se doctor hain|koi lady doctor hai
+who works there|list your doctors|show me the consultants|who else is on your team|names of physicians please
+Dr Hass an profile|doc info|uh who is this doctor|tell me about docter Omar|which specialist is she
+is Dr Tariq on staff|does Bilal practise here|have you got Dr Mir|am I calling Dr Shah's clinic|do you know a doctor called Hamza
+# specialty_information
+which specialties do you have|list the departments|what fields do you cover|types of specialists please|what medical specialities are there
+do you have cardiology|is there a heart department|do you cover cardiac care|is cardiology offered here|heart specialty available
+do you have dermatology|is there a skin department|what is dermatology for|which specialty covers hair|skin clinic hai
+paediatrics department please|do you have a children's clinic|what is the kids department called|child specialty available|is pediatrics offered
+what does orthopaedics cover|is there a bone department|do you have a joint clinic|ortho specialty here|which department sees bones
+do you offer women's health|is gynaecology a department|is there a maternity clinic|women's specialty please|gynae section hai
+is dentistry available|dental department please|do you have a teeth clinic|do you cover oral health|is dental a specialty here
+do you have ophthalmology|is there an eye department|which specialty covers eyes|vision clinic available|what is ophthalmology
+kon kon se department hain|kya specialties hain|dil ka shoba hai|bachon ka department hai|haddi ka section hai
+do you have general medicine|is ENT a specialty here|multi specialty means what|which depart mint handles adults|is neurology included
+# clinic_timings
+what are your hours|clinic timings please|when are you open|tell me your opening hours|what time do you operate
+when do you close|closing time please|how late are you open|will you be closed by six|what time do doors shut
+when do you open|what time does reception start|earliest I can come in|are doors open at eight|opening time today
+are you open Sundays|Saturday hours please|does the clinic work weekends|weekend timings|do you close on Fridays
+open on Eid|public holiday hours|are you closed on Christmas|do you work on holidays|Ramadan timings please
+are you open now|is the clinic still open|can I walk in right now|are you closed already|open today
+clinic kab khulta hai|kitne baje band hota hai|aaj khulay hain|itwar ko clinic khula hai|timing kya hai
+do you close for lunch|afternoon break time|do you shut during prayers|when does reception reopen|is there a midday break
+clinic tie mings|opening ours please|uh what time y'all open|till when today|you guys open late
+are you open all night|is this a twenty four hour clinic|evening hours please|which days are you closed|what are your working days
+# consultation_fees
+how much is a consultation|what is the fee|consultation charges please|price of seeing a doctor|what do you charge per visit
+Dr Malik's fee|how much does Hassan charge|what does Dr Ali cost|price for a visit with Sana|Dr Khan charges please
+how much for a cardiologist|skin specialist fee|cost for the dentist|eye doctor price|child consultation rate
+do you charge for follow ups|is a second visit free|repeat checkup charges|price for a return visit|review appointment cost
+any registration fee|how much to book|is there an appointment charge|do I pay upfront|booking deposit please
+fees kitni hai|doctor ki fee bata dein|checkup ke kitne paise|mulaqat ka kharcha kya hai|parchi ki qeemat
+how many rupees should I bring|what will I pay|give me an estimate for the visit|how expensive is the doctor|how much money do I need
+cheapest consultant|any discount on consultations|lowest doctor fee please|is it under two thousand|can I see someone for free
+consult ation fees|fees for doc please|cost uh per appointment|what's the damage for a checkup|rate list for doctors
+does insurance cover consultation|do I pay the doctor separately|can I pay the fee by card|is tax included in the fee|new patient price
+# service_information
+what services do you offer|list clinic services|what facilities are available|tell me about your procedures|which tests can I get
+do you do blood tests|can I get a CBC|blood collection hours|is there a lab|do you check sugar
+is ultrasound available|do you take x rays|what imaging do you have|can I get a scan|ultrasound cost
+do you perform ECGs|is echo available|can you check blood pressure|how much for ECG|heart tests offered
+dental cleaning available|do you offer scaling|can I get a filling|what dental procedures are offered|teeth cleaning cost
+can I get an eye exam|is refraction included|do you test vision|annual checkup package|health screening services
+do you offer physiotherapy|is nutrition counselling available|are vaccinations offered|do you provide maternity services|home sample collection available
+kya test hotay hain|lab ki sahulat hai|x ray karte hain|blood test ka rate|konsi services milti hain
+can I collect my report|how long for lab results|is there a pharmacy|do you do online consultations|are home visits offered
+ee see gee test|do you guys have ultra sound|lab work please|need an ex ray|test prices please
+# location_information
+where are you|clinic location please|where is the clinic located|tell me the address|what's your exact location
+how do I get there|give me directions|which way to the clinic|guide me to your building|what route should I take
+send the map pin|do you have a maps link|share your location|GPS coordinates please|can I find you on Google Maps
+is there parking|where do I park|which gate for cars|is there a drop off point|parking area directions
+any landmarks nearby|what's opposite the entrance|near which market|is it by the mosque|what building is next door
+which floor are you on|where's reception|where is the main entrance|which block is it|where can I find the lab
+clinic kahan hai|pata bata dein|location bhej den|rasta samjha dein|kis shehar mein hain
+is it in Lahore|do you have a Karachi branch|what city are you in|which neighbourhood|is this the Model Town office
+can I come by bus|nearest bus stop|where can I get a taxi|which station is closest|public transport to the clinic
+add dress please|where bouts are you|gimme your street name|house number please|I can't find the place
+# greeting
+hello|hi|hey|hiya|hello there
+good morning|morning everyone|good afternoon|good evening|evening doctor
+assalam o alaikum|salaam|asalam walekum|walikum salam|salam ji
+how are you|how's it going|hope you're doing well|how do you do|how's your day
+can you hear me|hello is anyone there|are you there|am I coming through|hi can you hear this
+is this MediCare|have I reached the clinic|hello reception|is this the right number|hi is this the front desk
+ji hello|kaise hain aap|adaab|kya haal hai|salam mera naam Ali hai
+nice to meet you|pleased to speak with you|greetings|hey good to hear you|hi how have you been
+hey my name is Sara|hello this is Ahmed|hi I'm calling from Lahore|good morning it's Bilal|hello it's me again
+hullo|hey there uh|hi ya|hay good morning|hello hello
+# human_assistance
+connect me to a human|real person please|I want a human being|can I speak to someone real|put a person on
+transfer me to reception|front desk please|let me talk to the receptionist|can I reach your counter staff|connect the operator
+I'd like to leave a message|take a note for the doctor|please pass on a message|can you tell the staff something|record my request
+please call me back|ask someone to ring me|I need a callback|have the clinic phone me|get staff to call later
+I want to complain|let me speak to a manager|escalate this please|I need the supervisor|connect me with administration
+I don't want a robot|stop the automated menu|is there a live agent|no more bots|I can't deal with this machine
+kisi insan se baat karwa dein|reception pe mila dein|mujhe call back karein|paigham dena hai|manager se baat karni hai
+can a nurse speak to me|put the doctor on the line|I need the accounts desk|transfer to billing|connect me with records
+human assist ants|live rep please|talk to sum one|oper ator please|lemme speak to staff
+you don't understand me get help|I need help from your team|could someone assist me manually|can I talk to your colleague|let someone else handle this
+# emergency
+I can't breathe|gasping for air|she is struggling to breathe|I'm choking|he stopped breathing
+severe chest pain|crushing pressure in my chest|I think it's a heart attack|my chest hurts badly|sudden tightness in chest
+he is unconscious|she won't wake up|my child passed out|not responding at all|someone just collapsed
+I am bleeding heavily|blood won't stop|there's a lot of blood|uncontrolled bleeding|he's losing blood fast
+I think it's a stroke|her face is drooping|suddenly can't speak|one side is suddenly weak|his speech is suddenly slurred
+send an ambulance|this is an emergency|urgent emergency help|someone is dying|get emergency services now
+saans nahi aa rahi|seene mein sakht dard hai|bohat khoon beh raha hai|woh behosh hai|ambulance bulao
+my throat is closing|tongue swelling fast|severe allergic reaction|her lips are turning blue|she is having a seizure
+took too many pills|I swallowed poison|I just overdosed|I want to kill myself|I'm about to hurt myself
+bad road accident|serious head injury|he fell and isn't moving|can't breath please help|my baby isn't breathing
+# other
+what's the weather|will it rain|tell me a joke|who won the match|play some music
+I need a prescription|what medicine should I take|tell me what's wrong with me|should I take antibiotics|can you diagnose this
+I forgot what I wanted|never mind|wrong number|ignore that|nothing else
+repeat that|pardon|I didn't catch it|say that again please|could you slow down
+thank you|thanks bye|goodbye|that's all for now|have a nice day
+yes|no|maybe|um okay|not sure
+I'm looking for a job|are you hiring|student internship information|how do I apply for work|I'd like to sell equipment
+kuch nahi|shukriya|phir bolain|samajh nahi aya|Allah hafiz
+the line is breaking|there is a lot of noise|I can't hear properly|wait a moment|just a second
+that one|next week|two thirty|it's my brother|something about yesterday

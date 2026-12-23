@@ -1,0 +1,77 @@
+.browser-call {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.browser-call .bc-note {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #4b6371;
+  margin: 0;
+}
+.bc-controls,
+.bc-status {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.bc-controls .danger {
+  margin-left: auto;
+}
+.bc-status {
+  font-size: 14px;
+  font-weight: 650;
+  background: #eaf4f7;
+  color: #28556b;
+  border-radius: 12px;
+  padding: 12px 15px;
+}
+.bc-status[data-phase="listening"] {
+  background: #dff7ee;
+  color: #09604e;
+}
+.bc-status[data-phase="speaking"] {
+  color: #294e98;
+  background: #ebf0ff;
+}
+.browser-call .composer {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+.browser-call .composer input {
+  min-width: 0;
+  flex: 1;
+}
+.browser-call .messages {
+  margin: 0;
+  max-height: 38dvh;
+}
+.browser-call [role="alert"] {
+  color: #993d30;
+  margin: 0;
+}
+.lp-dialog .browser-call {
+  padding-bottom: 18px;
+}
+.lp-dialog .browser-call button.primary {
+  background: #007368;
+  color: white;
+}
+.lp-dialog .browser-call button.danger {
+  color: #a42828;
+}
+.lp-dialog .bc-controls button {
+  font-size: 13px;
+  padding: 9px 12px;
+}
+@media (max-width: 560px) {
+  .bc-controls .danger {
+    margin-left: 0;
+  }
+  .bc-controls button {
+    flex: auto;
+    justify-content: center;
+  }
+}

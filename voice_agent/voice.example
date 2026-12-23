@@ -1,0 +1,7 @@
+# Fill these locally after copying this template. Never commit your private copy.
+LIVEKIT_URL=
+LIVEKIT_API_KEY=
+LIVEKIT_API_SECRET=
+GROQ_API_KEY=
+CLINIC_API=http://127.0.0.1:8000
+PIPER_MODEL=.local/voices/en_US-lessac-low.onnx

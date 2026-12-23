@@ -1,0 +1,90 @@
+# Intent classifier study guide
+
+## Inspect the active model
+
+Open **ML laboratory → Browse dataset** in the staff workspace. Search by text, select a split or intent, or use **Errors only** to see wrong predictions. Training and validation rows have no test predictions. Each example is synthetic. The [dataset view](screenshots/dataset.png) shows held-out errors.
+
+The API loads the active local estimator and verifies its labeled CSV. It counts examples and runs the classifier on the held-out rows to calculate the report, recall and confusion matrix. It checks these against the training run, then caches the result until the model or dataset file changes. The comparisons with earlier models come from the saved experiment. If the files disagree, the lab reports an error.
+
+Staff predictions and reviewed labels are counted from PostgreSQL for the active version. These actions do not retrain the classifier. Run a new versioned training experiment with separate test material to change the model. Once a compatible trained bundle and matching dataset replace the active files, the next API request picks up the changes. The workspace refreshes every 30 seconds in an active tab.
+
+## Current model · 2.0-dd80cfae
+
+The **MediCare synthetic intent corpus** is an original collection of short, labeled text examples written for this project. Each utterance represents what one caller might say. A contributor assigns one intent before training. The examples were authored by the coding assistant, including English, Roman Urdu, mixed language and simulated transcription mistakes. There was no external dataset download, real call collection, patient export, automatic labeling by a predictor or independent human validation. The same author wrote the evaluation material, so the style may be easier to recognise than real speech.
+
+Open the [complete labeled CSV](../ml/evaluation/v2/labeled_dataset.csv) to see all 1,806 examples. The text column is the model input. The label column is the supervised target. Language, family and split are metadata only. The original 700 examples have intent labels but no individual language tags, so they show “Unmarked (v1)”. Language tags on new records are broad author annotations. Some English-dominant requests include borrowed words.
+
+| Example from the new training data | Intent |
+| --- | --- |
+| am I too late to cancel this visit | cancel_appointment |
+| kal subah ke liye number lagwana hai | book_appointment |
+| what is the cardiologist's weekly rota | doctor_availability |
+| how much is a review with the same doctor | consultation_fees |
+
+### Dataset and separation
+
+| Partition | Original | Added | Total | Purpose |
+| --- | ---: | ---: | ---: | --- |
+| Training | 415 | 840 | 1,255 | Fit both TF-IDF vocabularies and the classifier |
+| Validation | 145 | 70 | 215 | Choose feature settings and regularisation |
+| Original test | 140 | 0 | 140 | Compare against historical results |
+| Fresh test | 0 | 196 | 196 | Main v2 report, 14 per class |
+
+The [original split](../ml/evaluation/splits.csv) remains unchanged. Its test partition had already been evaluated before the expansion. New examples add 60 training and five validation requests per intent in [expansion.csv](../ml/datasets/expansion.csv). The [new test set](../ml/datasets/fresh_test.csv) was written separately before fitting v2 and frozen. All rows in a family have a single split. Checks reject duplicate normalised text, conflicting near matches and close matches across splits. They compare text after lowercasing and stripping punctuation, with a sequence similarity threshold of 0.90 and an equal word-set check for phrases with at least three distinct words. A single near pair was already grouped together in v1. These checks cannot exclude every semantic overlap. The [input fingerprints](../ml/evaluation/v2/inputs.json) normalise line endings across machines.
+
+### Measured comparison
+
+| Classifier | Training rows | Fresh accuracy | Fresh macro F1 | Original accuracy |
+| --- | ---: | ---: | ---: | ---: |
+| Majority class | 1,255 | 7.1% | 1.0% | — |
+| Original | 415 | 121/196 · 61.7% | 61.8% | 69/140 · 49.3% |
+| More data, unchanged settings | 1,255 | 165/196 · 84.2% | 84.4% | 113/140 · 80.7% |
+| Expanded and tuned | 1,255 | 166/196 · 84.7% | 84.7% | 115/140 · 82.1% |
+
+The extra training records contributed 44 additional correct classifications on the fresh test. Tuning added one more. Of the 196 requests, the tuned model fixed 50 earlier errors and introduced five. Compare each column vertically. The two test sets contain different questions.
+
+The training script compared four TF-IDF configurations at four values of C. Validation macro F1 selected a 0.65 multiplier on the word features and 1.0 on the character features, with C = 60 (alpha = 1/60). Validation macro F1 reached 78.4%. The fresh test achieved 119/140 in English and 47/56 in Roman Urdu or mixed language. The original threshold of 0.38 was kept. 19/196 predictions fell below it, and 159/177 above or equal to it were correct. Scores are not calibrated probabilities of real-world correctness.
+
+The new classifier correctly identified 14/14 fresh emergencies but missed two of ten on the original test. Only 9/14 fresh cancellation requests and 9/14 rescheduling requests were identified correctly. Retain independent emergency screening, identity checks, explicit confirmation and database constraints. A fresh set with a different author and appropriately reviewed, consented, de-identified speech data would provide stronger evidence. The test does not measure transcription, call quality or end-to-end booking accuracy.
+
+[Metrics and configuration](../ml/evaluation/v2/metrics.json) · [Per-class report](../ml/evaluation/v2/classification.txt) · [Paired predictions](../ml/evaluation/v2/predictions.csv) · [Confusion matrix](../ml/evaluation/v2/confusion.png)
+
+### Reproduction
+
+Run `.\.venv\Scripts\python.exe -m ml.training.train` only if the original model is missing, then `.\.venv\Scripts\python.exe -m ml.training.expand` from the repository root. The expansion script retains original artifacts and writes a separate local bundle with the new pipeline and its metrics. Restart the FastAPI process to load it. The health endpoint reports the active version. Keep evaluation separate for the next model version. Re-running on the same examples is a reproducibility check.
+
+## Original model · design
+
+The question is whether a small supervised classifier can identify a caller's administrative intent on an ordinary laptop. The 14 labels cover booking, cancellation, rescheduling, open slots, clinician profiles, specialties, hours, consultation prices, services, location, greetings, staff help, emergencies and other speech. Labels and their wording examples live in [the corpus](../ml/datasets/intents.txt).
+
+The examples were written synthetically for this project. Each header is one intent. Each following line is a family of five related phrases separated by a pipe. There are ten families per intent, with varied phrasing, short answers, errors and Roman Urdu. No real callers or external model labels were used. A hand-written corpus may reflect the author's vocabulary. A balanced class count does not simulate real call frequency.
+
+## How the original training worked
+
+1. Lowercase and normalise punctuation for comparison, remove exact duplicates and join families with string similarity of at least 0.90. There were zero exact duplicates and one detected pair, joined in the same split. Similarity cannot detect every semantic paraphrase.
+2. Shuffle whole families within each label using seed 47. Keep [the split file](../ml/evaluation/splits.csv) frozen. There are 415 training, 145 validation and 140 test utterances. Any change to the manifest stops the script. Do not delete it to improve results.
+3. Learn vocabularies and weights on training text only. Word unigrams and bigrams encode words and nearby context. Character sequences of 3 to 5 characters inside words provide partial matches for speech errors. Negations are preserved.
+4. Fit logistic regression for several regularisation strengths and choose the highest validation macro F1. C values 1, 5, 20 and 60 correspond to alpha = 1/C. C = 5 won. Refit the same training partition and evaluate the frozen test partition. Re-running this version is replication, not a fresh independent test.
+5. Compare with a training majority-class dummy model. Keep proposed corrections in PostgreSQL. Only administrators can mark a suggestion reviewed. No automatic training consumes corrections. A new experiment needs review, deduplication, a versioned training corpus and a new unseen test set for independent claims.
+
+## Mathematics to explain in a viva
+
+A document here is one utterance. If a word occurs f times, its sublinear term frequency is 1 + ln(f) for f > 0, otherwise zero. With N training utterances and document frequency df, smoothed inverse document frequency is ln((1 + N)/(1 + df)) + 1. Multiply those weights and normalise each feature block to unit length. Rare terms like “reschedule” usually carry more information than frequent terms like “the”. The two feature blocks are concatenated.
+
+For each intent k the model learns a weight vector w and bias b. It calculates a score z[k] = w[k] · x + b[k] and a softmax probability exp(z[k]) / sum(exp(z[j])). Training reduces negative log probability of the correct class plus a penalty on large weights. Increasing regularisation discourages memorising individual phrases. These probabilities are model scores, with no calibration guarantee.
+
+Precision is correct predictions for a class divided by all predictions of that class. Recall divides by actual examples of that class. F1 is their harmonic mean. Macro F1 gives each class equal weight. Weighted F1 weights by support. Accuracy counts all correct examples. Confusion matrix rows are true labels, columns predicted labels.
+
+## Original model findings
+
+[Measured metrics](../ml/evaluation/metrics.json) and [per-class report](../ml/evaluation/classification.txt) show 69 correct of 140 (49.3%) versus 7.1% for the dummy. Macro and weighted F1 are about 46.6% because the test classes have equal support. The emergency row has only 2 of 10 correct. Availability recall is zero. The test deliberately holds out whole ways of asking, including small groups with vocabulary absent from training.
+
+83 predictions fell below 0.38. On the remaining 57, accuracy was 70.2%. That selective accuracy excludes the hard cases and must be reported with coverage. The score threshold is a project heuristic. The 49.3% score is the original classifier's full result on the original test. Neither the model nor the independent safety patterns are suitable for clinical triage. The receptionist also uses explicit rules, a constrained dialogue, database checks and FAQ retrieval. Those mechanisms are separate from the model metrics.
+
+![Held-out confusion matrix](../ml/evaluation/confusion.png)
+
+## Retrieval and decisions
+
+The local model predicts the intent of a new request. The active workflow handles structured replies such as an ordinal choice or a birth date. Independent emergency detection has priority. Low confidence, negation or incompatible operations can trigger clarification. The call transcript distinguishes a prediction from a different routing decision. The classifier scores above measure labeled text classification, not completed appointments or voice quality.
+
+The small FAQ collection uses cached TF-IDF search against current questions. Verified fees, availability and clinic facts come from PostgreSQL. Groq can generate the spoken follow-up question or a social response. Only the backend can execute an operation after checking the required fields and confirmation. No Groq classification fallback is used.
