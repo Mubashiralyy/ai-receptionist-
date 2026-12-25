@@ -243,6 +243,7 @@ export default function BrowserCall({
       if (data.done) {
         setPhase("ended");
         setEnabled(false);
+        query.removeQueries({queryKey:["calls"], type:"inactive"});
         query.invalidateQueries({ queryKey: ["calls"] });
         if (!guest) query.invalidateQueries();
       }

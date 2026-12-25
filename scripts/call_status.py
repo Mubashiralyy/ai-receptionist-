@@ -16,16 +16,21 @@ def audio_status():
         error = f" | Error {status['error']}" if status.get("error") else ""
         packets = status["rtp_packets"]
         return (
-            f"Latest worker audio at {status['utc'][:19]} UTC | {status['stage']} | "
+            f"Latest worker audio at {status['utc'][:19]} UTC | {status.get('provider', 'Piper')} | {status['stage']} | "
             f"{status['completed']} complete | {status['interrupted']} interrupted | "
             f"{status['audio_ms']} ms queued | Peak {status.get('peak', 'unknown')} | "
             f"RTP packets sent {packets if packets is not None else 'unknown'}{error} | "
             f"Longest feed gap {status.get('max_feed_gap_ms', '?')} ms | "
+            f"Codec {status.get('audio_codec', 'unknown')} | "
+            f"Transcript to first audio {status.get('reply_audio_ms', '?')} ms | "
+            f"Initial wait {status.get('startup_buffer_ms', '?')} ms | "
+            f"Longest provider gap {status.get('max_receive_gap_ms', '?')} ms | "
+            f"Estimated longest playback stall {status.get('max_playout_stall_ms', '?')} ms | "
             f"Reported loss {status.get('packets_lost', '?')} packets | "
             f"Jitter {status.get('jitter_ms', '?')} ms | "
             f"Ignored overlaps {status.get('ignored_overlap', 0)} | "
             f"Backend {status.get('backend_ms', '?')} ms | "
-            f"Piper {status.get('synthesis_ms', '?')} ms"
+            f"Local synthesis {status.get('synthesis_ms', 'n/a')} ms"
         )
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
         return "No worker audio snapshot available."

@@ -1,5 +1,5 @@
 {
-  "version": "2.0-dd80cfae",
+  "version": "2.1-dd80cfae",
   "labels": [
     "book_appointment",
     "cancel_appointment",
@@ -450,6 +450,46 @@
       "features": "char_weighted",
       "C": 60,
       "validation_macro_f1": 0.7842638526540576
+    },
+    {
+      "features": "spoken",
+      "C": 1,
+      "validation_macro_f1": 0.7187844987211348
+    },
+    {
+      "features": "spoken",
+      "C": 5,
+      "validation_macro_f1": 0.7511157410261573
+    },
+    {
+      "features": "spoken",
+      "C": 20,
+      "validation_macro_f1": 0.7469439464657074
+    },
+    {
+      "features": "spoken",
+      "C": 60,
+      "validation_macro_f1": 0.7469439464657074
+    },
+    {
+      "features": "balanced",
+      "C": 1,
+      "validation_macro_f1": 0.7596069503988394
+    },
+    {
+      "features": "balanced",
+      "C": 5,
+      "validation_macro_f1": 0.7710734677065731
+    },
+    {
+      "features": "balanced",
+      "C": 20,
+      "validation_macro_f1": 0.7662089457538767
+    },
+    {
+      "features": "balanced",
+      "C": 60,
+      "validation_macro_f1": 0.7575432854922555
     }
   ],
   "baseline": {

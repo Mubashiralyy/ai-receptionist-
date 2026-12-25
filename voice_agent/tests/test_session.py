@@ -123,6 +123,7 @@ def test_inbound_events(monkeypatch, tmp_path, utterance):
         monkeypatch.setenv("VOICE_SECRET", "offline-test")
         monkeypatch.setenv("CLINIC_API", "http://127.0.0.1:8000")
         monkeypatch.setattr(worker.httpx, "AsyncClient", lambda **kwargs: client)
+        monkeypatch.setattr(worker, "phone_config", lambda: ("groq", None))
         monkeypatch.setattr(worker, "AgentSession", Session)
         monkeypatch.setattr(worker.groq, "STT", lambda **kwargs: object())
         await worker.entry(ctx)

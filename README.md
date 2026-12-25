@@ -1,6 +1,6 @@
 # MediCare Multispecialty Clinic
 
-MediCare combines a clinic home page, staff workspace, PostgreSQL scheduling, supervised intent classification and a LiveKit phone receptionist. The local installation uses synthetic records. It provides administrative information only. Keep real patient information out of this installation.
+MediCare combines a clinic home page, staff workspace, PostgreSQL scheduling, intent classification, appointment forecasting and a LiveKit phone receptionist powered by Deepgram Voice Agent. The local installation uses synthetic records. It provides administrative information only. Keep real patient information out of this installation.
 
 ![MediCare home page](docs/screenshots/landing.png)
 
@@ -43,9 +43,9 @@ The staff voice console, public browser calls and the LiveKit worker share the s
 
 A visitor's browser receives an HTTP-only cookie scoped to the individual call. It cannot open staff history. Use fictional details when testing. Call transcripts are stored in PostgreSQL and authorized staff can review them.
 
-Groq generates greetings, small talk, clarifying questions and follow-ups. The backend keeps the exact database answer and adds the conversational line. Personal fields, safety instructions, confirmations and final booking results stay under local control. In **Voice console** and **Call history** the transcript shows the ML label and confidence for classified turns, along with the source of the reply. A different routing label indicates a clarification or guard. Structured answers such as a phone number do not get a new prediction.
+For telephone calls, LiveKit carries the audio. Deepgram Voice Agent transcribes speech and uses the conversational context to answer greetings, connection checks and routine questions. The local intent model and FastAPI control appointment actions. For verified facts, safety guidance and appointment changes, the worker checks the spoken wording against the clinic response. Saying “Can you hear me?” or “Please repeat that” preserves the pending task. Deepgram processes caller audio and clinic replies, so use fictional information only. Keep the existing `medicare` dispatch and use **Set up Deepgram.cmd** to save or replace a private key on this PC. Check [free allowances](docs/PROVIDER_COSTS.md) before a call.
 
-On this installation the local backend is configured for Groq replies. Set `GROQ_REPLIES=false` in the root configuration and restart the backend to use local replies only. See [telephone configuration](docs/TELEPHONY.md) for the separate speech and language services.
+Browser calls keep their own speech recognition and playback. Optional Groq wording for browser calls and the older phone mode is controlled by `GROQ_REPLIES`. Deepgram calls skip this wording step. The **Voice console** and **Call history** show predictions for new requests. The workflow handles structured replies such as phone digits. See [telephone configuration](docs/TELEPHONY.md).
 
 ## Staff workflows
 
@@ -54,6 +54,7 @@ On this installation the local backend is configured for Groq replies. Set `GROQ
 - In a fresh call ask “How much does Dr Raza charge?” and “Is parking available?” or request a human. Staff can review messages. No automatic transfer is claimed. Try an emergency phrase in the voice console while a booking is pending. It should end with immediate emergency guidance and no new appointment.
 - Check **Call history**, **Overview** and **Activity log**. Browser calls and telephone calls have distinct sources. The charts use the selected period in Asia/Karachi. Patient and active doctor counts are current totals. All records are fictional. The screenshots use the isolated QA database, including simulated calls.
 - Use **ML laboratory** to inspect a probability distribution, submit a correction, and review the confusion matrix. Read [the classifier study guide](docs/MACHINE_LEARNING.md) before presenting results. Model v2 trained on 1,255 of [1,806 labeled text requests](ml/evaluation/v2/labeled_dataset.csv). It scored 84.7% on 196 new synthetic test requests and 82.1% on the 140 original test requests. It missed two original emergencies. The receptionist also uses independent safety rules and database tools.
+- Open **ML laboratory → Appointment demand** to compare the next seven days of expected bookings with the current calendar. Select a day to see its department breakdown. XGBoost learned from a separate [synthetic history](ml/datasets/synthetic_appointments.csv) with 39,787 rows across all splits. The average absolute error was 3.32 bookings per day over 84 held-out synthetic days. Calendar changes update the comparison and schedule changes affect capacity. The model is not retrained on staff or patient records.
 
 ## Access and storage
 
@@ -81,6 +82,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m backend.scripts.seed
 .\.venv\Scripts\python.exe -m ml.training.train
 .\.venv\Scripts\python.exe -m ml.training.expand
+.\.venv\Scripts\python.exe -m ml.training.demand
 npm.cmd --prefix frontend ci
 npm.cmd --prefix frontend run build
 ```

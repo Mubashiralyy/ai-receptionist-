@@ -181,6 +181,33 @@ try {
   await button("Close").click();
   await go("ML laboratory");
   await title("How much did more data help?");
+  await button("Appointment demand").click();
+  await title("Daily volume");
+  await title("Model comparison");
+  const demand = await page.evaluate(() =>
+    fetch("/api/lab/demand").then((res) => res.json()),
+  );
+  assert.equal(demand.days.length, 7);
+  await page.getByText(demand.report.selected + " test results").waitFor();
+  assert.equal(await page.locator(".day-row").count(), 7);
+  await page.locator(".day-row").first().click();
+  await button("All week").click();
+  for (const width of [390, 320]) {
+    await page.setViewportSize({ width, height: 844 });
+    // Recharts measures the plot asynchronously after viewport changes.
+    await page.waitForFunction(() => {
+      const chart = document.querySelector(".forecast-chart .recharts-surface");
+      return (
+        chart &&
+        chart.clientWidth > 0 &&
+        chart.clientWidth <= innerWidth &&
+        document.documentElement.scrollWidth <= innerWidth + 2
+      );
+    });
+  }
+  await page.setViewportSize({ width: 1440, height: 970 });
+  await button("Intent classification").click();
+  await title("How much did more data help?");
   const report = await page.evaluate(() =>
     fetch("/api/lab").then((r) => r.json()),
   );
@@ -203,8 +230,21 @@ try {
   await dataset.getByLabel("Search examples").fill("does-not-exist-12345");
   await dataset.getByText("No matching records").waitFor();
   await button("Close").click();
-  await page.getByText("166 / 196 · 84.7%", { exact: true }).waitFor();
-  await page.getByText("121 / 196 · 61.7%", { exact: true }).waitFor();
+  for (const key of ["v1", "v2"]) {
+    const score = report.comparison[key].fresh;
+    await page
+      .getByText(
+        score.correct +
+          " / " +
+          score.n +
+          " · " +
+          (score.accuracy * 100).toFixed(1) +
+          "%",
+        { exact: true },
+      )
+      .first()
+      .waitFor();
+  }
   await page.getByLabel("Caller request").fill("Book an appointment");
   await button("Predict").click();
   await page.locator(".summary").waitFor();

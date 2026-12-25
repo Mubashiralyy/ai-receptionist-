@@ -15,6 +15,7 @@ from livekit.agents import Agent, AgentServer, AgentSession, JobContext, cli, ro
 from livekit.plugins import groq, silero
 from piper_tts import PiperVoice
 
+from voice_agent.deepgram_agent import converse
 from voice_agent.playback import PhoneAudio
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,9 +26,29 @@ if not os.getenv("VOICE_SECRET"):
     )
 
 
-def prepare_audio(proc):
+def phone_config():
+    # Read the private file at dispatch so a key change does not interrupt an active call.
+    values = dotenv_values(ROOT / "voice_agent/.env", interpolate=False)
+    key = values.get("DEEPGRAM_API_KEY") or os.getenv("DEEPGRAM_API_KEY")
+    mode = (
+        values.get("PHONE_PROVIDER")
+        or os.getenv("PHONE_PROVIDER")
+        or ("deepgram" if key else "groq")
+    )
+    if mode not in {"groq", "deepgram"} or (mode == "deepgram" and not key):
+        raise ValueError("Check telephone provider settings.")
+    return mode, key
+
+
+def local_voice():
     model = os.getenv("PIPER_MODEL") or ".local/voices/en_US-lessac-low.onnx"
-    proc.userdata["voice"] = PiperVoice.load(str(ROOT / model))
+    return PiperVoice.load(str(ROOT / model))
+
+
+def prepare_audio(proc):
+    if phone_config()[0] == "deepgram":
+        return
+    proc.userdata["voice"] = local_voice()
     proc.userdata["vad"] = silero.VAD.load(
         min_speech_duration=0.14,
         activation_threshold=0.60,
@@ -49,6 +70,7 @@ class Reception:
     def __init__(self, client):
         self.client = client
         self.state = {}
+        self.previous_wording = None
 
     async def submit(self, text=None):
         path = "/api/calls"
@@ -56,9 +78,12 @@ class Reception:
         if text is not None:
             path += "/" + self.state["id"]
             payload = {"text": text, "turn": self.state["turn"]}
+            if self.previous_wording:
+                payload["previous_wording"] = self.previous_wording
         response = await self.client.post(path, json=payload)
         response.raise_for_status()
         self.state = response.json()
+        self.previous_wording = None
         return self.state["reply"]
 
 
@@ -89,6 +114,38 @@ def overlap_action(text, *, greeting):
     return "interrupt"
 
 
+async def run_deepgram(ctx, caller, bridge, audio, key):
+    try:
+        await audio.connect(ctx.room)
+        await converse(caller, bridge, audio, key)
+        await asyncio.sleep(0.3)
+    except asyncio.CancelledError:
+        raise
+    except Exception as error:  # noqa: BLE001 - never expose provider error bodies or call content
+        stage = audio.stage
+        try:
+            audio.source.clear_queue()
+            if stage not in {"publishing", "waiting_for_subscription"}:
+                # A fixed offline message avoids sending caller audio to another service.
+                if not audio.voice:
+                    audio.voice = await asyncio.to_thread(local_voice)
+                await audio.play(
+                    "The phone assistant has stopped. Please check with reception before retrying an appointment."
+                )
+        except Exception as fallback:  # noqa: BLE001 - the caller may already have disconnected
+            audio.metrics["offline_notice_error"] = type(fallback).__name__
+        finally:
+            audio.status(stage, error)
+    finally:
+        if not asyncio.current_task().cancelling():
+            try:
+                await ctx.api.room.delete_room(
+                    api.DeleteRoomRequest(room=ctx.room.name)
+                )
+            except (api.TwirpError, ClientError, TimeoutError):
+                ctx.shutdown(reason="Call finished")
+
+
 @server.rtc_session(agent_name="medicare")
 async def entry(ctx: JobContext):
     await ctx.connect()
@@ -99,13 +156,42 @@ async def entry(ctx: JobContext):
     base = os.getenv("CLINIC_API", "http://127.0.0.1:8000")
     if urlparse(base).hostname not in ("localhost", "127.0.0.1"):
         raise ValueError("Use a loopback API.")
+    provider, key = phone_config()
     client = httpx.AsyncClient(
         base_url=base,
-        headers={"X-Clinic": "1", "X-Voice-Key": os.environ["VOICE_SECRET"]},
+        headers={
+            "X-Clinic": "1",
+            "X-Voice-Key": os.environ["VOICE_SECRET"],
+            "X-Phone-Provider": provider,
+        },
         timeout=12,
     )
     bridge = Reception(client)
-    audio = PhoneAudio(ctx.proc.userdata["voice"])
+    audio = PhoneAudio(ctx.proc.userdata.get("voice"))
+    if provider == "deepgram":
+        task = asyncio.create_task(run_deepgram(ctx, caller, bridge, audio, key))
+    else:
+        if not audio.voice:
+            await asyncio.to_thread(prepare_audio, ctx.proc)
+            audio.voice = ctx.proc.userdata["voice"]
+        task = await start_legacy(ctx, caller, bridge, audio)
+
+    async def cleanup():
+        task.cancel()
+        await asyncio.gather(task, return_exceptions=True)
+        await audio.close()
+        try:
+            if bridge.state and not bridge.state.get("done"):
+                await bridge.submit("end call")
+        except (httpx.HTTPError, ValueError, KeyError):
+            pass
+        finally:
+            await client.aclose()
+
+    ctx.add_shutdown_callback(cleanup)
+
+
+async def start_legacy(ctx, caller, bridge, audio):
     session = AgentSession(
         stt=groq.STT(model="whisper-large-v3-turbo", language="en"),
         vad=ctx.proc.userdata["vad"],
@@ -184,21 +270,7 @@ async def entry(ctx: JobContext):
             participant_identity=caller.identity,
         ),
     )
-    task = asyncio.create_task(listen())
-
-    async def cleanup():
-        task.cancel()
-        await asyncio.gather(task, return_exceptions=True)
-        await audio.close()
-        try:
-            if bridge.state and not bridge.state.get("done"):
-                await bridge.submit("end call")
-        except (httpx.HTTPError, ValueError, KeyError):
-            pass
-        finally:
-            await client.aclose()
-
-    ctx.add_shutdown_callback(cleanup)
+    return asyncio.create_task(listen())
 
 
 if __name__ == "__main__":
@@ -208,7 +280,7 @@ if __name__ == "__main__":
             "LIVEKIT_URL",
             "LIVEKIT_API_KEY",
             "LIVEKIT_API_SECRET",
-            "GROQ_API_KEY",
+            "DEEPGRAM_API_KEY" if phone_config()[0] == "deepgram" else "GROQ_API_KEY",
             "VOICE_SECRET",
         )
         if not os.getenv(k)

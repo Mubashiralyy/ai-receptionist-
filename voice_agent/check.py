@@ -1,11 +1,13 @@
 """Read-only provisioning checks. No phone numbers, keys or provider payloads in output."""
 
 import asyncio
+import os
 from pathlib import Path
 from urllib.parse import urlparse
-import os
-from dotenv import load_dotenv
+
 import httpx
+from aiohttp import ClientError
+from dotenv import load_dotenv
 from livekit import api
 
 load_dotenv(Path(__file__).parent / ".env", interpolate=False)
@@ -33,11 +35,33 @@ async def main():
                         "agents:",
                         len(r.room_config.agents),
                     )
-        except Exception as exc:
+        except (api.TwirpError, TimeoutError, OSError, ClientError, ValueError) as exc:
             print(
                 "LiveKit check failed", type(exc).__name__, getattr(exc, "status", None)
             )
-    if os.getenv("GROQ_API_KEY"):
+    provider = os.getenv("PHONE_PROVIDER") or (
+        "deepgram" if os.getenv("DEEPGRAM_API_KEY") else "groq"
+    )
+    print(
+        "Selected phone provider",
+        "Deepgram" if provider == "deepgram" else "Groq and Piper",
+    )
+    if provider == "deepgram":
+        if not os.getenv("DEEPGRAM_API_KEY"):
+            print("Missing Deepgram configuration.")
+            return
+        try:
+            async with httpx.AsyncClient(timeout=12, trust_env=False) as client:
+                response = await client.get(
+                    "https://api.deepgram.com/v1/auth/token",
+                    headers={
+                        "Authorization": "Token " + os.environ["DEEPGRAM_API_KEY"]
+                    },
+                )
+                print("Deepgram authentication HTTP", response.status_code)
+        except httpx.HTTPError as exc:
+            print("Deepgram check failed", type(exc).__name__)
+    elif os.getenv("GROQ_API_KEY"):
         try:
             async with httpx.AsyncClient(timeout=15) as client:
                 response = await client.get(
@@ -49,7 +73,7 @@ async def main():
                 available = {m["id"] for m in response.json()["data"]}
                 for m in ["whisper-large-v3-turbo", "openai/gpt-oss-20b"]:
                     print(m, m in available)
-        except Exception as exc:
+        except (httpx.HTTPError, ValueError, KeyError) as exc:
             print("Groq check failed", type(exc).__name__)
 
 

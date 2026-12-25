@@ -10,9 +10,10 @@ from sqlalchemy.exc import IntegrityError
 from rag.retrieval.search import answer
 
 from .booking import change, reserve
+from .clinic_questions import clinic_answer, clinic_topic
 from .conversation import prompt
 from .database import now, one, rows, settings
-from .intent import OPERATIONS, classify
+from .intent import OPERATIONS, classify, social_topic
 from .matching import (
     FLEXIBLE,
     active_doctors,
@@ -212,8 +213,83 @@ PERSONAL = {
 }
 
 
+# These interruptions never select a slot, enter a name, or confirm an action.
+RESUME = {
+    "date": "What day and time would work for you?",
+    "slot": "Which of those times works for you?",
+    "concern": "What's the main reason for your visit?",
+    "doctor": "What's the main reason for your visit?",
+    "details": "Which kind of visit are you asking about?",
+    "visit": "Would you like me to check appointment times?",
+    "message": "What message would you like to leave for staff?",
+    **PERSONAL,
+}
+
+
+def aside(call, topic, step):
+    history = call.get("transcript", [])
+    last = history[-1] if history else {}
+    previous = history[-2].get("intent") if len(history) >= 2 else None
+    call["intent"] = topic
+    resume_line = RESUME.get(step, "How can I help you?")
+    if topic == "pause":
+        return "Of course. Take your time. I'm here when you're ready."
+    if topic == "repeat":
+        # Only repeat the receptionist's previous words, never run the previous turn again.
+        if last.get("role") == "AI" and last.get("text") and step not in PERSONAL:
+            return last["text"]
+        return resume_line
+    if topic == "audio_issue":
+        return "Sorry about that. I'll keep it short. " + resume_line
+    if topic == "identity":
+        return "I'm MediCare's AI receptionist. " + resume_line
+    if topic == "greeting" and step:
+        topic = "connection"
+    if step in (None, "concern", "date", "slot"):
+        call["casual"] = topic
+    if topic == "connection" and previous in ("greeting", "connection", "audio_issue"):
+        call["check_audio"] = True
+        return "I'm still here and I can hear you. Can you hear me now?"
+    response = {
+        "connection": "Yes, I can hear you. I'm here.",
+        "wellbeing": "I'm doing well, thanks for asking!",
+        "thanks": "You're welcome!",
+    }[topic]
+    return response + " " + resume_line
+
+
+# A question may arrive without punctuation. Preserve real choices such as
+# "Monday afternoon?" and "the first one?" while routing side questions.
+QUESTION = re.compile(
+    r"\b(?:where|when|which|who|why|what|how|tell me|could you|could i|"
+    r"may i|can i|let me know|want to know|like to know|are there|is there|explain)\b"
+)
+SCHEDULING = {"slot", "date", "concern", "doctor"}
+PAUSE_FOR_INFO = re.compile(
+    r"(?:(?:i )?(?:just |only )?(?:want(?:ed)? to|wanna|would like to|need to|can i|may i) )?"
+    r"(?:know|ask)(?: you)?(?: about)?(?: something| a question| a few things)?(?: first| about)?"
+)
+
+
+def scheduling_answer(text, raw):
+    if INTERRUPTION.search(text) or contact_request(text):
+        return False
+    if not (raw.endswith("?") or QUESTION.search(text)):
+        return True
+    if re.search(r"\b(?:where|why|who|tell me|know about)\b", text):
+        return False
+    return bool(
+        parse_day(text)
+        or FLEXIBLE.search(text)
+        or re.search(
+            r"\b(?:morning|afternoon|evening|first|second|third|fourth|\d{1,2}(?::\d\d)?\s*[ap]\.?m)\b",
+            text,
+        )
+    )
+
+
 def respond(db, call, raw):
-    for key in ("intent", "prediction", "facts", "goal"):
+    for key in ("intent", "prediction", "facts", "goal", "casual", "check_audio"):
         call.pop(key, None)
     text = raw.lower().strip(" .!?,")
     s = call["state"]
@@ -223,6 +299,18 @@ def respond(db, call, raw):
     if text in ("goodbye", "bye", "thank you bye", "end call", "allah hafiz"):
         call["outcome"] = "Ended"
         return "Thank you for calling MediCare. Goodbye."
+    history = call.get("transcript", [])
+    if history and history[-1].get("check_audio"):
+        # A yes or no here is about sound, never permission to book or cancel.
+        if re.fullmatch(
+            r"(?:yes|yeah|yep|okay|ok|sure|i can|yes i can|yes i can hear you|i can hear you)(?: now)?",
+            " ".join(re.findall(r"\w+", text)),
+        ):
+            call["intent"] = "audio_restored"
+            return "Great. " + RESUME.get(step, "How can I help you?")
+        if text in ("no", "nope", "not yet"):
+            call["intent"] = "audio_issue"
+            return "Sorry the sound is unclear. You can also use the clinic's browser chat."
     if text in (
         "no",
         "no thanks",
@@ -237,18 +325,70 @@ def respond(db, call, raw):
     if medical_question(text):
         s.clear()
         return MEDICAL_REPLY
+    topic = social_topic(text)
+    if topic and (step or topic in {"connection", "audio_issue", "pause", "repeat"}):
+        if not step:
+            classify(call, text)
+        return aside(call, topic, step)
+    # Explicit clinic inquiries can interrupt any step, including identity
+    # collection. Only the observed caller's answer can move the booking on.
+    inquiry = clinic_topic(text)
+    previous_topic = history[-2].get("intent") if len(history) >= 2 else None
+    if previous_topic == "clinic_overview" and re.fullmatch(
+        r"(?:can you )?(?:tell me more|what else|more information)(?: about (?:it|that))?",
+        text,
+    ):
+        inquiry = "clinic_overview"
+    if inquiry:
+        if classify(call, text) == "emergency":
+            return urgent(call)
+        more = inquiry == "clinic_overview" and previous_topic == inquiry
+        call["intent"] = "service_information" if more else inquiry
+        return clinic_answer(db, inquiry, more=more)
+    if step and re.fullmatch(r"(?:like|um+|uh+|so|well|actually|let me think)", text):
+        call["intent"] = "pause"
+        return "Go ahead, I'm listening."
+    if step and PAUSE_FOR_INFO.fullmatch(text):
+        call["intent"] = "clinic_question"
+        return "Of course. What would you like to know?"
+    if step in {"slot", "date"}:
+        if re.fullmatch(
+            r"(?:i )?(?:(?:just|only) )?(?:want to|wanna|would like to) (?:just )?(?:visit|come in|come for (?:a )?visit|go for (?:a )?visit)(?: the clinic)?",
+            text,
+        ):
+            call["intent"] = "walk_in"
+            return clinic_answer(db, "walk_in")
+        if (
+            re.search(
+                r"\b(?:not sure|don't know|don’t know|do not know|haven't decided|no idea)\b",
+                text,
+            )
+            and not QUESTION.search(text)
+            and not parse_day(text)
+        ):
+            call["intent"] = "offer_earliest"
+            return "We can leave the date open. Would you like me to check the earliest available times?"
+        if previous_topic == "offer_earliest" and text in {
+            "yes",
+            "yes please",
+            "sure",
+            "ok",
+            "okay",
+        }:
+            remember_period(s, "next available")
+            return offer(db, call, None, flexible=True)
     if step == "message":
         call.update(message=raw, outcome="Message recorded", escalated=True)
         return "Your message is saved for staff review. I have not transferred the call. Goodbye."
-    if (
-        step in ("slot", "concern", "doctor", "date")
-        and not INTERRUPTION.search(text)
-        and not contact_request(text)
-    ):
-        remember_period(s, text)
-        return continue_step(db, call, text)
-    if step and not (
-        INTERRUPTION.search(text) or raw.rstrip().endswith("?") or contact_request(text)
+    if step in SCHEDULING:
+        if scheduling_answer(text, raw):
+            remember_period(s, text)
+            return continue_step(db, call, text)
+    elif step and not (
+        INTERRUPTION.search(text)
+        or QUESTION.search(text)
+        or raw.endswith("?")
+        or contact_request(text)
     ):
         return continue_step(db, call, text)
 
@@ -256,7 +396,7 @@ def respond(db, call, raw):
     call["intent"] = intent
     if intent == "emergency":
         return urgent(call)
-    if step and intent == "clarify_action":
+    if step and intent == "clarify_action" and not QUESTION.search(text):
         s.clear()
         return prompt(
             call, "clarify_action", "I stopped the pending request. No changes made."
@@ -289,8 +429,16 @@ def respond(db, call, raw):
     # Questions about a policy or the clinic must not start a personal workflow.
     info = information(db, call, text, intent)
     if info:
+        if step == "date":
+            return info
         return resume(call, info)
     if step:
+        if (
+            step in SCHEDULING
+            and (QUESTION.search(text) or raw.endswith("?"))
+            and intent not in OPERATIONS
+        ):
+            return "I couldn't match that to our clinic information. Are you asking about directions, hours or services?"
         if intent in OPERATIONS:
             return "There's a request in progress. Say start over to change it. No changes have been made."
         if intent == "wellbeing":
@@ -561,7 +709,12 @@ def continue_step(db, call, text):
             and not s.get("period")
             and "minute" not in s
         ):
-            return "You can say Monday morning, give a date, or ask for the next available time."
+            history = call.get("transcript", [])
+            if len(history) >= 2 and history[-2].get("intent") == "date_clarification":
+                call["intent"] = "clinic_question"
+                return "Let's pause scheduling. What would you like to ask me instead?"
+            call["intent"] = "date_clarification"
+            return "You can give me a day, ask for the next opening, or ask a clinic question."
         return offer(db, call, day, flexible=bool(FLEXIBLE.search(text)))
     doctors = find_doctors(db, text)
     if step == "details" and doctors:

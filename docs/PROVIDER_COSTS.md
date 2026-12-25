@@ -14,7 +14,11 @@ The [billing guide](https://docs.livekit.io/deploy/admin/billing/) and [provider
 
 The inbound allowance does not pay a mobile carrier for an international call. A Pakistani SIM dialing a US +1 number may need IDD access or credit. [Jazz prepaid international rates](https://jazz.com.pk/prepaid/international-calling-rates) distinguish US landline, mobile and other destinations. [Jazz IDD destinations](https://jazz.com.pk/international-roaming/idd-call-destinations) also shows a separate US rate. Actual tax, plan, destination classification, FX and minimum increments depend on the caller. No specific personal tariff was verified. For this zero-budget project only test a normal mobile call if the caller has confirmed zero additional cost. Use the browser console otherwise. A browser or SIP-only simulation does not satisfy public telephone acceptance.
 
-## Groq
+## Deepgram Voice Agent
+
+Telephone mode uses a managed Deepgram session and consumes account credit alongside LiveKit usage. Check the [Deepgram console](https://console.deepgram.com/) and [current pricing](https://deepgram.com/pricing) before testing. Verify free credit remains and automatic paid top-ups are disabled. Stop the worker before credit runs out. The local authentication check does not establish a remaining balance or enforce a spending limit. This integration does not change plan or billing settings. Keep calls short and use fictional details. The browser route does not start a Deepgram session.
+
+## Groq for optional wording and legacy telephone mode
 
 The [billing FAQ](https://console.groq.com/docs/billing-faqs) describes a free tier with a payment method required to upgrade to Developer. Do not upgrade. The [privacy policy](https://groq.com/privacy-policy) describes possible identity checks. No definitive Pakistan eligibility list or blanket phone verification exemption was found. The supplied account authenticated from this environment and its read-only models endpoint returned both configured model IDs. This establishes account access only. Billing tier, quota remaining and inference quality require separate verification.
 

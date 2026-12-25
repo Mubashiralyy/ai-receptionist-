@@ -1,4 +1,4 @@
-# Intent classifier study guide
+# Intent classification and appointment forecasting
 
 ## Inspect the active model
 
@@ -8,7 +8,7 @@ The API loads the active local estimator and verifies its labeled CSV. It counts
 
 Staff predictions and reviewed labels are counted from PostgreSQL for the active version. These actions do not retrain the classifier. Run a new versioned training experiment with separate test material to change the model. Once a compatible trained bundle and matching dataset replace the active files, the next API request picks up the changes. The workspace refreshes every 30 seconds in an active tab.
 
-## Current model · 2.0-dd80cfae
+## Current model · 2.1-dd80cfae
 
 The **MediCare synthetic intent corpus** is an original collection of short, labeled text examples written for this project. Each utterance represents what one caller might say. A contributor assigns one intent before training. The examples were authored by the coding assistant, including English, Roman Urdu, mixed language and simulated transcription mistakes. There was no external dataset download, real call collection, patient export, automatic labeling by a predictor or independent human validation. The same author wrote the evaluation material, so the style may be easier to recognise than real speech.
 
@@ -43,7 +43,7 @@ The [original split](../ml/evaluation/splits.csv) remains unchanged. Its test pa
 
 The extra training records contributed 44 additional correct classifications on the fresh test. Tuning added one more. Of the 196 requests, the tuned model fixed 50 earlier errors and introduced five. Compare each column vertically. The two test sets contain different questions.
 
-The training script compared four TF-IDF configurations at four values of C. Validation macro F1 selected a 0.65 multiplier on the word features and 1.0 on the character features, with C = 60 (alpha = 1/60). Validation macro F1 reached 78.4%. The fresh test achieved 119/140 in English and 47/56 in Roman Urdu or mixed language. The original threshold of 0.38 was kept. 19/196 predictions fell below it, and 159/177 above or equal to it were correct. Scores are not calibrated probabilities of real-world correctness.
+The training script compared six TF-IDF configurations at four values of C. Validation macro F1 selected a 0.65 multiplier on the word features and 1.0 on the character features, with C = 60 (alpha = 1/60). Validation macro F1 reached 78.4%. The fresh test achieved 119/140 in English and 47/56 in Roman Urdu or mixed language. The original threshold of 0.38 was kept. 19/196 predictions fell below it, and 159/177 above or equal to it were correct. Scores are not calibrated probabilities of real-world correctness. Version 2.1 also tried longer character sequences with binary word counts and a class-balanced variant. The same candidate still won. The accuracy stayed unchanged. During calls, two competing appointment actions within 0.12 of each other trigger clarification. That rule is separate from the classifier score.
 
 The new classifier correctly identified 14/14 fresh emergencies but missed two of ten on the original test. Only 9/14 fresh cancellation requests and 9/14 rescheduling requests were identified correctly. Retain independent emergency screening, identity checks, explicit confirmation and database constraints. A fresh set with a different author and appropriately reviewed, consented, de-identified speech data would provide stronger evidence. The test does not measure transcription, call quality or end-to-end booking accuracy.
 
@@ -87,4 +87,22 @@ Precision is correct predictions for a class divided by all predictions of that 
 
 The local model predicts the intent of a new request. The active workflow handles structured replies such as an ordinal choice or a birth date. Independent emergency detection has priority. Low confidence, negation or incompatible operations can trigger clarification. The call transcript distinguishes a prediction from a different routing decision. The classifier scores above measure labeled text classification, not completed appointments or voice quality.
 
-The small FAQ collection uses cached TF-IDF search against current questions. Verified fees, availability and clinic facts come from PostgreSQL. Groq can generate the spoken follow-up question or a social response. Only the backend can execute an operation after checking the required fields and confirmation. No Groq classification fallback is used.
+The small FAQ collection uses cached TF-IDF search against current questions. Verified fees, availability and clinic facts come from PostgreSQL. Deepgram handles conversational wording from the current goal and call context. Verified clinic facts and action results remain fixed. Connection checks, pauses and repeat requests preserve the current workflow step. Browser calls may use Groq for social wording. FastAPI checks the required fields, identity where needed, safety and confirmation before changing an appointment.
+
+## Appointment demand
+
+Open **ML laboratory → Appointment demand** for a seven-day forecast in Pakistan time. The model estimates daily non-cancelled bookings by department. A no-show occupies an appointment, so it counts. The estimate excludes cancelled bookings. It cannot measure unmet requests or reliably predict how many people will actually arrive.
+
+The [39,787-row archive](../ml/datasets/synthetic_appointments.csv) is entirely synthetic. A seeded generator draws bookings from fictional schedules with weekday, seasonal and time-of-day patterns and random variation. The fields are visit date, start time, department, synthetic doctor code, status and split. No patient identifiers are used. These rows stay separate from PostgreSQL. The labels are daily counts aggregated from those rows, including zero for closed dates.
+
+| Chronological split | Days | Rows | Use |
+| --- | ---: | ---: | --- |
+| Training | 924 | 34,232 | Fit three regressors |
+| Validation | 84 | 2,839 | Select by daily mean absolute error |
+| Test | 84 | 2,716 | Evaluate the selected frozen model |
+
+Inputs include scheduled slots, weekday, department and annual sine and cosine features. The trainer compares linear regression, random forest and XGBoost. Each prediction is limited by scheduled capacity. The selected XGBoost model had a daily MAE of 3.32, RMSE of 4.42 and R² of 0.907 on the final 84 days. See [scores and daily predictions](../ml/evaluation/demand/metrics.json). These results measure patterns in generated records. Establishing real-world accuracy would require separate, appropriately governed historical data and a new evaluation.
+
+The staff endpoint reads current schedules, breaks and leave from PostgreSQL and counts current non-cancelled bookings separately. Predictions are for the full day, including appointments that may already be scheduled. Avoid adding the two columns together. Busiest start times summarize the training archive. A department absent from training has no forecast. Use **Refresh bookings** after a change.
+
+Run `.\.venv\Scripts\python.exe -m ml.training.demand` to fit from the checked-in CSV. Use `--generate` to regenerate the deterministic archive if missing. The trainer refuses to replace different data. The API verifies the CSV fingerprint before serving a new bundle. No live appointment is created during training.

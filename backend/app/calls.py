@@ -18,7 +18,12 @@ router = APIRouter(prefix="/api/calls")
 def actor(request: Request, db=DB):
     key = request.headers.get("x-voice-key")
     if key and secrets.compare_digest(key.encode(), settings.voice_secret.encode()):
-        return {"id": None, "username": "SIP worker", "channel": "Telephone"}
+        return {
+            "id": None,
+            "username": "SIP worker",
+            "channel": "Telephone",
+            "deepgram": request.headers.get("x-phone-provider") == "deepgram",
+        }
     user = current(request, db)
     if user["role"] == "Doctor":
         raise HTTPException(403)
@@ -66,9 +71,34 @@ def start(u=ACTOR, db=DB):
     return {"id": cid, "reply": GREETING, "turn": 1}
 
 
+def phone_dialogue(call):
+    """Offer Deepgram control of wording only for conversational turns."""
+    if call["outcome"] != "In progress" or call.get("facts"):
+        return None
+    topic = call.get("casual") or call.get("goal")
+    if topic not in {
+        "wellbeing",
+        "greeting",
+        "connection",
+        "thanks",
+        "other",
+        "clarify",
+        "concern",
+        "date",
+    }:
+        return None
+    step = call["state"].get("step")
+    if step not in {None, "date", "slot", "concern"}:
+        return None
+    if call.get("check_audio"):
+        step = "check_audio"
+    return {"topic": topic, "resume": step}
+
+
 class Turn(BaseModel):
     text: str = Field(min_length=1, max_length=600, pattern=r"\S")
     turn: int = Field(ge=1)
+    previous_wording: str | None = Field(default=None, max_length=360)
 
 
 # These endpoints can continue only the single browser call started by this
@@ -128,6 +158,10 @@ def talk(cid: UUID, data: Turn, u=ACTOR, db=DB):
     transcript = call["transcript"]
     if len(transcript) != data.turn or call["outcome"] != "In progress":
         raise HTTPException(409, "Call already changed. Check its transcript.")
+    # The trusted telephone worker returns generated wording with the next turn
+    # (including hangup). It can only annotate the last conversational reply.
+    if u.get("deepgram") and data.previous_wording and transcript[-1].get("composable"):
+        transcript[-1].update(text=data.previous_wording, source="Deepgram")
     expired = (now() - call["updated"]).total_seconds() > 600 or data.turn > 99
     if expired and not emergency(data.text):
         call["outcome"] = "Expired"
@@ -136,16 +170,25 @@ def talk(cid: UUID, data: Turn, u=ACTOR, db=DB):
         reply = respond(db, call, data.text.strip())
     done = call["outcome"] != "In progress"
     source = "Local"
-    if call.get("goal") and not done:
+    # The Deepgram session already has its own managed language model.
+    if call.get("goal") and not done and not u.get("deepgram"):
         # Only read-only turns request wording. Release the row lock before
         # network I/O. The conditional update below rejects a competing turn.
         db.rollback()
         reply, source = finish(call, reply)
+    guidance = phone_dialogue(call) if u.get("deepgram") else None
     routing = {"intent": call.get("intent"), "prediction": call.get("prediction")}
     transcript.extend(
         [
             {"role": "Caller", "text": data.text, **routing},
-            {"role": "AI", "text": reply, "source": source, "goal": call.get("goal")},
+            {
+                "role": "AI",
+                "text": reply,
+                "source": source,
+                "goal": call.get("goal"),
+                **({"composable": True} if guidance else {}),
+                **({"check_audio": True} if call.get("check_audio") else {}),
+            },
         ]
     )
     updated = one(
@@ -173,4 +216,6 @@ def talk(cid: UUID, data: Turn, u=ACTOR, db=DB):
         "turn": len(transcript),
         "done": done,
         "outcome": call["outcome"],
+        "awaiting_confirmation": not done and call["state"].get("step") == "confirm",
+        **({"dialogue": guidance} if guidance else {}),
     }

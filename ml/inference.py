@@ -55,6 +55,7 @@ def predict(text):
     return {
         **top[0],
         "alternatives": top[1:],
+        "margin": top[0]["confidence"] - top[1]["confidence"],
         "low": top[0]["confidence"] < report["threshold"],
         "model": report["version"],
     }

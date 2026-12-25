@@ -1,4 +1,4 @@
-"""Publish mono Piper speech to the phone room and record only audio counters."""
+"""Publish mono speech to the phone room and record only audio counters."""
 
 import asyncio
 import json
@@ -113,6 +113,9 @@ class PhoneAudio:
             else:
                 self.metrics["completed"] += 1
             await self.source.wait_for_playout()
+        await self.record_stats()
+
+    async def record_stats(self):
         # A sent packet count is useful evidence, but cannot prove handset playback.
         try:
             stats = await asyncio.wait_for(self.track.get_stats(), timeout=0.5)

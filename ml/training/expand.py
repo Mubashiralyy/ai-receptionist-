@@ -6,14 +6,15 @@ for var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ.setdefault(var, "1")
 
 import json
+
 import joblib
 import sklearn
 from sklearn.dummy import DummyClassifier
 from sklearn.metrics import classification_report, confusion_matrix, f1_score
 from threadpoolctl import threadpool_limits
 
+from .corpus import DATA, EVAL, OUT, ROOT, corpus, digest, overlaps
 from .train import SEED, THRESHOLD, model, plt, sns
-from .corpus import ROOT, EVAL, OUT, DATA, corpus, digest, overlaps
 
 
 def evaluate(estimator, frame, labels):
@@ -25,16 +26,20 @@ def evaluate(estimator, frame, labels):
     report = classification_report(
         frame.label, pred, labels=labels, output_dict=True, zero_division=0
     )
-    stats = dict(
-        n=len(frame),
-        correct=int(correct.sum()),
-        accuracy=report["accuracy"],
-        macro_f1=report["macro avg"]["f1-score"],
-        emergency_recall=report["emergency"]["recall"],
-        emergency_false_negatives=int(((frame.label == "emergency") & ~correct).sum()),
-        low_confidence=int((~accepted).sum()),
-        accepted_accuracy=float(correct[accepted].mean()) if accepted.any() else None,
-    )
+    stats = {
+        "n": len(frame),
+        "correct": int(correct.sum()),
+        "accuracy": report["accuracy"],
+        "macro_f1": report["macro avg"]["f1-score"],
+        "emergency_recall": report["emergency"]["recall"],
+        "emergency_false_negatives": int(
+            ((frame.label == "emergency") & ~correct).sum()
+        ),
+        "low_confidence": int((~accepted).sum()),
+        "accepted_accuracy": float(correct[accepted].mean())
+        if accepted.any()
+        else None,
+    }
     return stats, report, pred, confidence
 
 
@@ -48,6 +53,14 @@ def candidate(c, features):
         pipe.set_params(features__words__ngram_range=(1, 1))
     elif features == "char_weighted":
         pipe.set_params(features__transformer_weights={"words": 0.65, "chars": 1.0})
+    elif features == "spoken":
+        pipe.set_params(
+            features__chars__ngram_range=(2, 6), features__words__binary=True
+        )
+    elif features == "balanced":
+        pipe.set_params(
+            classifier__class_weight="balanced", features__words__ngram_range=(1, 1)
+        )
     return pipe
 
 
@@ -70,12 +83,19 @@ def frozen_inputs():
 
 def select(train, validation):
     grid = []
-    for features in ("original", "unigrams", "words_and_short_chars", "char_weighted"):
+    for features in (
+        "original",
+        "unigrams",
+        "words_and_short_chars",
+        "char_weighted",
+        "spoken",
+        "balanced",
+    ):
         for c in (1, 5, 20, 60):
             pipe = candidate(c, features).fit(train.text, train.label)
             pred = pipe.predict(validation.text)
             score = float(f1_score(validation.label, pred, average="macro"))
-            grid.append(dict(features=features, C=c, validation_macro_f1=score))
+            grid.append({"features": features, "C": c, "validation_macro_f1": score})
             print(features, c, round(score, 4), flush=True)
     best = max(grid, key=lambda x: x["validation_macro_f1"])
     chosen = candidate(best["C"], best["features"]).fit(train.text, train.label)
@@ -133,7 +153,7 @@ def run():
     )
     matrix = confusion_matrix(test.label, final_pred, labels=labels)
     detail.to_csv(OUT / "predictions.csv", index=False, float_format="%.6f")
-    version = "2.0-" + dataset_hash[:8]
+    version = "2.1-" + dataset_hash[:8]
     result = dict(
         version=version,
         labels=labels,
