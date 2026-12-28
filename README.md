@@ -8,16 +8,31 @@ MediCare combines a clinic home page, staff workspace, PostgreSQL scheduling, in
 
 ## Run the project (copy-paste)
 
-Open the project folder in VS Code, then open **three separate terminals**
-(Terminal menu -> New Terminal, three times). Paste one block in each
-terminal and press Enter. Keep all three terminals open while using the
-project. Stop any of them with Ctrl+C.
+Open the project folder in VS Code. Do these steps **in order**. Paste each
+command in a terminal and press Enter. Stop any running terminal with Ctrl+C.
 
-**Database update (run this once after pulling new code, before Terminal 1):**
+**Step 1 - get the latest code (one terminal, project main folder):**
+
+```powershell
+git pull
+```
+
+**Step 2 - database update (same terminal):**
 
 ```powershell
 .\.venv\Scripts\python.exe -m alembic upgrade head
 ```
+
+**Step 3 - train the intent model (same terminal):**
+
+```powershell
+.\.venv\Scripts\python.exe -m ml.training.train_v4
+```
+
+**Step 4 - start three separate terminals**
+(Terminal menu -> New Terminal, three times). Paste one block in each
+terminal and press Enter. Keep all three terminals open while using the
+project.
 
 **Terminal 1 - backend (start this first):**
 
@@ -28,7 +43,7 @@ project. Stop any of them with Ctrl+C.
 **Terminal 2 - frontend (website):**
 
 ```powershell
-Set-Location frontend
+cd frontend
 npm.cmd run dev
 ```
 
@@ -52,13 +67,10 @@ Notes:
 - First time only: create the clinic admin by double-clicking
   **Create clinic admin.cmd** (or run
   `.\.venv\Scripts\python.exe -m backend.scripts.admin`).
-  PostgreSQL, both virtual environments, migration, local configuration,
-  synthetic records and the trained model were prepared during development.
-  Do not rerun provisioning on this installation.
-- The Groq intent fallback helps only when the local intent model is unsure
-  what the caller wants. It is on by default when a Groq key is configured
-  and never receives phone numbers or other digits. To turn it off, add
-  `GROQ_INTENT_FALLBACK=false` to the project `.env` and restart Terminal 1.
+- The LLM intent fallback is on by default when a Groq key is configured;
+  it only helps when the local intent model is unsure, and never receives
+  phone numbers or other digits. Disable with `GROQ_INTENT_FALLBACK=false`
+  in `backend/.env`.
 - Telephone setup details: [voice guide](docs/TELEPHONY.md). Check
   [costs and limits](docs/PROVIDER_COSTS.md) before connecting a number.
 
