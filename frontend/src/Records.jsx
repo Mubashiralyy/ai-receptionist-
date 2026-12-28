@@ -266,6 +266,11 @@ export function RecordModal({ table, row, booking }) {
   const docs = table === "doctors",
     patients = table === "patients",
     users = table === "users";
+  const accounts = useData("users", users);
+  const linked = new Set(
+    (accounts.data || []).map((x) => x.doctor_id).filter(Boolean),
+  );
+  const unlinked = doctors.filter((x) => x.active && !linked.has(x.id));
   function submit(e) {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(e.target));
@@ -454,6 +459,24 @@ export function RecordModal({ table, row, booking }) {
             ))}
           </>
         )}
+        {docs && !row && (
+          <>
+            <h2>Doctor login · optional</h2>
+            <small>
+              Leave both blank to create the profile only. Fill both to also
+              create this doctor's dashboard login.
+            </small>
+            <div className="formRow">
+              {field("login_username", "Login username · optional", "text", false, {
+                autoComplete: "off",
+              })}
+              {field("login_password", "Login password · optional", "password", false, {
+                minLength: 12,
+                autoComplete: "new-password",
+              })}
+            </div>
+          </>
+        )}
         {(docs || patients) && row && (
           <label>
             Status
@@ -489,15 +512,25 @@ export function RecordModal({ table, row, booking }) {
             {role === "Doctor" && (
               <label>
                 Linked profile
-                <select required name="doctor_id">
-                  {doctors
-                    .filter((x) => x.active)
-                    .map((d) => (
-                      <option value={d.id} key={d.id}>
-                        {d.name}
-                      </option>
-                    ))}
+                <select required name="doctor_id" defaultValue="">
+                  <option value="" disabled>
+                    Choose a doctor without a login
+                  </option>
+                  {unlinked.map((d) => (
+                    <option value={d.id} key={d.id}>
+                      {d.name}
+                    </option>
+                  ))}
                 </select>
+                <small>
+                  {unlinked.length
+                    ? "Only doctors who do not have a login yet are shown. " +
+                      "For a brand-new doctor, use Add doctor on the Doctors " +
+                      "page and fill the optional login fields there."
+                    : "Every active doctor already has a login. For a " +
+                      "brand-new doctor, use Add doctor on the Doctors page " +
+                      "and fill the optional login fields there."}
+                </small>
               </label>
             )}
           </>
