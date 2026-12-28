@@ -55,7 +55,7 @@ from .visit_flow import (
     save_patient,
 )
 
-GREETING = "Hi, I'm from MediCare Multispecialty Clinic. How can I assist you today?"
+GREETING = "Assalam o alaikum, and thank you for calling MediCare Multispecialty Clinic. How may I help you today?"
 DATE = "Which day and time work for you? You can also say next available."
 
 
@@ -104,19 +104,29 @@ def recap(s):
             if s.get("phone_inferred")
             else ""
         )
+        fee = (
+            f" The consultation fee is {s['doctor_fee']:,} rupees, payable at the clinic."
+            if s.get("doctor_fee")
+            else ""
+        )
         return (
             f"Please confirm. {s['name']}, age {s['age']}, with Dr {s['doctor_name']} "
-            f"on {start:%d %B %Y at %I:%M %p}, Pakistan time. Mobile {number}."
+            f"on {start:%d %B %Y at %I:%M %p}, Pakistan time. Mobile {number}.{fee}"
             f"{check_start} Say yes to book, or tell me what to change."
         )
-    return f"Please confirm. {s['action'].capitalize()} the appointment for {s['name']} with Dr {s['doctor_name']} on {start:%d %B %Y at %I:%M %p}, Pakistan time. Say yes to confirm or no to stop."
+    fee = (
+        f" The consultation fee is {s['doctor_fee']:,} rupees."
+        if s["action"] == "reschedule" and s.get("doctor_fee")
+        else ""
+    )
+    return f"Please confirm. {s['action'].capitalize()} the appointment for {s['name']} with Dr {s['doctor_name']} on {start:%d %B %Y at %I:%M %p}, Pakistan time.{fee} Say yes to confirm or no to stop."
 
 
 def verify_visit(db, call):
     s = call["state"]
     a = one(
         db,
-        """select a.id,a.patient_id,a.doctor_id,a.starts,p.name,d.name doctor from appointments a
+        """select a.id,a.patient_id,a.doctor_id,a.starts,p.name,d.name doctor,d.fee doctor_fee from appointments a
     join doctors d on d.id=a.doctor_id join patients p on p.id=a.patient_id
     where ((a.voice_reference is null and a.id=:ref and p.dob=:dob)
        or (a.voice_reference=:ref and lower(p.name)=lower(:patient_name)))
@@ -134,6 +144,7 @@ def verify_visit(db, call):
         patient=a["patient_id"],
         doctor=a["doctor_id"],
         doctor_name=a["doctor"],
+        doctor_fee=a.get("doctor_fee"),
         name=a["name"],
         starts=a["starts"].isoformat(),
         expected=a["starts"].isoformat(),
@@ -349,6 +360,8 @@ def provider_question(db, call, text):
         "should",
         "free",
         "open",
+        "ki", "ka", "ke", "ko", "hai", "hain", "fees", "fee",
+        "kitni", "kitne", "kitna", "sahab", "wala", "wali",
         "for",
         "on",
         "in",
@@ -738,7 +751,8 @@ def _respond(db, call, raw):
             return urgent(call)
         more = inquiry == "clinic_overview" and previous_topic == inquiry
         call["intent"] = "service_information" if more else inquiry
-        return clinic_answer(db, inquiry, more=more)
+        answer = clinic_answer(db, inquiry, more=more)
+        return resume(call, answer) if step else answer
     if re.fullmatch(
         r"(?:who|which|what) (?:are |is )?(?:the |your )?(?:doctors?|clinicians?)(?: are| is| do you have)? (?:available|free|on duty)(?: right now| now| today)?",
         text,
@@ -754,7 +768,7 @@ def _respond(db, call, raw):
         return resume_draft(call)
     if service := service_question(db, text, plan):
         call["intent"] = "services"
-        return service
+        return resume(call, service) if step else service
     if (
         plan == "chat"
         and answer
@@ -954,6 +968,23 @@ def _respond(db, call, raw):
         and not (QUESTION.search(text) or INTERRUPTION.search(text))
     ):
         return continue_step(db, call, text)
+    if (
+        step in {"date", "slot"}
+        and s.get("action") == "book"
+        and departments(text) - {"general medicine"}
+        and not QUESTION.search(text)
+        and not parse_day(text)
+        and not spoken_choice(text, s.get("choices") or [])
+    ):
+        # Caller states the real concern after a general doctor was assumed:
+        # switch department, keep everything already collected.
+        docs = find_doctors(db, text)
+        if docs and docs[0]["id"] != s.get("doctor"):
+            day = date.fromisoformat(s["day"]) if s.get("day") else None
+            for key in ("schedules", "choices", "choice_doctors", "shown",
+                        "slot_summary", "starts"):
+                s.pop(key, None)
+            return choose_doctor(db, call, docs, day, text)
     if step in SCHEDULING:
         if scheduling_answer(text, raw):
             remember_period(s, text)
@@ -1004,7 +1035,9 @@ def _respond(db, call, raw):
     # Questions about a policy or the clinic must not start a personal workflow.
     info = information(db, call, text, intent)
     if info:
-        if info.endswith("?") or step == "date":
+        if step and step != "details":
+            return resume(call, info)
+        if info.endswith("?"):
             return info
         return resume(call, info)
     if step:
@@ -1067,7 +1100,11 @@ def _respond(db, call, raw):
 def resume(call, facts):
     step = call["state"].get("step")
     if step in PERSONAL:
-        return facts
+        # Answer the interruption, then return to the exact pending question
+        # with everything already collected preserved.
+        if step == "confirm" and call["state"].get("starts"):
+            return facts + " Back to your booking. " + recap(call["state"])
+        return facts + " Back to your booking. " + PERSONAL[step]
     if step == "visit":
         return facts + " Would you like me to check appointment times?"
     return prompt(
@@ -1097,7 +1134,7 @@ def doctor_info(s, doctors, intent):
         s["last_doctor"] = doctors[0]["id"]
     if intent == "consultation_fees":
         return (
-            ". ".join(f"Dr {d['name']} charges {d['fee']} rupees" for d in doctors)
+            ". ".join(f"Dr {d['name']} charges {d['fee']:,} rupees" for d in doctors)
             + "."
         )
     return (

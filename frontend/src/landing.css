@@ -826,3 +826,40 @@
 body:has(.lp-dialog[open]) {
   overflow: hidden;
 }
+.lp-lookup {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 8%;
+  padding: 72px 0;
+  align-items: start;
+}
+.lp-lookupForm {
+  display: grid;
+  gap: 16px;
+  padding: 36px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+}
+.lp-lookupForm label {
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.lp-lookupForm input {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font: inherit;
+}
+.lp-lookupResult {
+  padding: 18px;
+  border-radius: 14px;
+  background: #eef7f4;
+}
+@media (max-width: 800px) {
+  .lp-lookup {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}

@@ -8,7 +8,27 @@ The API loads the active local estimator and verifies its labeled CSV. It counts
 
 Staff predictions and reviewed labels are counted from PostgreSQL for the active version. These actions do not retrain the classifier. Run a new versioned training experiment with separate test material to change the model. Once a compatible trained bundle and matching dataset replace the active files, the next API request picks up the changes. The workspace refreshes every 30 seconds in an active tab.
 
-## Current model · 2.1-dd80cfae
+## Current model · 4.0-a2bc2b79
+
+Version 4 expands the synthetic corpus to 6,522 labeled examples
+(5,000 training, 906 validation,
+476 held-out test, 140 historical
+test) across the same 14 intents, with more Roman Urdu, family/multiple-booking
+phrasings and simulated transcription noise. The architecture is unchanged
+(TF-IDF word + character features, logistic regression), so it stays light on
+an ordinary laptop. Held-out synthetic test accuracy is
+430/476 (90.3%), macro F1 90.5%.
+Examples are synthetic and same-author, so real-world accuracy will differ;
+emergency screening rules still run before the classifier. The weakest class
+remains off-topic speech, which the dialogue layer redirects or clarifies.
+
+Reproduce with `.\.venv\Scripts\python.exe -m ml.training.train_v4` from the
+repository root. It writes the local bundle `ml/models/intent-v4.joblib`
+(not committed) and the report under `ml/evaluation/v4/`; the ML laboratory
+then measures the loaded model live. Dataset generation is reproducible with
+`python -m ml.training.expand_v4`.
+
+## Previous model · 2.1-dd80cfae
 
 The **MediCare synthetic intent corpus** is an original collection of short, labeled text examples written for this project. Each utterance represents what one caller might say. A contributor assigns one intent before training. The examples were authored by the coding assistant, including English, Roman Urdu, mixed language and simulated transcription mistakes. There was no external dataset download, real call collection, patient export, automatic labeling by a predictor or independent human validation. The same author wrote the evaluation material, so the style may be easier to recognise than real speech.
 

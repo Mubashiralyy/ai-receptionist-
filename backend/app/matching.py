@@ -144,7 +144,7 @@ def show_options(s, later=False):
     options.sort(key=lambda x: (x[0], -len(x[1]["times"])))
     first, lead = options[0]
     day = datetime.fromisoformat(first)
-    s.update(doctor=lead["id"], doctor_name=lead["name"])
+    s.update(doctor=lead["id"], doctor_name=lead["name"], doctor_fee=lead.get("fee"))
     if len(options) == 1:
         choices = [(t, lead) for t in lead["times"] if [lead["id"], t] not in shown][:3]
         times = ", ".join(
@@ -214,7 +214,7 @@ def pick_slot(s, text):
     if len(selected) != 1:
         return None
     start, doctor = selected[0]
-    s.update(doctor=doctor["id"], doctor_name=doctor["name"])
+    s.update(doctor=doctor["id"], doctor_name=doctor["name"], doctor_fee=doctor.get("fee"))
     return start
 
 
@@ -258,6 +258,7 @@ def offer(db, call, day, *, flexible=False):
                         "id": d["id"],
                         "name": d["name"],
                         "specialty": d["specialty"],
+                        "fee": d.get("fee"),
                         "times": [t.isoformat() for t in times],
                     }
                     for _, d, times in matches
@@ -303,5 +304,5 @@ def choose_doctor(db, call, doctors, day, text):
     if reason := visit_reason(text):
         s["visit_reason"] = reason
     if len(doctors) == 1:
-        s.update(doctor=doctors[0]["id"], doctor_name=doctors[0]["name"])
+        s.update(doctor=doctors[0]["id"], doctor_name=doctors[0]["name"], doctor_fee=doctors[0].get("fee"))
     return offer(db, call, day, flexible=s.pop("flexible", False))

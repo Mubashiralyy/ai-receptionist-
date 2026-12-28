@@ -13,10 +13,12 @@ def signature(path):
 
 
 def active():
-    # The trainer publishes the v2 pipeline and its report by atomic replacement.
-    v2 = ROOT / "models/intent-v2.joblib"
-    if v2.exists():
-        return _load(v2, signature(v2))
+    # Trainers publish pipeline + report bundles by atomic replacement.
+    # Prefer the newest trained bundle present on this machine.
+    for name in ("intent-v4.joblib", "intent-v2.joblib"):
+        bundle = ROOT / "models" / name
+        if bundle.exists():
+            return _load(bundle, signature(bundle))
     legacy = ROOT / "models/intent.joblib"
     return _load(legacy, signature(legacy), signature(ROOT / "evaluation/metrics.json"))
 

@@ -15,8 +15,8 @@ from .training.corpus import SPLIT_HASH
 def evaluation():
     model, saved = active()
     expanded = "comparison" in saved
-    path = (
-        ROOT / "evaluation" / ("v2/labeled_dataset.csv" if expanded else "splits.csv")
+    path = ROOT / "evaluation" / (
+        saved.get("dataset", "v2/labeled_dataset.csv") if expanded else "splits.csv"
     )
     measured, examples = _measure(
         model,
@@ -29,9 +29,10 @@ def evaluation():
         raise ValueError("The classifier does not reproduce its evaluation.")
     if expanded:
         for partition, key in [("test", "fresh"), ("historical_test", "historical")]:
+            bundle_key = "v4" if "v4" in saved["comparison"] else "v2"
             if (
                 measured["results"][partition]["correct"]
-                != saved["comparison"]["v2"][key]["correct"]
+                != saved["comparison"][bundle_key][key]["correct"]
             ):
                 raise ValueError("Inconsistent comparison.")
     return {**saved, **measured}, examples

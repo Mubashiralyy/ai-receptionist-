@@ -115,6 +115,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m backend.scripts.seed
 .\.venv\Scripts\python.exe -m ml.training.train
 .\.venv\Scripts\python.exe -m ml.training.expand
+.\.venv\Scripts\python.exe -m ml.training.train_v4
 .\.venv\Scripts\python.exe -m ml.training.demand
 npm.cmd --prefix frontend ci
 npm.cmd --prefix frontend run build

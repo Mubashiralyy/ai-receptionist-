@@ -177,6 +177,30 @@ Initial inspection found an empty workspace. Windows has Python 3.12.10, pip 25.
 - ML laboratory cleanup: both tabs kept. Removed the intent tab's model-detail duplicates, "more data" comparison panel and confusion-matrix panel, and the demand tab's actual-vs-predicted chart, model-comparison table and booking-history split panel. Key metrics, utterance test, prediction review, dataset browsing, seven-day forecast, department mix and CSV download remain. Datasets, reports and backend data unchanged.
 - Verification here: 20 new mocked unit tests passed (fallback success/invalid label/provider failure/rate-limit/personal-data skip/high-confidence no-call, phone capture). Edited JSX files passed a syntax transform check. The full backend/ML suite needs the isolated medicare_test PostgreSQL on the clinic laptop and was not run in this environment.
 
+## 28 December 2026 · intent model v4, conversation quality, fees, lookup
+
+- Intent classifier v4: synthetic corpus expanded to 6,522 labeled examples
+  (5,000 train / 906 validation / 476 held-out test / 140 historical), same
+  TF-IDF + logistic regression architecture. Held-out synthetic accuracy
+  430/476 (90.3%), macro F1 90.5%. Reproduce locally with
+  `python -m ml.training.train_v4`; the model bundle stays gitignored and the
+  ML laboratory measures the loaded model live. Same-author synthetic data;
+  emergency rules still run first.
+- Conversation quality: mid-booking interruptions (fees, timings, parking,
+  location, walk-ins, Roman Urdu) now answer and resume the exact pending
+  step with collected details preserved, including two interruptions in a
+  row. Stating a concern after a general doctor was assumed switches
+  department. Roman Urdu family counts (do/teen bachon) start group booking.
+- Consultation fee (from the doctor record) now appears in the booking recap
+  before confirmation and in the completion message with the reference.
+- Landing page: "Check your appointment" lookup by booking reference plus
+  booking mobile number; essentials only, rate limited, mismatch message
+  never reveals which part was wrong.
+- Verification here: 55 stubbed/unit tests passed (conversation quality,
+  interruptions at every booking step, lookup, phone capture, intent
+  fallback, ML corpus). Full suite still needs medicare_test PostgreSQL on
+  the clinic laptop; real handset call remains unverified.
+
 ## Resume
 
 Read README.md. Start the clinic API on 8000, Vite on 5173 and the SIP worker separately. Check running processes first to avoid duplicate workers. If no administrator exists, double-click Create clinic admin.cmd for the local prompt. For phone status, run .\.venv\Scripts\python.exe -m scripts.call_status. Keep the test reset isolated. Do not display keys or raw call logs. The original specification stops mid-sentence in section 18. Optional fine-tuning, local LLMs, embeddings and GPU notebooks are outside the current implementation.

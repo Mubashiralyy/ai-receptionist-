@@ -1,0 +1,20 @@
+                        precision    recall  f1-score   support
+
+      book_appointment     0.6889    0.9118    0.7848        34
+    cancel_appointment     1.0000    0.8529    0.9206        34
+        clinic_timings     0.9688    0.9118    0.9394        34
+     consultation_fees     0.9062    0.8529    0.8788        34
+   doctor_availability     0.8235    0.8235    0.8235        34
+    doctor_information     0.8250    0.9706    0.8919        34
+             emergency     0.9706    0.9706    0.9706        34
+              greeting     1.0000    0.9706    0.9851        34
+      human_assistance     0.9677    0.8824    0.9231        34
+  location_information     0.8462    0.9706    0.9041        34
+                 other     0.8750    0.8235    0.8485        34
+reschedule_appointment     0.9677    0.8824    0.9231        34
+   service_information     0.9394    0.9118    0.9254        34
+ specialty_information     1.0000    0.9118    0.9538        34
+
+              accuracy                         0.9034       476
+             macro avg     0.9128    0.9034    0.9052       476
+          weighted avg     0.9128    0.9034    0.9052       476

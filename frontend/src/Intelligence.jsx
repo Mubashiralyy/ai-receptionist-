@@ -496,8 +496,7 @@ export function Lab() {
                     locally from the project folder:
                   </p>
                   <pre>
-                    {".\\.venv\\Scripts\\python.exe -m ml.training.train\n" +
-                      ".\\.venv\\Scripts\\python.exe -m ml.training.expand"}
+                    {".\\.venv\\Scripts\\python.exe -m ml.training.train_v4"}
                   </pre>
                   <p>
                     More varied Roman Urdu and misheard-speech examples help

@@ -19,8 +19,21 @@ def test_expanded_corpus():
     from ml.training.corpus import corpus, digest, EVAL, OUT
     import json
 
-    frame = corpus()
     report = metrics()
+    if report["version"].startswith("4."):
+        import pandas as pd
+
+        frame = pd.read_csv(ROOT / "evaluation/v4/labeled_dataset.csv",
+                            keep_default_na=False)
+        assert report["sha256"] == digest(ROOT / "evaluation/v4/labeled_dataset.csv")
+        assert report["size"] == len(frame) > 1806
+        assert frame["split"].value_counts().to_dict() == report["splits"]
+        assert frame.groupby("family").split.nunique().eq(1).all()
+        # Held-out test stays balanced across labels.
+        counts = frame[frame.split == "test"].groupby("label").size()
+        assert counts.nunique() == 1 and len(counts) == 14
+        return
+    frame = corpus()
     assert report["sha256"] == digest(OUT / "labeled_dataset.csv")
     assert report["size"] == len(frame) == 1806
     assert frame["split"].value_counts().to_dict() == report["splits"]
@@ -43,6 +56,16 @@ def test_live_classifier_matches_held_out_predictions():
     from ml.inference import pipeline
     from ml.training.corpus import OUT
 
+    report = metrics()
+    if report["version"].startswith("4."):
+        frame = pd.read_csv(ROOT / "evaluation/v4/labeled_dataset.csv",
+                            keep_default_na=False)
+        for split, name in [("test", "fresh"), ("historical_test", "historical")]:
+            subset = frame[frame.split == split]
+            correct = int((pipeline().predict(subset.text) == subset.label).sum())
+            assert correct == report["comparison"]["v4"][name]["correct"]
+        assert sum(map(sum, report["confusion"])) == report["splits"]["test"]
+        return
     rows = pd.read_csv(OUT / "predictions.csv", keep_default_na=False)
     actual = pipeline().predict(rows.text)
     assert np.array_equal(rows.v2.to_numpy(), actual)

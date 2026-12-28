@@ -150,3 +150,52 @@ def ask(question: Question, request: Request, db=DB):
         db.rollback()
         reply, _ = finish(call, reply)
     return {"reply": reply}
+
+
+class Lookup(BaseModel):
+    reference: str = Field(min_length=1, max_length=20)
+    mobile: str = Field(min_length=7, max_length=20)
+
+
+def _mobile(value):
+    digits = re.sub(r"\D", "", value)
+    if digits.startswith("0092"):
+        digits = digits[2:]
+    if digits.startswith("92") and len(digits) == 12:
+        return "+" + digits
+    if digits.startswith("0") and len(digits) == 11:
+        return "+92" + digits[1:]
+    if len(digits) == 10 and digits.startswith("3"):
+        return "+92" + digits
+    return None
+
+
+@router.post("/lookup")
+def lookup(body: Lookup, request: Request, db=DB):
+    """Patient appointment lookup: reference + booking mobile, essentials only.
+
+    Rate limited per caller; a mismatch never reveals which part was wrong.
+    """
+    check_rate(("lookup", request.client.host if request.client else None), 10)
+    reference = re.sub(r"\D", "", body.reference)
+    mobile = _mobile(body.mobile)
+    found = None
+    if reference.isdigit() and mobile:
+        found = one(
+            db,
+            """select a.voice_reference reference, a.starts, a.status,
+                      d.name doctor, d.fee, s.name specialty, p.name patient
+               from appointments a
+               join doctors d on d.id = a.doctor_id
+               join specialties s on s.id = d.specialty_id
+               join patients p on p.id = a.patient_id
+               where a.voice_reference = :ref and p.phone = :phone""",
+            ref=int(reference),
+            phone=mobile,
+        )
+    if not found:
+        return {
+            "found": False,
+            "message": "We could not find an appointment with that reference and mobile number. Please check both and try again.",
+        }
+    return {"found": True, "appointment": found}

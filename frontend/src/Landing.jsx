@@ -285,6 +285,97 @@ function Questions({ phone }) {
   );
 }
 
+
+function AppointmentLookup() {
+  const [reference, setReference] = useState("");
+  const [mobile, setMobile] = useState("");
+  const [result, setResult] = useState(null);
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const submit = async (e) => {
+    e.preventDefault();
+    setBusy(true);
+    setError("");
+    setResult(null);
+    try {
+      const data = await api("clinic/lookup", "POST", { reference, mobile });
+      if (data.found) setResult(data.appointment);
+      else setError(data.message);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+  const when = result
+    ? new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Karachi",
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        hour: "numeric",
+        minute: "2-digit",
+      }).format(new Date(result.starts))
+    : "";
+  return (
+    <section className="lp-wrap lp-lookup" id="my-appointment">
+      <div>
+        <div className="lp-kicker">Already booked?</div>
+        <h2>Check your appointment</h2>
+        <p>
+          Enter the booking reference you received at the end of your call,
+          together with the mobile number used for the booking.
+        </p>
+      </div>
+      <form className="lp-lookupForm" onSubmit={submit}>
+        <label>
+          Booking reference
+          <input
+            value={reference}
+            onChange={(e) => setReference(e.target.value)}
+            inputMode="numeric"
+            autoComplete="off"
+            placeholder="e.g. 123456789"
+            required
+          />
+        </label>
+        <label>
+          Mobile number
+          <input
+            value={mobile}
+            onChange={(e) => setMobile(e.target.value)}
+            inputMode="tel"
+            autoComplete="tel"
+            placeholder="e.g. 0345 1234567"
+            required
+          />
+        </label>
+        <button className="lp-btn lp-call" disabled={busy}>
+          {busy ? "Checking…" : "Check appointment"}
+        </button>
+        {error && <p role="alert">{error}</p>}
+        {result && (
+          <div className="lp-lookupResult" role="status">
+            <h3>
+              {result.patient} · {result.status}
+            </h3>
+            <p>
+              Dr {result.doctor} ({result.specialty})
+              <br />
+              {when} (Pakistan time)
+              <br />
+              Consultation fee: {money(result.fee)}, payable at the clinic
+              <br />
+              Reference: {result.reference}
+            </p>
+          </div>
+        )}
+      </form>
+    </section>
+  );
+}
+
 export default function Landing({ brand }) {
   const { data, isError, refetch } = useData("clinic");
   const { phone, specialties = [], services = [], hours } = data || {};
@@ -313,6 +404,7 @@ export default function Landing({ brand }) {
           <a href="#home">Home</a>
           <a href="#services">Services</a>
           <a href="#reception">AI receptionist</a>
+          <a href="#my-appointment">My appointment</a>
           <a href="#contact">Contact</a>
         </div>
         <PhoneLink className="lp-topPhone" phone={phone} />
@@ -450,6 +542,7 @@ export default function Landing({ brand }) {
             </div>
           </div>
         </section>
+        <AppointmentLookup />
       </div>
       <footer className="lp-wrap lp-footer">
         {brand}

@@ -1,0 +1,577 @@
+{
+  "version": "4.0-a2bc2b79",
+  "labels": [
+    "book_appointment",
+    "cancel_appointment",
+    "clinic_timings",
+    "consultation_fees",
+    "doctor_availability",
+    "doctor_information",
+    "emergency",
+    "greeting",
+    "human_assistance",
+    "location_information",
+    "other",
+    "reschedule_appointment",
+    "service_information",
+    "specialty_information"
+  ],
+  "size": 6522,
+  "sha256": "a2bc2b794ca4fc9911dcba33ef0618856ef2e9d3a2d603785a447880aef6eb97",
+  "seed": 47,
+  "distribution": {
+    "other": 725,
+    "cancel_appointment": 469,
+    "book_appointment": 456,
+    "consultation_fees": 456,
+    "doctor_information": 455,
+    "reschedule_appointment": 451,
+    "doctor_availability": 451,
+    "clinic_timings": 449,
+    "location_information": 447,
+    "specialty_information": 444,
+    "service_information": 441,
+    "emergency": 436,
+    "human_assistance": 434,
+    "greeting": 408
+  },
+  "splits": {
+    "train": 5000,
+    "validation": 906,
+    "test": 476,
+    "historical_test": 140
+  },
+  "report": {
+    "book_appointment": {
+      "precision": 0.6888888888888889,
+      "recall": 0.9117647058823529,
+      "f1-score": 0.7848101265822784,
+      "support": 34.0
+    },
+    "cancel_appointment": {
+      "precision": 1.0,
+      "recall": 0.8529411764705882,
+      "f1-score": 0.9206349206349206,
+      "support": 34.0
+    },
+    "clinic_timings": {
+      "precision": 0.96875,
+      "recall": 0.9117647058823529,
+      "f1-score": 0.9393939393939394,
+      "support": 34.0
+    },
+    "consultation_fees": {
+      "precision": 0.90625,
+      "recall": 0.8529411764705882,
+      "f1-score": 0.8787878787878788,
+      "support": 34.0
+    },
+    "doctor_availability": {
+      "precision": 0.8235294117647058,
+      "recall": 0.8235294117647058,
+      "f1-score": 0.8235294117647058,
+      "support": 34.0
+    },
+    "doctor_information": {
+      "precision": 0.825,
+      "recall": 0.9705882352941176,
+      "f1-score": 0.8918918918918919,
+      "support": 34.0
+    },
+    "emergency": {
+      "precision": 0.9705882352941176,
+      "recall": 0.9705882352941176,
+      "f1-score": 0.9705882352941176,
+      "support": 34.0
+    },
+    "greeting": {
+      "precision": 1.0,
+      "recall": 0.9705882352941176,
+      "f1-score": 0.9850746268656716,
+      "support": 34.0
+    },
+    "human_assistance": {
+      "precision": 0.967741935483871,
+      "recall": 0.8823529411764706,
+      "f1-score": 0.9230769230769231,
+      "support": 34.0
+    },
+    "location_information": {
+      "precision": 0.8461538461538461,
+      "recall": 0.9705882352941176,
+      "f1-score": 0.9041095890410958,
+      "support": 34.0
+    },
+    "other": {
+      "precision": 0.875,
+      "recall": 0.8235294117647058,
+      "f1-score": 0.8484848484848485,
+      "support": 34.0
+    },
+    "reschedule_appointment": {
+      "precision": 0.967741935483871,
+      "recall": 0.8823529411764706,
+      "f1-score": 0.9230769230769231,
+      "support": 34.0
+    },
+    "service_information": {
+      "precision": 0.9393939393939394,
+      "recall": 0.9117647058823529,
+      "f1-score": 0.9253731343283582,
+      "support": 34.0
+    },
+    "specialty_information": {
+      "precision": 1.0,
+      "recall": 0.9117647058823529,
+      "f1-score": 0.9538461538461539,
+      "support": 34.0
+    },
+    "accuracy": 0.9033613445378151,
+    "macro avg": {
+      "precision": 0.912788442318803,
+      "recall": 0.9033613445378152,
+      "f1-score": 0.9051913287906933,
+      "support": 476.0
+    },
+    "weighted avg": {
+      "precision": 0.912788442318803,
+      "recall": 0.9033613445378151,
+      "f1-score": 0.9051913287906932,
+      "support": 476.0
+    }
+  },
+  "confusion": [
+    [
+      31,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      3,
+      29,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      31,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      29,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0
+    ],
+    [
+      4,
+      0,
+      0,
+      0,
+      28,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      33,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      33,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      33,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      30,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      33,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      4,
+      28,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      30,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      31,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      31
+    ]
+  ],
+  "threshold": 0.38,
+  "sklearn": "1.10.0",
+  "selected_C": 20,
+  "selected_features": "char_weighted",
+  "validation_grid": [
+    {
+      "features": "original",
+      "C": 1,
+      "validation_macro_f1": 0.8128372087555632
+    },
+    {
+      "features": "original",
+      "C": 5,
+      "validation_macro_f1": 0.8275046814882195
+    },
+    {
+      "features": "original",
+      "C": 20,
+      "validation_macro_f1": 0.8384398313422528
+    },
+    {
+      "features": "original",
+      "C": 60,
+      "validation_macro_f1": 0.8316476606604851
+    },
+    {
+      "features": "unigrams",
+      "C": 1,
+      "validation_macro_f1": 0.8186575721196
+    },
+    {
+      "features": "unigrams",
+      "C": 5,
+      "validation_macro_f1": 0.8357411520458252
+    },
+    {
+      "features": "unigrams",
+      "C": 20,
+      "validation_macro_f1": 0.83241238910862
+    },
+    {
+      "features": "unigrams",
+      "C": 60,
+      "validation_macro_f1": 0.8302166652644166
+    },
+    {
+      "features": "words_and_short_chars",
+      "C": 1,
+      "validation_macro_f1": 0.8185633026660827
+    },
+    {
+      "features": "words_and_short_chars",
+      "C": 5,
+      "validation_macro_f1": 0.8466069632893546
+    },
+    {
+      "features": "words_and_short_chars",
+      "C": 20,
+      "validation_macro_f1": 0.8381971540911995
+    },
+    {
+      "features": "words_and_short_chars",
+      "C": 60,
+      "validation_macro_f1": 0.8356689616155372
+    },
+    {
+      "features": "char_weighted",
+      "C": 1,
+      "validation_macro_f1": 0.8031340858377071
+    },
+    {
+      "features": "char_weighted",
+      "C": 5,
+      "validation_macro_f1": 0.8400950540008971
+    },
+    {
+      "features": "char_weighted",
+      "C": 20,
+      "validation_macro_f1": 0.8553034175355299
+    },
+    {
+      "features": "char_weighted",
+      "C": 60,
+      "validation_macro_f1": 0.8400145917442682
+    },
+    {
+      "features": "spoken",
+      "C": 1,
+      "validation_macro_f1": 0.8159855550505405
+    },
+    {
+      "features": "spoken",
+      "C": 5,
+      "validation_macro_f1": 0.822659775624324
+    },
+    {
+      "features": "spoken",
+      "C": 20,
+      "validation_macro_f1": 0.8308740808153319
+    },
+    {
+      "features": "spoken",
+      "C": 60,
+      "validation_macro_f1": 0.8142709956398015
+    },
+    {
+      "features": "balanced",
+      "C": 1,
+      "validation_macro_f1": 0.8240668249364562
+    },
+    {
+      "features": "balanced",
+      "C": 5,
+      "validation_macro_f1": 0.8371421102998717
+    },
+    {
+      "features": "balanced",
+      "C": 20,
+      "validation_macro_f1": 0.8350656532267695
+    },
+    {
+      "features": "balanced",
+      "C": 60,
+      "validation_macro_f1": 0.8170709648090659
+    }
+  ],
+  "comparison": {
+    "v4": {
+      "fresh": {
+        "n": 476,
+        "correct": 430,
+        "accuracy": 0.9033613445378151,
+        "macro_f1": 0.9051913287906933,
+        "emergency_recall": 0.9705882352941176,
+        "emergency_false_negatives": 1,
+        "low_confidence": 35,
+        "accepted_accuracy": 0.9229024943310657
+      },
+      "historical": {
+        "n": 140,
+        "correct": 114,
+        "accuracy": 0.8142857142857143,
+        "macro_f1": 0.8098525333439666,
+        "emergency_recall": 0.8,
+        "emergency_false_negatives": 2,
+        "low_confidence": 19,
+        "accepted_accuracy": 0.8842975206611571
+      },
+      "validation": {
+        "n": 906,
+        "correct": 775,
+        "accuracy": 0.8554083885209713,
+        "macro_f1": 0.8553034175355299,
+        "emergency_recall": 0.9365079365079365,
+        "emergency_false_negatives": 4,
+        "low_confidence": 137,
+        "accepted_accuracy": 0.8972691807542262
+      }
+    },
+    "previous": {
+      "fresh": {
+        "n": 476,
+        "correct": 405,
+        "accuracy": 0.8508403361344538,
+        "macro_f1": 0.8477657558696651,
+        "emergency_recall": 0.9705882352941176,
+        "emergency_false_negatives": 1,
+        "low_confidence": 47,
+        "accepted_accuracy": 0.8974358974358975
+      },
+      "historical": {
+        "n": 140,
+        "correct": 115,
+        "accuracy": 0.8214285714285714,
+        "macro_f1": 0.8153951879621554,
+        "emergency_recall": 0.8,
+        "emergency_false_negatives": 2,
+        "low_confidence": 18,
+        "accepted_accuracy": 0.8852459016393442
+      },
+      "validation": {
+        "n": 906,
+        "correct": 679,
+        "accuracy": 0.7494481236203091,
+        "macro_f1": 0.7376438138260089,
+        "emergency_recall": 0.8095238095238095,
+        "emergency_false_negatives": 12,
+        "low_confidence": 132,
+        "accepted_accuracy": 0.8359173126614987
+      }
+    }
+  },
+  "dataset": "v4/labeled_dataset.csv",
+  "languages": {
+    "Roman Urdu or mixed": 3006,
+    "English": 2816,
+    "Unmarked (v1)": 700
+  },
+  "inference_ms_per_call": 1.574,
+  "synthetic": true,
+  "n": 476,
+  "correct": 430,
+  "accuracy": 0.9033613445378151,
+  "macro_f1": 0.9051913287906933,
+  "emergency_recall": 0.9705882352941176,
+  "emergency_false_negatives": 1,
+  "low_confidence": 35,
+  "accepted_accuracy": 0.9229024943310657
+}

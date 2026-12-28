@@ -1,0 +1,281 @@
+text,label,language,family,split
+reserve a visit for my twins,book_appointment,English,v4/book_appointment/test,test
+my parents both need checkups this week,book_appointment,English,v4/book_appointment/test,test
+book the earliest slot for my grandmother,book_appointment,English,v4/book_appointment/test,test
+teen bachon ki booking karni hai,book_appointment,Roman Urdu or mixed,v4/book_appointment/test,test
+meri khala ko dikhana hai time dein,book_appointment,Roman Urdu or mixed,v4/book_appointment/test,test
+get my husband an appointment,book_appointment,English,v4/book_appointment/test,test
+appointment chahiye mere chotay bhai ke liye,book_appointment,Roman Urdu or mixed,v4/book_appointment/test,test
+book us in for saturday,book_appointment,English,v4/book_appointment/test,test
+my neighbour asked me to book for her,book_appointment,English,v4/book_appointment/test,test
+parson ke liye do number laga dein,book_appointment,Roman Urdu or mixed,v4/book_appointment/test,test
+I would like a consultation for my son,book_appointment,English,v4/book_appointment/test,test
+betay aur beti dono ka time rakh dein,book_appointment,Roman Urdu or mixed,v4/book_appointment/test,test
+schedule a follow up for my mother,book_appointment,English,v4/book_appointment/test,test
+nayi booking karni hai jee,book_appointment,Roman Urdu or mixed,v4/book_appointment/test,test
+book a visit for the whole family,book_appointment,English,v4/book_appointment/test,test
+mere walid sahab ka number lagwa dein,book_appointment,Roman Urdu or mixed,v4/book_appointment/test,test
+can you fit my daughter in today,book_appointment,English,v4/book_appointment/test,test
+aaj shaam bachay ko dikhana hai,book_appointment,Roman Urdu or mixed,v4/book_appointment/test,test
+arrange an appointment for my sister,book_appointment,English,v4/book_appointment/test,test
+behen ke liye bhi appointment chahiye,book_appointment,Roman Urdu or mixed,v4/book_appointment/test,test
+scratch my booking for tomorrow,cancel_appointment,English,v4/cancel_appointment/test,test
+hum kal nahi aa sakenge cancel kar dein,cancel_appointment,Roman Urdu or mixed,v4/cancel_appointment/test,test
+remove my father's name from the list,cancel_appointment,English,v4/cancel_appointment/test,test
+meri kal wali booking khatam kar do,cancel_appointment,Roman Urdu or mixed,v4/cancel_appointment/test,test
+cancel the twins appointments,cancel_appointment,English,v4/cancel_appointment/test,test
+dono bachon ki booking cancel hai,cancel_appointment,Roman Urdu or mixed,v4/cancel_appointment/test,test
+I have to cancel due to a family emergency,cancel_appointment,English,v4/cancel_appointment/test,test
+majboori hai appointment cancel kar dein,cancel_appointment,Roman Urdu or mixed,v4/cancel_appointment/test,test
+please cancel my evening slot,cancel_appointment,English,v4/cancel_appointment/test,test
+shaam wala number cancel kar dein jee,cancel_appointment,Roman Urdu or mixed,v4/cancel_appointment/test,test
+my wife cannot come cancel hers,cancel_appointment,English,v4/cancel_appointment/test,test
+biwi ki appointment cancel karni paregi,cancel_appointment,English,v4/cancel_appointment/test,test
+cancel everything we booked for monday,cancel_appointment,English,v4/cancel_appointment/test,test
+monday ki saari bookings cancel kar dein,cancel_appointment,Roman Urdu or mixed,v4/cancel_appointment/test,test
+drop the appointment I made yesterday,cancel_appointment,English,v4/cancel_appointment/test,test
+kal jo booking ki thi wo rehne dein,cancel_appointment,Roman Urdu or mixed,v4/cancel_appointment/test,test
+we changed our mind cancel please,cancel_appointment,English,v4/cancel_appointment/test,test
+irada badal gaya hai cancel kar dein,cancel_appointment,Roman Urdu or mixed,v4/cancel_appointment/test,test
+cancel my son and daughter visits,cancel_appointment,English,v4/cancel_appointment/test,test
+betay beti dono ki cancel kar dein,cancel_appointment,Roman Urdu or mixed,v4/cancel_appointment/test,test
+push my visit to next monday,reschedule_appointment,English,v4/reschedule_appointment/test,test
+meri booking haftay baad kar dein,reschedule_appointment,Roman Urdu or mixed,v4/reschedule_appointment/test,test
+swap my morning slot for evening,reschedule_appointment,English,v4/reschedule_appointment/test,test
+subah ki jagah shaam kar dein jee,reschedule_appointment,Roman Urdu or mixed,v4/reschedule_appointment/test,test
+my daughter's appointment needs shifting,reschedule_appointment,English,v4/reschedule_appointment/test,test
+beti ka din badal dein,reschedule_appointment,Roman Urdu or mixed,v4/reschedule_appointment/test,test
+can we move both bookings a week later,reschedule_appointment,English,v4/reschedule_appointment/test,test
+dono bookings ek hafta aage kar dein,reschedule_appointment,Roman Urdu or mixed,v4/reschedule_appointment/test,test
+change my father's date to friday,reschedule_appointment,English,v4/reschedule_appointment/test,test
+abu ki tareekh jumay ki kar dein,reschedule_appointment,Roman Urdu or mixed,v4/reschedule_appointment/test,test
+I need the same doctor but another day,reschedule_appointment,English,v4/reschedule_appointment/test,test
+doctor wohi chahiye din dusra kar dein,reschedule_appointment,Roman Urdu or mixed,v4/reschedule_appointment/test,test
+reschedule due to school exams,reschedule_appointment,English,v4/reschedule_appointment/test,test
+bachon ke imtihan hain date aage kar dein,reschedule_appointment,Roman Urdu or mixed,v4/reschedule_appointment/test,test
+move my wife's visit to sunday,reschedule_appointment,English,v4/reschedule_appointment/test,test
+biwi ki appointment itwar ko kar dein,reschedule_appointment,Roman Urdu or mixed,v4/reschedule_appointment/test,test
+shift it by two days please,reschedule_appointment,English,v4/reschedule_appointment/test,test
+do din aage kar dein booking,reschedule_appointment,Roman Urdu or mixed,v4/reschedule_appointment/test,test
+tomorrow does not suit us another day please,reschedule_appointment,English,v4/reschedule_appointment/test,test
+kal mushkil hai koi aur din dein,reschedule_appointment,Roman Urdu or mixed,v4/reschedule_appointment/test,test
+who is the earliest doctor tomorrow,doctor_availability,English,v4/doctor_availability/test,test
+kal sab se pehle kaun doctor milega,doctor_availability,English,v4/doctor_availability/test,test
+is the eye doctor in this week,doctor_availability,English,v4/doctor_availability/test,test
+aankhon wala doctor is hafte hai kya,doctor_availability,Roman Urdu or mixed,v4/doctor_availability/test,test
+any slot free for my twins,doctor_availability,English,v4/doctor_availability/test,test
+judwa bachon ke liye time khali hai,doctor_availability,Roman Urdu or mixed,v4/doctor_availability/test,test
+when does Dr Fatima sit,doctor_availability,English,v4/doctor_availability/test,test
+doctor fatima kis din baithti hain,doctor_availability,Roman Urdu or mixed,v4/doctor_availability/test,test
+is a lady doctor available sunday,doctor_availability,English,v4/doctor_availability/test,test
+itwar ko lady doctor hongi kya,doctor_availability,Roman Urdu or mixed,v4/doctor_availability/test,test
+free slots this evening please,doctor_availability,English,v4/doctor_availability/test,test
+aaj shaam koi slot khali hai,doctor_availability,Roman Urdu or mixed,v4/doctor_availability/test,test
+which specialist can see my father soonest,doctor_availability,English,v4/doctor_availability/test,test
+abu ko jald kaun specialist dekhega,doctor_availability,English,v4/doctor_availability/test,test
+dentist available hai kal,doctor_availability,Roman Urdu or mixed,v4/doctor_availability/test,test
+is the dentist free on friday,doctor_availability,English,v4/doctor_availability/test,test
+bachon wali doctor kab hongi,doctor_availability,Roman Urdu or mixed,v4/doctor_availability/test,test
+when is the paediatrician available,doctor_availability,English,v4/doctor_availability/test,test
+is waqt koi doctor khali hai,doctor_availability,Roman Urdu or mixed,v4/doctor_availability/test,test
+any doctor free right now for my son,doctor_availability,English,v4/doctor_availability/test,test
+introduce your doctors please,doctor_information,English,v4/doctor_information/test,test
+apne doctors ka taaruf karwa dein,doctor_information,Roman Urdu or mixed,v4/doctor_information/test,test
+who is the senior most doctor,doctor_information,English,v4/doctor_information/test,test
+sab se senior doctor kaun hain,doctor_information,Roman Urdu or mixed,v4/doctor_information/test,test
+experience of the eye specialist,doctor_information,English,v4/doctor_information/test,test
+aankhon wale doctor ka tajurba bataein,doctor_information,English,v4/doctor_information/test,test
+which doctor treats children best,doctor_information,English,v4/doctor_information/test,test
+bachon ke liye behtareen doctor kaun hai,doctor_information,Roman Urdu or mixed,v4/doctor_information/test,test
+doctor sahab ki degree kya hai,doctor_information,Roman Urdu or mixed,v4/doctor_information/test,test
+what degrees does Dr Khan hold,doctor_information,English,v4/doctor_information/test,test
+female doctors kitni hain yahan,doctor_information,Roman Urdu or mixed,v4/doctor_information/test,test
+how many female doctors are there,doctor_information,English,v4/doctor_information/test,test
+who should my grandmother see,doctor_information,English,v4/doctor_information/test,test
+buzurg khala ke liye kaun sa doctor theek rahega,doctor_information,English,v4/doctor_information/test,test
+dil wale doctor ka naam bataein,doctor_information,English,v4/doctor_information/test,test
+name of the heart specialist please,doctor_information,English,v4/doctor_information/test,test
+doctors ki list mil sakti hai,doctor_information,Roman Urdu or mixed,v4/doctor_information/test,test
+can I get the doctors list,doctor_information,English,v4/doctor_information/test,test
+naya doctor aaya hai kya,doctor_information,Roman Urdu or mixed,v4/doctor_information/test,test
+has a new doctor joined recently,doctor_information,English,v4/doctor_information/test,test
+list all your departments,specialty_information,English,v4/specialty_information/test,test
+saaray departments bata dein,specialty_information,Roman Urdu or mixed,v4/specialty_information/test,test
+is there a stomach department,specialty_information,English,v4/specialty_information/test,test
+maiday ka shoba hai kya,specialty_information,Roman Urdu or mixed,v4/specialty_information/test,test
+do you cover gynaecology,specialty_information,English,v4/specialty_information/test,test
+aurton ke amraz ka department hai,specialty_information,Roman Urdu or mixed,v4/specialty_information/test,test
+haddiyon ka department hai yahan,specialty_information,Roman Urdu or mixed,v4/specialty_information/test,test
+is orthopaedics available here,specialty_information,English,v4/specialty_information/test,test
+what about children's health section,specialty_information,English,v4/specialty_information/test,test
+bachon ki sehat ka shoba hai,specialty_information,Roman Urdu or mixed,v4/specialty_information/test,test
+naak kaan gala ka doctor hai,specialty_information,Roman Urdu or mixed,v4/specialty_information/test,test
+naak kaan galay ka shoba maujood hai,specialty_information,Roman Urdu or mixed,v4/specialty_information/test,test
+which fields do your doctors cover,specialty_information,English,v4/specialty_information/test,test
+doctor kis kis field ke hain,specialty_information,Roman Urdu or mixed,v4/specialty_information/test,test
+sugar ke mareezon ka shoba hai,specialty_information,Roman Urdu or mixed,v4/specialty_information/test,test
+is there a diabetes department,specialty_information,English,v4/specialty_information/test,test
+jild ke amraz ka alag shoba hai,specialty_information,Roman Urdu or mixed,v4/specialty_information/test,test
+do you have a skin department,specialty_information,English,v4/specialty_information/test,test
+specialties ki tafseel dein,specialty_information,Roman Urdu or mixed,v4/specialty_information/test,test
+details of specialties please,specialty_information,English,v4/specialty_information/test,test
+clinic khulne band honay ke auqaat,clinic_timings,English,v4/clinic_timings/test,test
+khulne ka waqt kya hai,clinic_timings,Roman Urdu or mixed,v4/clinic_timings/test,test
+do you open before nine,clinic_timings,English,v4/clinic_timings/test,test
+nau baje se pehle khul jata hai kya,clinic_timings,Roman Urdu or mixed,v4/clinic_timings/test,test
+sunday timings bata dein,clinic_timings,Roman Urdu or mixed,v4/clinic_timings/test,test
+what are sunday hours,clinic_timings,English,v4/clinic_timings/test,test
+raat kitne baje tak khula hai,clinic_timings,Roman Urdu or mixed,v4/clinic_timings/test,test
+till what hour do patients come,clinic_timings,English,v4/clinic_timings/test,test
+jumay ko dopeher band hota hai,clinic_timings,Roman Urdu or mixed,v4/clinic_timings/test,test
+friday afternoon closed or open,clinic_timings,English,v4/clinic_timings/test,test
+subah ki shift kab shuru hoti hai,clinic_timings,Roman Urdu or mixed,v4/clinic_timings/test,test
+when does morning shift start,clinic_timings,English,v4/clinic_timings/test,test
+shaam ko kab band karte hain,clinic_timings,Roman Urdu or mixed,v4/clinic_timings/test,test
+evening closing time please,clinic_timings,English,v4/clinic_timings/test,test
+chuttiyon mein timings badal jate hain,clinic_timings,Roman Urdu or mixed,v4/clinic_timings/test,test
+do timings change on holidays,clinic_timings,English,v4/clinic_timings/test,test
+aakhri appointment kitne baje ki hoti hai,clinic_timings,Roman Urdu or mixed,v4/clinic_timings/test,test
+last appointment time please,clinic_timings,English,v4/clinic_timings/test,test
+abhi band to nahi ho gaya,clinic_timings,Roman Urdu or mixed,v4/clinic_timings/test,test
+is the clinic still open now,clinic_timings,English,v4/clinic_timings/test,test
+charges for a child visit,consultation_fees,English,v4/consultation_fees/test,test
+bachay ki fees kitni hogi,consultation_fees,English,v4/consultation_fees/test,test
+what does the eye doctor charge,consultation_fees,English,v4/consultation_fees/test,test
+nazar ke doctor ki fees kitni hoti hai,consultation_fees,Roman Urdu or mixed,v4/consultation_fees/test,test
+family ke teen appointments ki fees,consultation_fees,English,v4/consultation_fees/test,test
+total for three family appointments,consultation_fees,English,v4/consultation_fees/test,test
+general doctor ki fees batao,consultation_fees,English,v4/consultation_fees/test,test
+general physician fee please,consultation_fees,English,v4/consultation_fees/test,test
+follow up visit ki fees bhi lagti hai,consultation_fees,Roman Urdu or mixed,v4/consultation_fees/test,test
+follow up par dobara fees lagti hai,consultation_fees,Roman Urdu or mixed,v4/consultation_fees/test,test
+senior doctor ke charges zyada hain kya,consultation_fees,Roman Urdu or mixed,v4/consultation_fees/test,test
+senior doctor fee higher hai,consultation_fees,Roman Urdu or mixed,v4/consultation_fees/test,test
+dental cleaning ke kitne paise,consultation_fees,English,v4/consultation_fees/test,test
+cost of dental cleaning please,consultation_fees,English,v4/consultation_fees/test,test
+pehli visit ki fees kitni hai,consultation_fees,Roman Urdu or mixed,v4/consultation_fees/test,test
+first visit charges please,consultation_fees,English,v4/consultation_fees/test,test
+discount milta hai buzurgon ko,consultation_fees,Roman Urdu or mixed,v4/consultation_fees/test,test
+any discount for senior citizens,consultation_fees,English,v4/consultation_fees/test,test
+fees cash deni hai ya card chalega,consultation_fees,Roman Urdu or mixed,v4/consultation_fees/test,test
+card se payment ho jayegi fees ki,consultation_fees,English,v4/consultation_fees/test,test
+do you offer vaccinations,service_information,English,v4/service_information/test,test
+teekay lagane ki sahulat hai,service_information,Roman Urdu or mixed,v4/service_information/test,test
+blood test lab hai andar,service_information,Roman Urdu or mixed,v4/service_information/test,test
+is there a lab inside,service_information,English,v4/service_information/test,test
+ultrasound hota hai yahan,service_information,Roman Urdu or mixed,v4/service_information/test,test
+ultrasound facility available hai,service_information,Roman Urdu or mixed,v4/service_information/test,test
+do you provide home nursing,service_information,English,v4/service_information/test,test
+ghar par nurse bhej sakte hain,service_information,Roman Urdu or mixed,v4/service_information/test,test
+pharmacy hai clinic ke andar,service_information,Roman Urdu or mixed,v4/service_information/test,test
+is there a pharmacy inside,service_information,English,v4/service_information/test,test
+x ray ki machine hai kya,service_information,Roman Urdu or mixed,v4/service_information/test,test
+do you have x ray machine,service_information,English,v4/service_information/test,test
+what health checks do you do,service_information,English,v4/service_information/test,test
+kaun se health check hote hain,service_information,Roman Urdu or mixed,v4/service_information/test,test
+emergency mein kya sahulat hai,service_information,Roman Urdu or mixed,v4/service_information/test,test
+emergency facilities please,service_information,English,v4/service_information/test,test
+bachon ke test hote hain yahan,service_information,Roman Urdu or mixed,v4/service_information/test,test
+child lab tests available hain,service_information,Roman Urdu or mixed,v4/service_information/test,test
+dressing ki sahulat hai,service_information,Roman Urdu or mixed,v4/service_information/test,test
+do you do wound dressing,service_information,English,v4/service_information/test,test
+exact address please,location_information,English,v4/location_information/test,test
+mukammal pata bata dein,location_information,Roman Urdu or mixed,v4/location_information/test,test
+parking hai gaari ke liye,location_information,Roman Urdu or mixed,v4/location_information/test,test
+car parking available hai kya,location_information,Roman Urdu or mixed,v4/location_information/test,test
+which main road are you on,location_information,English,v4/location_information/test,test
+kis bari sarak par hai clinic,location_information,Roman Urdu or mixed,v4/location_information/test,test
+qareeb mashhoor jagah konsi hai,location_information,Roman Urdu or mixed,v4/location_information/test,test
+nearest landmark please,location_information,English,v4/location_information/test,test
+bus se kaise aaon,location_information,English,v4/location_information/test,test
+how to reach by bus,location_information,English,v4/location_information/test,test
+lift hai ya seerhiyan chadhni hongi,location_information,Roman Urdu or mixed,v4/location_information/test,test
+is there a lift in building,location_information,English,v4/location_information/test,test
+wheelchair ke liye rasta hai,location_information,Roman Urdu or mixed,v4/location_information/test,test
+wheelchair access hai kya,location_information,Roman Urdu or mixed,v4/location_information/test,test
+clinic kis mohallay mein hai,location_information,Roman Urdu or mixed,v4/location_information/test,test
+which neighbourhood is it in,location_information,English,v4/location_information/test,test
+bahar board laga hai kya,location_information,Roman Urdu or mixed,v4/location_information/test,test
+is there a signboard outside,location_information,English,v4/location_information/test,test
+mujhe rasta samjha dein,location_information,Roman Urdu or mixed,v4/location_information/test,test
+please guide me to the clinic,location_information,English,v4/location_information/test,test
+salam jee main aa gaya,greeting,English,v4/greeting/test,test
+hello medicare good morning,greeting,English,v4/greeting/test,test
+assalam o alaikum doctor sahab,greeting,English,v4/greeting/test,test
+hi there how is it going,greeting,English,v4/greeting/test,test
+jee salam sunain,greeting,English,v4/greeting/test,test
+good evening assalam o alaikum,greeting,English,v4/greeting/test,test
+hello hello jee,greeting,English,v4/greeting/test,test
+salam alaikum kya haal hai,greeting,Roman Urdu or mixed,v4/greeting/test,test
+subah bakhair medicare,greeting,English,v4/greeting/test,test
+aoa jee hazir hoon,greeting,English,v4/greeting/test,test
+hello awaz theek aa rahi hai,greeting,Roman Urdu or mixed,v4/greeting/test,test
+salam bhai jaan,greeting,English,v4/greeting/test,test
+jee salaam arz hai,greeting,Roman Urdu or mixed,v4/greeting/test,test
+hi good afternoon jee,greeting,English,v4/greeting/test,test
+salam main bol raha tha,greeting,English,v4/greeting/test,test
+hello can anyone hear me,greeting,English,v4/greeting/test,test
+assalam o alaikum sun rahe hain,greeting,Roman Urdu or mixed,v4/greeting/test,test
+jee hello salam,greeting,English,v4/greeting/test,test
+good morning assalam o alaikum,greeting,English,v4/greeting/test,test
+salam alaikum jee farmaiye,greeting,English,v4/greeting/test,test
+banday se baat karwao jee,human_assistance,English,v4/human_assistance/test,test
+get me a human operator,human_assistance,English,v4/human_assistance/test,test
+staff wali baji ko phone dein,human_assistance,Roman Urdu or mixed,v4/human_assistance/test,test
+connect to front desk please,human_assistance,English,v4/human_assistance/test,test
+machine nahi insan chahiye,human_assistance,Roman Urdu or mixed,v4/human_assistance/test,test
+I insist on a real person,human_assistance,English,v4/human_assistance/test,test
+manager ko bulayein please,human_assistance,English,v4/human_assistance/test,test
+call the manager please,human_assistance,English,v4/human_assistance/test,test
+reception se baat karni hai,human_assistance,Roman Urdu or mixed,v4/human_assistance/test,test
+transfer to reception desk,human_assistance,English,v4/human_assistance/test,test
+kisi zimmedar banday se baat ho,human_assistance,English,v4/human_assistance/test,test
+someone responsible please,human_assistance,English,v4/human_assistance/test,test
+doctor ko message de dein mera,human_assistance,Roman Urdu or mixed,v4/human_assistance/test,test
+pass my message to the doctor,human_assistance,English,v4/human_assistance/test,test
+staff mujhe wapas call karein,human_assistance,Roman Urdu or mixed,v4/human_assistance/test,test
+ask staff to call me back,human_assistance,English,v4/human_assistance/test,test
+operator mila dein jee,human_assistance,Roman Urdu or mixed,v4/human_assistance/test,test
+operator please connect me,human_assistance,English,v4/human_assistance/test,test
+insani madad chahiye mujhe,human_assistance,Roman Urdu or mixed,v4/human_assistance/test,test
+human help please not robot,human_assistance,English,v4/human_assistance/test,test
+abu behosh ho gaye hain jaldi,emergency,Roman Urdu or mixed,v4/emergency/test,test
+my husband collapsed just now,emergency,English,v4/emergency/test,test
+bachay ko saans nahi aa raha,emergency,Roman Urdu or mixed,v4/emergency/test,test
+baby is struggling to breathe,emergency,English,v4/emergency/test,test
+seene mein dard aur paseena aa raha hai,emergency,Roman Urdu or mixed,v4/emergency/test,test
+chest pain with sweating,emergency,English,v4/emergency/test,test
+khoon beh raha hai band nahi ho raha,emergency,Roman Urdu or mixed,v4/emergency/test,test
+bleeding will not stop,emergency,English,v4/emergency/test,test
+ammi ko doray par rahe hain,emergency,Roman Urdu or mixed,v4/emergency/test,test
+she is having seizures now,emergency,English,v4/emergency/test,test
+zehar kha liya hai bachay ne,emergency,Roman Urdu or mixed,v4/emergency/test,test
+child drank poison help,emergency,English,v4/emergency/test,test
+dil ki dharkan bohat tez hai,emergency,Roman Urdu or mixed,v4/emergency/test,test
+heart racing and feeling faint,emergency,English,v4/emergency/test,test
+gir kar sar par chot lagi hai,emergency,Roman Urdu or mixed,v4/emergency/test,test
+head injury after a fall,emergency,English,v4/emergency/test,test
+saans phool raha hai bohat,emergency,Roman Urdu or mixed,v4/emergency/test,test
+severe breathlessness right now,emergency,English,v4/emergency/test,test
+mareez hosh mein nahi hai,emergency,Roman Urdu or mixed,v4/emergency/test,test
+patient is not conscious,emergency,English,v4/emergency/test,test
+barish hogi aaj kya,other,Roman Urdu or mixed,v4/other/test,test
+will it rain today,other,English,v4/other/test,test
+match kab shuru hoga,other,Roman Urdu or mixed,v4/other/test,test
+when does the match start,other,English,v4/other/test,test
+koi achi film batao,other,English,v4/other/test,test
+suggest a good movie,other,English,v4/other/test,test
+chai banani hai kaise,other,Roman Urdu or mixed,v4/other/test,test
+how to make tea,other,English,v4/other/test,test
+mobile ki battery jaldi khatam hoti hai,other,Roman Urdu or mixed,v4/other/test,test
+phone battery drains fast,other,English,v4/other/test,test
+nayi gaari konsi loon,other,English,v4/other/test,test
+which car should I buy,other,English,v4/other/test,test
+khana kahan se order karoon,other,Roman Urdu or mixed,v4/other/test,test
+where to order food from,other,English,v4/other/test,test
+parhai mein dil nahi lagta,other,Roman Urdu or mixed,v4/other/test,test
+I cannot focus on studies,other,English,v4/other/test,test
+neend nahi aati raat ko,other,Roman Urdu or mixed,v4/other/test,test
+I cannot sleep at night,other,English,v4/other/test,test
+dost se narazgi kaise khatam karoon,other,English,v4/other/test,test
+how to end a fight with friend,other,English,v4/other/test,test

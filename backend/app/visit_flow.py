@@ -25,10 +25,14 @@ COUNTS = {
     "eight": 8,
     "nine": 9,
     "ten": 10,
+    "do": 2,
+    "teen": 3,
+    "char": 4,
+    "paanch": 5,
     "دو": 2,
     "تین": 3,
 }
-PEOPLE = r"appointments?|visits?|slots?|kids?|children|sons?|daughters?|patients?|people|members?|siblings?|بچوں|بچے|اپائنٹمنٹ"
+PEOPLE = r"appointments?|visits?|slots?|kids?|children|sons?|daughters?|patients?|people|members?|siblings?|bachon|bachay|bacha|beton|betiyon|بچوں|بچے|اپائنٹمنٹ"
 MORE = re.compile(
     r"\b(?:another (?:one|appointment|visit|booking)|one more(?: (?:appointment|visit|booking)|(?= for | please\b|$))|next (?:child|patient|appointment)|also (?:book|schedule)|book (?:an? |one )?(?:appointment )?for (?:my|someone else)|ایک اور)\b"
 )
@@ -166,9 +170,13 @@ def after_booking(db, call, appointment):
     batch["previous_phone"] = s["phone"]
     batch["last_reference"] = ref
     batch["last_patient"] = s["name"]
+    fee = s.get("doctor_fee")
+    doctor = s.get("doctor_name")
     s.clear()
     call["intent"] = "booking_completed"
     result = f"Booked. Your appointment reference is {ref}."
+    if doctor and fee:
+        result += f" The consultation fee with Dr {doctor} is {fee:,} rupees, payable at the clinic. Please arrive a few minutes early."
     if batch.get("remaining", 1) > 1:
         batch["remaining"] -= 1
         return result + " " + first_step(db, call)
