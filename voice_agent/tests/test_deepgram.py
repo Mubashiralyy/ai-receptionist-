@@ -135,7 +135,9 @@ def test_dispatch_uses_deepgram_and_cleans_up(monkeypatch):
             "container": "none",
         }
         tool = spec["agent"]["think"]["functions"][0]
-        assert tool["defer_until_eot"] and not tool["parameters"]["properties"]
+        assert tool["defer_until_eot"] and set(tool["parameters"]["properties"]) == {
+            "route"
+        }
         cleanup = []
         caller = SimpleNamespace(kind=worker.rtc.ParticipantKind.PARTICIPANT_KIND_SIP)
         ctx = SimpleNamespace(
@@ -197,5 +199,23 @@ def test_provider_failure_uses_only_offline_notice(monkeypatch):
         assert "private" not in audio.play.await_args.args[0]
         audio.status.assert_called_once_with("connecting_deepgram", error)
         ctx.api.room.delete_room.assert_awaited_once()
+
+    asyncio.run(scenario())
+
+
+def test_urdu_confirmation_also_requires_committed_turn():
+    async def scenario():
+        assert settings("Hello")["agent"]["listen"]["provider"]["language"] == "multi"
+        clinic = SimpleNamespace(
+            state={"awaiting_confirmation": True},
+            submit=AsyncMock(return_value="Confirmed."),
+        )
+        agent = Dialogue(clinic, "Please confirm.")
+        send = AsyncMock()
+        await agent.handle(transcript("جی ہاں۔"), send)
+        clinic.submit.assert_not_awaited()
+        await agent.handle({"type": "UserStartedSpeaking"}, send)
+        await agent.handle(request("interrupted"), send)
+        clinic.submit.assert_not_awaited()
 
     asyncio.run(scenario())

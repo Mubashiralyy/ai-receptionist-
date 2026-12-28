@@ -1,0 +1,529 @@
+{
+  "sha256": "8bd55731728d1017ca021158f2caf397b9f9c657376a7b83258c1413830813f1",
+  "splits": {
+    "train": 11055,
+    "validation": 215,
+    "test": 196,
+    "historical_test": 140
+  },
+  "size": 11606,
+  "training_languages": {
+    "English": 7481,
+    "Roman Urdu or mixed": 2281,
+    "Urdu": 878,
+    "Unmarked (v1)": 415
+  },
+  "models": {
+    "TF-IDF v2": {
+      "train_rows": 1255,
+      "validation": {
+        "accuracy": 0.7906976744186046,
+        "macro_f1": 0.7842638526540576,
+        "emergency_recall": 0.8666666666666667,
+        "n": 215,
+        "batch_ms": 459.63
+      },
+      "test": {
+        "accuracy": 0.8469387755102041,
+        "macro_f1": 0.847328145266487,
+        "emergency_recall": 1.0,
+        "n": 196,
+        "batch_ms": 299.61
+      }
+    },
+    "Expanded TF-IDF": {
+      "train_rows": 11055,
+      "fit_seconds": 54.28,
+      "validation": {
+        "accuracy": 0.786046511627907,
+        "macro_f1": 0.7789171633661568,
+        "emergency_recall": 0.8666666666666667,
+        "n": 215,
+        "batch_ms": 266.93
+      },
+      "test": {
+        "accuracy": 0.8469387755102041,
+        "macro_f1": 0.8499142723484125,
+        "emergency_recall": 1.0,
+        "n": 196,
+        "batch_ms": 365.89
+      }
+    },
+    "Multilingual DistilBERT + logistic regression": {
+      "train_rows": 11055,
+      "fit_seconds": 1097.48,
+      "validation": {
+        "accuracy": 0.6744186046511628,
+        "macro_f1": 0.6725191748835118,
+        "emergency_recall": 0.8666666666666667,
+        "n": 215,
+        "batch_ms": 171.33
+      },
+      "test": {
+        "accuracy": 0.6836734693877551,
+        "macro_f1": 0.6814540520984188,
+        "emergency_recall": 0.9285714285714286,
+        "n": 196,
+        "batch_ms": 96.41
+      }
+    }
+  },
+  "augmentation": 9800,
+  "seed": 4703,
+  "features": {
+    "book_appointment": [
+      "book",
+      "me in",
+      "in",
+      "doctor today",
+      "for",
+      "see"
+    ],
+    "cancel_appointment": [
+      "cancel",
+      "my",
+      "off",
+      "remove",
+      "hata",
+      "\u0645\u0646\u0633\u0648\u062e"
+    ],
+    "clinic_timings": [
+      "open",
+      "what time",
+      "hours",
+      "band",
+      "when",
+      "the clinic"
+    ],
+    "consultation_fees": [
+      "fee",
+      "price",
+      "fees",
+      "cost",
+      "for",
+      "pay"
+    ],
+    "doctor_availability": [
+      "see me",
+      "is the",
+      "any",
+      "when",
+      "her",
+      "in today"
+    ],
+    "doctor_information": [
+      "dr",
+      "who",
+      "doctors",
+      "is he",
+      "who is",
+      "he"
+    ],
+    "emergency": [
+      "he",
+      "emergency",
+      "chest",
+      "and",
+      "bleeding",
+      "saans"
+    ],
+    "greeting": [
+      "hi",
+      "you there",
+      "hello",
+      "good",
+      "hey",
+      "is this"
+    ],
+    "human_assistance": [
+      "se",
+      "to",
+      "call",
+      "se baat",
+      "staff",
+      "talk to"
+    ],
+    "location_information": [
+      "where",
+      "bus",
+      "directions",
+      "house number",
+      "get there",
+      "rasta"
+    ],
+    "other": [
+      "yes",
+      "no",
+      "need taxi",
+      "shukriya",
+      "maybe",
+      "thank"
+    ],
+    "reschedule_appointment": [
+      "move",
+      "rebook",
+      "my",
+      "instead",
+      "time",
+      "we"
+    ],
+    "service_information": [
+      "lab",
+      "do you",
+      "can get",
+      "test",
+      "do",
+      "ray"
+    ],
+    "specialty_information": [
+      "section",
+      "unit",
+      "do you",
+      "department",
+      "specialty",
+      "you have"
+    ]
+  },
+  "confusion": [
+    [
+      13,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      3,
+      9,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      13,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      10,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      2,
+      0,
+      0,
+      0,
+      12,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      0,
+      13,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      14,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      13,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      12,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      13,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      10,
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      10,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      13,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      11
+    ]
+  ],
+  "labels": [
+    "book_appointment",
+    "cancel_appointment",
+    "clinic_timings",
+    "consultation_fees",
+    "doctor_availability",
+    "doctor_information",
+    "emergency",
+    "greeting",
+    "human_assistance",
+    "location_information",
+    "other",
+    "reschedule_appointment",
+    "service_information",
+    "specialty_information"
+  ],
+  "report": {
+    "book_appointment": {
+      "precision": 0.5652173913043478,
+      "recall": 0.9285714285714286,
+      "f1-score": 0.7027027027027027,
+      "support": 14.0
+    },
+    "cancel_appointment": {
+      "precision": 1.0,
+      "recall": 0.6428571428571429,
+      "f1-score": 0.782608695652174,
+      "support": 14.0
+    },
+    "clinic_timings": {
+      "precision": 1.0,
+      "recall": 0.9285714285714286,
+      "f1-score": 0.9629629629629629,
+      "support": 14.0
+    },
+    "consultation_fees": {
+      "precision": 0.7692307692307693,
+      "recall": 0.7142857142857143,
+      "f1-score": 0.7407407407407407,
+      "support": 14.0
+    },
+    "doctor_availability": {
+      "precision": 0.6666666666666666,
+      "recall": 0.8571428571428571,
+      "f1-score": 0.75,
+      "support": 14.0
+    },
+    "doctor_information": {
+      "precision": 0.8666666666666667,
+      "recall": 0.9285714285714286,
+      "f1-score": 0.896551724137931,
+      "support": 14.0
+    },
+    "emergency": {
+      "precision": 0.9333333333333333,
+      "recall": 1.0,
+      "f1-score": 0.9655172413793104,
+      "support": 14.0
+    },
+    "greeting": {
+      "precision": 1.0,
+      "recall": 0.9285714285714286,
+      "f1-score": 0.9629629629629629,
+      "support": 14.0
+    },
+    "human_assistance": {
+      "precision": 0.9230769230769231,
+      "recall": 0.8571428571428571,
+      "f1-score": 0.8888888888888888,
+      "support": 14.0
+    },
+    "location_information": {
+      "precision": 0.9285714285714286,
+      "recall": 0.9285714285714286,
+      "f1-score": 0.9285714285714286,
+      "support": 14.0
+    },
+    "other": {
+      "precision": 0.9090909090909091,
+      "recall": 0.7142857142857143,
+      "f1-score": 0.8,
+      "support": 14.0
+    },
+    "reschedule_appointment": {
+      "precision": 0.7692307692307693,
+      "recall": 0.7142857142857143,
+      "f1-score": 0.7407407407407407,
+      "support": 14.0
+    },
+    "service_information": {
+      "precision": 0.8666666666666667,
+      "recall": 0.9285714285714286,
+      "f1-score": 0.896551724137931,
+      "support": 14.0
+    },
+    "specialty_information": {
+      "precision": 1.0,
+      "recall": 0.7857142857142857,
+      "f1-score": 0.88,
+      "support": 14.0
+    },
+    "accuracy": 0.8469387755102041,
+    "macro avg": {
+      "precision": 0.8712679659884629,
+      "recall": 0.846938775510204,
+      "f1-score": 0.8499142723484125,
+      "support": 196.0
+    },
+    "weighted avg": {
+      "precision": 0.8712679659884628,
+      "recall": 0.8469387755102041,
+      "f1-score": 0.8499142723484125,
+      "support": 196.0
+    }
+  },
+  "preferred": "TF-IDF v2"
+}

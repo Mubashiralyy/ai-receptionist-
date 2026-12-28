@@ -8,7 +8,7 @@ from sqlalchemy.exc import IntegrityError, OperationalError
 from ml.inference import metrics, predict
 from ml.laboratory import evaluation
 
-from . import auth, booking, calls, clinic, demand, records
+from . import auth, booking, calls, clinic, demand, records, reports
 from .auth import ADMIN, DB, STAFF
 from .database import audit, one, rows
 
@@ -16,7 +16,7 @@ app = FastAPI(title="MediCare Multispecialty Clinic", version="1.0")
 app.add_middleware(
     TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"]
 )
-for module in [auth, booking, records, calls, clinic, demand]:
+for module in [auth, booking, records, calls, clinic, demand, reports]:
     app.include_router(module.router)
 
 

@@ -23,6 +23,13 @@ Description = Annotated[str, Field(min_length=2, max_length=700)]
 
 def phone(value):
     digits = re.sub(r"[\s+().-]", "", value)
+    # International contacts must explicitly include the country code.
+    if value.strip().startswith("+") and not digits.startswith("92"):
+        if re.fullmatch(r"\+[1-9][0-9]{7,14}", re.sub(r"[\s().-]", "", value)) and (
+            not digits.startswith("1") or len(digits)==11
+        ):
+            return "+" + digits
+        raise ValueError("Check the country code and complete phone number.")
     if digits.startswith("0092"):
         digits = digits[2:]
     if re.fullmatch(r"03\d{9}", digits):
@@ -38,7 +45,8 @@ class Record(BaseModel):
 
 class Patient(Record):
     name: Name
-    dob: date
+    dob: date | None = None
+    reported_age: int | None = Field(None, ge=0, le=120)
     phone: str
     gender: str | None = Field(None, max_length=35)
     address: str | None = Field(None, max_length=220)
@@ -49,7 +57,7 @@ class Patient(Record):
     @field_validator("dob")
     @classmethod
     def valid_date(cls, v):
-        if not date(1900, 1, 1) <= v <= now().date():
+        if v is not None and not date(1900, 1, 1) <= v <= now().date():
             raise ValueError("Check date of birth.")
         return v
 
@@ -122,7 +130,7 @@ def records(table: str, u=USER, db=DB):
     if u["doctor_id"] and table == "patients":
         return rows(
             db,
-            "select id,name,dob,gender from patients where id in (select patient_id from appointments where doctor_id=:d)",
+            "select id,name,dob,reported_age,age_on,gender from patients where id in (select patient_id from appointments where doctor_id=:d)",
             d=u["doctor_id"],
         )
     return rows(db, f"select * from {table} order by id")
@@ -146,6 +154,7 @@ def save(table: str, data: dict, rid: int | None = None, u=STAFF, db=DB):
         and not public_number(item["answer"])
     ):
         raise HTTPException(422, "Enter a public phone number with + and country code.")
+    old = None
     if rid:
         old = one(db, f"select * from {table} where id=:id for update", id=rid)
         if not old:
@@ -183,6 +192,19 @@ def save(table: str, data: dict, rid: int | None = None, u=STAFF, db=DB):
                         raise HTTPException(
                             409, "Schedule conflicts with an upcoming visit."
                         )
+    if table == "patients":
+        age = item["reported_age"]
+        if (item["dob"] is None) == (age is None):
+            raise HTTPException(
+                422, "Provide the patient's age or existing birth date."
+            )
+        if old and old["dob"] is not None and item["dob"] is None:
+            raise HTTPException(422, "Keep the patient's recorded birth date.")
+        item["age_on"] = (
+            None
+            if age is None
+            else (old["age_on"] if old and age == old["reported_age"] else now().date())
+        )
     for k in ("schedule", "leave_days"):
         if k in item:
             item[k] = json.dumps(item[k])

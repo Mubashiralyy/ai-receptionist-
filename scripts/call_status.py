@@ -20,6 +20,7 @@ def audio_status():
             f"{status['completed']} complete | {status['interrupted']} interrupted | "
             f"{status['audio_ms']} ms queued | Peak {status.get('peak', 'unknown')} | "
             f"RTP packets sent {packets if packets is not None else 'unknown'}{error} | "
+            f"Local speech recoveries {status.get('local_recoveries', 0)} | "
             f"Longest feed gap {status.get('max_feed_gap_ms', '?')} ms | "
             f"Codec {status.get('audio_codec', 'unknown')} | "
             f"Transcript to first audio {status.get('reply_audio_ms', '?')} ms | "

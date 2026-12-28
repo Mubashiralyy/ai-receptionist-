@@ -52,9 +52,9 @@ def test_conversational_phone_and_tracking(client):
     assert "dialogue" not in slots
     assert say("Please repeat that")["reply"] == slots["reply"]
     assert say("Hey, are you still there?")["dialogue"]["resume"] == "slot"
-    assert "full name" in say("first")["reply"]
+    assert "patient's name" in say("first")["reply"]
     handoff = say("Can you hear me now?")
-    assert "full name" in handoff["reply"] and "dialogue" not in handoff
+    assert "patient's name" in handoff["reply"] and "dialogue" not in handoff
     assert say("I have chest pain")["outcome"] == "Emergency advice"
     call = next(
         item for item in client.get("/api/calls").json() if item["id"] == initial["id"]
@@ -106,7 +106,7 @@ def test_guest_connection_check_preserves_booking(client):
     assert "day" in say("Are you there?")
     assert "openings" in say("Monday morning")
     assert "fake text" not in say("Say that again")
-    assert "full name" in say("First")
+    assert "patient's name" in say("First")
 
 
 def test_greeting_does_not_replace_request():

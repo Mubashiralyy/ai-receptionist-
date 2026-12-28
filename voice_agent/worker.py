@@ -47,6 +47,10 @@ def local_voice():
 
 def prepare_audio(proc):
     if phone_config()[0] == "deepgram":
+        try:
+            proc.userdata["voice"] = local_voice()
+        except Exception:  # noqa: BLE001 - optional native voice must not prevent dispatch
+            proc.userdata["voice"] = None
         return
     proc.userdata["voice"] = local_voice()
     proc.userdata["vad"] = silero.VAD.load(
@@ -66,24 +70,44 @@ server = AgentServer(
 )
 
 
+def inbound_number(caller):
+    """Only use the remote SIP caller attribute, never the dialled clinic number."""
+    attrs = getattr(caller, "attributes", None) or {}
+    number = attrs.get("sip.phoneNumber", "").strip()
+    if not re.fullmatch(r"\+?[0-9]{8,15}", number):
+        return None
+    if number.lstrip("+") == attrs.get("sip.trunkPhoneNumber","").lstrip("+"):
+        return None
+    return number
+
+
 class Reception:
-    def __init__(self, client):
+    def __init__(self, client, caller=None):
+        self.caller = caller
         self.client = client
         self.state = {}
         self.previous_wording = None
+        self.previous_audio_ms = None
 
-    async def submit(self, text=None):
+    async def submit(self, text=None, *, route=None):
         path = "/api/calls"
         payload = None
         if text is not None:
             path += "/" + self.state["id"]
             payload = {"text": text, "turn": self.state["turn"]}
+            if number := inbound_number(self.caller):
+                payload["incoming_number"] = number
+            if route:
+                payload["route"] = route
+            if self.previous_audio_ms is not None:
+                payload["previous_audio_ms"] = self.previous_audio_ms
             if self.previous_wording:
                 payload["previous_wording"] = self.previous_wording
         response = await self.client.post(path, json=payload)
         response.raise_for_status()
         self.state = response.json()
         self.previous_wording = None
+        self.previous_audio_ms = None
         return self.state["reply"]
 
 
@@ -166,7 +190,7 @@ async def entry(ctx: JobContext):
         },
         timeout=12,
     )
-    bridge = Reception(client)
+    bridge = Reception(client, caller)
     audio = PhoneAudio(ctx.proc.userdata.get("voice"))
     if provider == "deepgram":
         task = asyncio.create_task(run_deepgram(ctx, caller, bridge, audio, key))

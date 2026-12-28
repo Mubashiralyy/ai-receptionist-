@@ -42,6 +42,11 @@ def clinic_topic(text):
         text,
     ):
         return "location_information"
+    if re.fullmatch(
+        r"(?:are |will )?(?:you(?: guys)?|the clinic|you all) (?:be )?(?:available|open|closed|working) (?:on )?sundays?(?: too| as well)?",
+        text,
+    ):
+        return "sunday_hours"
     if re.search(
         r"\b(?:opening hours|working hours|clinic hours|your hours|the hours|clinic timings|timings|what time do you (?:open|close)|when do you (?:open|close)|are you open|is the clinic open)\b",
         text,
@@ -49,7 +54,7 @@ def clinic_topic(text):
         return "sunday_hours" if "sunday" in text else "clinic_timings"
     if re.search(
         r"\b(?:about|describe|introduce|information (?:on|regarding)|what is|what's|what kind of clinic is) "
-        r"(?:(?:your|the|this|our) )?(?:medicare )?(?:multi ?specialty )?(?:clinic|hospital|medicare)(?: please| in general| a bit| first)?$",
+        r"(?:(?:your|you|the|this|our) )?(?:medicare )?(?:multi ?specialty )?(?:clinic|hospital|medicare)(?: please| in general| a bit| first)?$",
         text,
     ) or re.fullmatch(
         r"(?:general )?(?:clinic information|about the clinic|clinic details)", text

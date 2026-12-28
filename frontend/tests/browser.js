@@ -4,7 +4,16 @@ import assert from "node:assert/strict";
 const [user, password] = readFileSync("../.local/browser.txt", "utf8")
   .trim()
   .split(" ");
-const browser = await chromium.launch({ channel: "msedge", headless: true });
+const browser = await chromium.launch({
+  channel: "msedge",
+  headless: true,
+  args: [
+    "--disable-gpu",
+    "--disable-background-networking",
+    "--disable-extensions",
+    "--disable-component-update",
+  ],
+});
 const page = await browser.newPage({ viewport: { width: 1440, height: 970 } });
 const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
@@ -18,9 +27,9 @@ const base = "http://127.0.0.1:5180";
 const button = (name) => page.getByRole("button", { name, exact: true });
 const title = (t) =>
   page.getByRole("heading", { name: t, exact: true }).waitFor();
-mkdirSync("../docs/screenshots", { recursive: true });
+mkdirSync("../.local/qa-screenshots", { recursive: true });
 const shot = (name) =>
-  page.screenshot({ path: "../docs/screenshots/" + name + ".png" });
+  page.screenshot({ path: "../.local/qa-screenshots/" + name + ".png" });
 try {
   await page.goto(base);
   await page.getByRole("heading", { name: /Your health/ }).waitFor();
@@ -97,6 +106,10 @@ try {
   assert.equal(new URL(page.url()).pathname, "/dashboard");
   await cleanCopy();
   await page.waitForSelector(".recharts-surface");
+  await page.getByRole("heading", { name: "Call performance" }).waitFor();
+  const downloaded = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download CSV" }).click();
+  assert.match((await downloaded).suggestedFilename(), /^clinic-calls-/);
   await page.evaluate(() => document.fonts.ready);
   for (const [name, width, height] of [
     ["dashboard", 1440, 970],
@@ -148,7 +161,7 @@ try {
   await page
     .getByLabel("Mobile number")
     .fill("0300" + Math.floor(1000000 + Math.random() * 8900000));
-  await page.getByLabel("Date of birth").fill("1997-01-01");
+  await page.getByLabel("Age in years").fill("29");
   await button("Save patient").click();
   await page.getByText("Patient saved").waitFor();
   await go("Doctors");
@@ -180,34 +193,33 @@ try {
     .waitFor();
   await button("Close").click();
   await go("ML laboratory");
-  await title("How much did more data help?");
+  await title("Test a request");
+  assert.equal(await page.locator(".matrix").count(), 0);
+  assert.equal(await page.getByText("Training experiments").count(), 0);
   await button("Appointment demand").click();
   await title("Daily volume");
-  await title("Model comparison");
+  await title("By department");
+  assert.equal(await page.getByText("Model comparison").count(), 0);
   const demand = await page.evaluate(() =>
     fetch("/api/lab/demand").then((res) => res.json()),
   );
   assert.equal(demand.days.length, 7);
-  await page.getByText(demand.report.selected + " test results").waitFor();
+  await page
+    .getByText(demand.report.selected + " trained on", { exact: false })
+    .waitFor();
+  await shot("weekly-demand");
   assert.equal(await page.locator(".day-row").count(), 7);
   await page.locator(".day-row").first().click();
   await button("All week").click();
   for (const width of [390, 320]) {
     await page.setViewportSize({ width, height: 844 });
-    // Recharts measures the plot asynchronously after viewport changes.
-    await page.waitForFunction(() => {
-      const chart = document.querySelector(".forecast-chart .recharts-surface");
-      return (
-        chart &&
-        chart.clientWidth > 0 &&
-        chart.clientWidth <= innerWidth &&
-        document.documentElement.scrollWidth <= innerWidth + 2
-      );
-    });
+    await page.waitForFunction(
+      () => document.documentElement.scrollWidth <= innerWidth + 2,
+    );
   }
   await page.setViewportSize({ width: 1440, height: 970 });
   await button("Intent classification").click();
-  await title("How much did more data help?");
+  await title("Test a request");
   const report = await page.evaluate(() =>
     fetch("/api/lab").then((r) => r.json()),
   );
@@ -230,36 +242,23 @@ try {
   await dataset.getByLabel("Search examples").fill("does-not-exist-12345");
   await dataset.getByText("No matching records").waitFor();
   await button("Close").click();
-  for (const key of ["v1", "v2"]) {
-    const score = report.comparison[key].fresh;
-    await page
-      .getByText(
-        score.correct +
-          " / " +
-          score.n +
-          " · " +
-          (score.accuracy * 100).toFixed(1) +
-          "%",
-        { exact: true },
-      )
-      .first()
-      .waitFor();
-  }
   await page.getByLabel("Caller request").fill("Book an appointment");
   await button("Predict").click();
   await page.locator(".summary").waitFor();
   await page.locator(".toast").waitFor({ state: "hidden" });
   await shot("lab");
-  await page
-    .getByRole("heading", { name: "How much did more data help?" })
-    .locator("..")
-    .screenshot({ path: "../docs/screenshots/model-comparison.png" });
-  const latest = page.locator("tbody tr").first();
+  await button("Prediction history").click();
+  const latest = page
+    .locator("table")
+    .filter({ hasText: "Human correction" })
+    .locator("tbody tr")
+    .first();
   await latest.getByLabel("Correct intent").selectOption("book_appointment");
   await latest.getByRole("button", { name: "Approve" }).click();
   await latest
     .getByText("Reviewed · book appointment", { exact: true })
     .waitFor();
+  await button("Close").click();
   for (const name of ["Knowledge base", "Staff accounts", "Activity log"])
     await go(name);
   await go("Knowledge base");
@@ -301,7 +300,7 @@ try {
   console.log("Staff workflows passed");
 } catch (e) {
   await page.screenshot({ path: "../.local/browser-error.png" });
-  console.log(errors);
+  console.log("Failed browser check", e.name, errors);
   throw e;
 } finally {
   await browser.close();

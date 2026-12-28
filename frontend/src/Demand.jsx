@@ -1,15 +1,5 @@
 import { useState } from "react";
 import { BarChart3, Download, RefreshCw } from "lucide-react";
-import {
-  LineChart,
-  Line,
-  ResponsiveContainer,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-} from "recharts";
 import { Load, useData } from "./ui";
 
 const dateLabel = (iso, withDay = false) =>
@@ -74,9 +64,9 @@ function Forecast({
             peak.forecast + " appointments",
           ],
           [
-            "Mean absolute error",
+            "Average daily error",
             r.test.mae.toFixed(2),
-            "Bookings per day · test",
+            "Bookings on test days",
           ],
         ].map(([title, value, detail]) => (
           <div key={title} className="panel metric">
@@ -88,13 +78,6 @@ function Forecast({
           </div>
         ))}
       </div>
-      <p className="notice">
-        Training used {amount(r.split_rows.train)} of {amount(r.rows)} synthetic
-        bookings. The remaining records were reserved for validation and
-        testing. Forecasts count non-cancelled appointments, including no-shows.
-        Scheduled counts come from the clinic calendar. Unmet requests are
-        excluded.
-      </p>
       {unmodeled.length > 0 && (
         <p className="notice">Forecasts exclude {unmodeled.join(", ")}.</p>
       )}
@@ -147,123 +130,15 @@ function Forecast({
           ))}
         </article>
       </div>
-      <article className="panel pad">
-        <h2>Actual vs predicted bookings</h2>
-        <p>
-          Held-out synthetic records · {r.splits.test.from} to{" "}
-          {r.splits.test.to}
-        </p>
-        <div className="forecast-chart">
-          <ResponsiveContainer width="100%" height="100%">
-            <LineChart
-              data={r.history}
-              margin={{ right: 12, left: -20, top: 12 }}
-            >
-              <CartesianGrid
-                vertical={false}
-                stroke="#dce6ed"
-                strokeDasharray="4 4"
-              />
-              <XAxis
-                dataKey="date"
-                minTickGap={22}
-                tickFormatter={(d) => dateLabel(d)}
-                tickLine={false}
-                fontSize={11}
-              />
-              <YAxis tickLine={false} axisLine={false} fontSize={11} />
-              <Tooltip labelFormatter={(d) => dateLabel(d, true)} />
-              <Legend />
-              <Line
-                name="Actual"
-                dataKey="actual"
-                stroke="#147865"
-                dot={false}
-                strokeWidth={2}
-                isAnimationActive={false}
-              />
-              <Line
-                name="Predicted"
-                dataKey="predicted"
-                stroke="#475cc3"
-                dot={false}
-                strokeWidth={2}
-                strokeDasharray="5 3"
-                isAnimationActive={false}
-              />
-            </LineChart>
-          </ResponsiveContainer>
-        </div>
-      </article>
-      <div className="forecast-grid">
-        <article className="panel pad">
-          <h2>Model comparison</h2>
-          <p>
-            Selected by lowest validation MAE, then evaluated on the final{" "}
-            {r.splits.test.days} days.
-          </p>
-          <div className="tableWrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Validation</th>
-                  <th>MAE</th>
-                  <th>RMSE</th>
-                  <th>R²</th>
-                </tr>
-              </thead>
-              <tbody>
-                {Object.entries(r.validation).map(([name, m]) => (
-                  <tr key={name}>
-                    <td>
-                      {name}
-                      {name === r.selected ? " ✓" : ""}
-                    </td>
-                    <td>{m.mae.toFixed(2)}</td>
-                    <td>{m.rmse.toFixed(2)}</td>
-                    <td>{m.r2.toFixed(3)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p>
-            <b>{r.selected} test results</b>
-          </p>
-          <p>
-            MAE {r.test.mae.toFixed(2)} · RMSE {r.test.rmse.toFixed(2)} · R²{" "}
-            {r.test.r2.toFixed(3)}
-          </p>
-          <small>
-            {r.version} · {r.test.department_mae.toFixed(2)} average absolute
-            error per department per day
-          </small>
-        </article>
-        <article className="panel pad">
-          <div className="forecast-intro">
-            <h2>Booking history</h2>
-            <a className="secondary" href="/api/lab/demand/dataset" download>
-              <Download size={15} /> CSV
-            </a>
-          </div>
-          <p>Synthetic appointments · split by visit date</p>
-          {Object.entries(r.splits).map(([key, s]) => (
-            <div key={key} className="split-line">
-              <b>{key}</b>
-              <span>{amount(r.split_rows[key])} records</span>
-              <small>
-                {s.from} – {s.to} · {s.days} days
-              </small>
-            </div>
-          ))}
-          <p>Busiest start times in training</p>
-          <small>
-            {r.peak_times
-              .slice(0, 3)
-              .map(([hour, n]) => hour + " (" + amount(n) + ")")
-              .join(" · ")}
-          </small>
-        </article>
+
+      <div className="forecast-intro">
+        <small>
+          {r.selected} trained on {amount(r.split_rows.train)} synthetic
+          bookings. Scheduled visits come from the clinic calendar.
+        </small>
+        <a className="secondary" href="/api/lab/demand/dataset" download>
+          <Download size={15} /> Dataset CSV
+        </a>
       </div>
     </div>
   );

@@ -137,3 +137,30 @@ def test_jitter_buffer_and_drain():
             await asyncio.gather(task, return_exceptions=True)
 
     asyncio.run(scenario())
+
+
+def test_good_audio_recovers_after_one_stall_and_reports_delay():
+    from time import perf_counter
+
+    async def scenario():
+        out = SimpleNamespace(
+            audio=SimpleNamespace(metrics={"playout_stalls": 1}),
+            feed=Mock(),
+            finish=Mock(),
+        )
+        bridge = SimpleNamespace()
+        stream = TelephoneStream(out, bridge)
+        for _ in range(3):
+            stream.transcript_at = perf_counter() - 0.2
+            stream.receive(encode_caller(tone()) * 40)
+            stream.finish()
+            assert bridge.previous_audio_ms >= 190
+        stream.receive(encode_caller(tone()))
+        assert stream.wait_ms < MAX_WAIT_MS
+        stream.finish()
+        out.audio.metrics["playout_stalls"] += 1
+        stream.receive(encode_caller(tone()))
+        assert stream.wait_ms == 320
+        stream.finish()
+
+    asyncio.run(scenario())

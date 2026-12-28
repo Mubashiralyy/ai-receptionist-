@@ -47,7 +47,7 @@ def test_switch_from_dates_to_information_and_back(client, phone):
         assert "Crescent Lane" in answer and "day and time" not in answer
     assert "9 am" in ask("When do you open?")
     assert "Dentistry" in ask("How about next Monday afternoon?")
-    assert "full name" in ask("First?")
+    assert "patient's name" in ask("First?")
     assert "Crescent Lane" in ask("Where is your clinic?")
     with Session() as db:
         state = one(db, "select state from calls where id=:id", id=data["id"])["state"]

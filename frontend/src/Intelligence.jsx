@@ -310,6 +310,7 @@ function Dataset({ close }) {
 }
 
 export function Lab() {
+  const [history, showHistory] = useState(false);
   const [dataset, browse] = useState(false);
   const [forecast, setForecast] = useState(false);
   const q = useData("lab"),
@@ -335,7 +336,7 @@ export function Lab() {
       sub={
         forecast
           ? "Appointment forecasts and scheduled visits"
-          : "Intent classification · Synthetic English and Roman Urdu requests."
+          : "Classify English and Roman Urdu requests using labeled synthetic data."
       }
       actions={
         !forecast && (
@@ -376,14 +377,18 @@ export function Lab() {
                         " correct",
                     ],
                     [
-                      "Macro F1",
-                      percent(m.report["macro avg"]["f1-score"]),
-                      m.labels.length + " intent labels",
+                      "Intent categories",
+                      m.labels.length,
+                      "Model " + m.version,
                     ],
                     [
-                      "Emergency recall",
+                      "Emergencies detected",
                       percent(m.emergency_recall),
-                      m.results.test.emergencies + " test examples",
+                      m.results.test.emergencies -
+                        m.results.test.missed +
+                        " of " +
+                        m.results.test.emergencies +
+                        " test cases",
                     ],
                   ].map(([k, v, detail]) => (
                     <div className="metric panel" key={k}>
@@ -397,7 +402,7 @@ export function Lab() {
                 </div>
                 <div className="dash">
                   <article className="panel pad">
-                    <h2>Test an utterance</h2>
+                    <h2>Test a request</h2>
                     <form onSubmit={test}>
                       <label>
                         Caller request
@@ -414,243 +419,133 @@ export function Lab() {
                         Predict
                       </Submit>
                     </form>
-                    {result && (
-                      <div className="summary">
-                        <h2>
-                          {label(result.intent)} · {percent(result.confidence)}
-                        </h2>
+                  </article>
+                  <article className="panel pad">
+                    <div className="forecast-intro">
+                      <h2>Prediction</h2>
+                      <button
+                        className="secondary"
+                        onClick={() => showHistory(true)}
+                      >
+                        Prediction history
+                      </button>
+                    </div>
+                    {result ? (
+                      <div className="summary" aria-live="polite">
+                        <h2>{label(result.intent)}</h2>
+                        <p>{percent(result.confidence)} confidence</p>
                         {result.low && (
                           <p className="notice">
                             Low confidence. Ask a clarifying question.
                           </p>
                         )}
-                        {result.alternatives.map((r) => (
-                          <p key={r.intent}>
-                            {label(r.intent)} · {percent(r.confidence)}
-                          </p>
-                        ))}
                       </div>
+                    ) : (
+                      <p>
+                        Enter a request and select Predict to see the likely
+                        intent and confidence.
+                      </p>
+                    )}
+                    {m.results.test.missed > 0 && (
+                      <p className="notice">
+                        <AlertTriangle size={16} /> The classifier missed{" "}
+                        {m.results.test.missed} of {m.results.test.emergencies}{" "}
+                        emergency test cases. Calls also use separate safety
+                        checks.
+                      </p>
                     )}
                   </article>
-                  <article className="panel pad">
-                    <h2>Model {m.version}</h2>
-                    <p>
-                      {m.splits.train.toLocaleString("en-US")} training ·{" "}
-                      {m.splits.validation} validation · {m.splits.test}{" "}
-                      {m.comparison ? "fresh test" : "test"}
-                      {m.splits.historical_test &&
-                        " · " + m.splits.historical_test + " original test"}
-                    </p>
-                    <p>
-                      Majority baseline · {percent(m.baseline.accuracy)}{" "}
-                      accuracy
-                    </p>
-                    <p>
-                      Weighted F1 ·{" "}
-                      {percent(m.report["weighted avg"]["f1-score"])}
-                    </p>
-                    <p>
-                      {m.low_confidence} test requests below{" "}
-                      {percent(m.threshold)} confidence.
-                    </p>
-                    <p className="notice">
-                      <AlertTriangle /> The model missed {m.results.test.missed}{" "}
-                      of {m.results.test.emergencies} emergencies in the current
-                      test
-                      {m.results.historical_test &&
-                        " and " +
-                          m.results.historical_test.missed +
-                          " of " +
-                          m.results.historical_test.emergencies +
-                          " in the original test"}
-                      . The receptionist checks separate safety rules first.
-                    </p>
-                  </article>
                 </div>
-                {m.comparison && (
-                  <article className="panel pad">
-                    <h2>How much did more data help?</h2>
+                {history && (
+                  <Modal
+                    title="Prediction history"
+                    close={() => showHistory(false)}
+                    wide
+                  >
                     <p>
-                      The original dataset contained{" "}
-                      {m.original_size.toLocaleString("en-US")} examples.
-                      Training grew from{" "}
-                      {m.original_train.toLocaleString("en-US")} to{" "}
-                      {m.splits.train.toLocaleString("en-US")} labeled requests.
-                      All models were evaluated on the same {m.splits.test}{" "}
-                      fresh, synthetic text examples.
+                      Reviews are kept separate from training and test scores.
                     </p>
-                    <div className="list">
-                      {[
-                        ["Original classifier", "v1"],
+                    <Table
+                      data={m.history}
+                      pageSize={5}
+                      columns={[
                         [
-                          "More data, original settings",
-                          "more_data_same_settings",
+                          "utterance",
+                          "Request",
+                          (r) => <div className="wrap">{r.utterance}</div>,
                         ],
-                        ["More data, tuned settings", "v2"],
-                      ].map(([name, key]) => {
-                        const score = m.comparison[key].fresh;
-                        return (
-                          <div key={key}>
-                            <span>{name}</span>
-                            <strong>
-                              {score.correct} / {score.n} ·{" "}
-                              {percent(score.accuracy)}
-                            </strong>
-                          </div>
-                        );
-                      })}
-                    </div>
-                    <p>
-                      New model by language · English{" "}
-                      {percent(m.comparison.v2.English.accuracy)} (n ={" "}
-                      {m.comparison.v2.English.n}){" · "}Roman Urdu or mixed{" "}
-                      {percent(m.comparison.v2["Roman Urdu or mixed"].accuracy)}{" "}
-                      (n = {m.comparison.v2["Roman Urdu or mixed"].n})
-                    </p>
-                    <p>
-                      On the separate original test of{" "}
-                      {m.splits.historical_test} requests, accuracy changed from{" "}
-                      {percent(m.comparison.v1.historical.accuracy)} to{" "}
-                      {percent(m.comparison.v2.historical.accuracy)}. These
-                      results measure written intent recognition only.
-                    </p>
-                  </article>
+                        [
+                          "intent",
+                          "Prediction",
+                          (r) => (
+                            <>
+                              {label(r.intent)}
+                              <small>{r.model}</small>
+                            </>
+                          ),
+                        ],
+                        ["confidence", "Score", (r) => percent(r.confidence)],
+                        [
+                          "$review",
+                          "Human correction",
+                          (r) =>
+                            r.reviewed ? (
+                              <Badge>
+                                {"Reviewed · " + label(r.correction)}
+                              </Badge>
+                            ) : (
+                              <div className="actions">
+                                <select
+                                  disabled={saving}
+                                  aria-label="Correct intent"
+                                  value={r.correction || ""}
+                                  onChange={(e) =>
+                                    save(
+                                      "lab/" +
+                                        r.id +
+                                        "?label=" +
+                                        e.target.value,
+                                      "PATCH",
+                                      null,
+                                      "Submitted for review",
+                                    )
+                                  }
+                                >
+                                  <option disabled value="">
+                                    Suggest label
+                                  </option>
+                                  {m.labels.map((l) => (
+                                    <option value={l} key={l}>
+                                      {label(l)}
+                                    </option>
+                                  ))}
+                                </select>
+                                {r.correction && admin && (
+                                  <button
+                                    disabled={saving}
+                                    className="textBtn"
+                                    onClick={() =>
+                                      save(
+                                        "lab/" +
+                                          r.id +
+                                          "?approve=true&label=" +
+                                          r.correction,
+                                        "PATCH",
+                                        null,
+                                        "Reviewed · training unchanged",
+                                      )
+                                    }
+                                  >
+                                    Approve
+                                  </button>
+                                )}
+                              </div>
+                            ),
+                        ],
+                      ]}
+                    />
+                  </Modal>
                 )}
-                <h2 className="sectionTitle">Prediction history</h2>
-                <p className="mb-3">
-                  Active model · {m.usage.predictions.toLocaleString("en-US")}{" "}
-                  staff predictions · {m.usage.reviewed.toLocaleString("en-US")}{" "}
-                  reviewed. Reviews stay separate from training and test scores.
-                  Showing the latest {m.history.length} across versions.
-                </p>
-                <Table
-                  data={m.history}
-                  pageSize={5}
-                  columns={[
-                    [
-                      "utterance",
-                      "Request",
-                      (r) => <div className="wrap">{r.utterance}</div>,
-                    ],
-                    [
-                      "intent",
-                      "Prediction",
-                      (r) => (
-                        <>
-                          {label(r.intent)}
-                          <small>{r.model}</small>
-                        </>
-                      ),
-                    ],
-                    ["confidence", "Score", (r) => percent(r.confidence)],
-                    [
-                      "$review",
-                      "Human correction",
-                      (r) =>
-                        r.reviewed ? (
-                          <Badge>{"Reviewed · " + label(r.correction)}</Badge>
-                        ) : (
-                          <div className="actions">
-                            <select
-                              disabled={saving}
-                              aria-label="Correct intent"
-                              value={r.correction || ""}
-                              onChange={(e) =>
-                                save(
-                                  "lab/" + r.id + "?label=" + e.target.value,
-                                  "PATCH",
-                                  null,
-                                  "Submitted for review",
-                                )
-                              }
-                            >
-                              <option disabled value="">
-                                Suggest label
-                              </option>
-                              {m.labels.map((l) => (
-                                <option value={l} key={l}>
-                                  {label(l)}
-                                </option>
-                              ))}
-                            </select>
-                            {r.correction && admin && (
-                              <button
-                                disabled={saving}
-                                className="textBtn"
-                                onClick={() =>
-                                  save(
-                                    "lab/" +
-                                      r.id +
-                                      "?approve=true&label=" +
-                                      r.correction,
-                                    "PATCH",
-                                    null,
-                                    "Reviewed · training unchanged",
-                                  )
-                                }
-                              >
-                                Approve
-                              </button>
-                            )}
-                          </div>
-                        ),
-                    ],
-                  ]}
-                />
-                <article className="panel pad mt-5">
-                  <h2>Confusion matrix</h2>
-                  <p>
-                    Rows show true labels. Numbered columns show predictions.
-                    Precision, recall and F1 are measured on the held-out test
-                    set.
-                  </p>
-                  <div className="scroll">
-                    <table className="matrix">
-                      <thead>
-                        <tr>
-                          <th>Class</th>
-                          <th>Dataset</th>
-                          <th>Precision</th>
-                          <th>Recall</th>
-                          <th>F1</th>
-                          {m.labels.map((l, i) => (
-                            <th key={l} title={l}>
-                              {i + 1}
-                            </th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {m.labels.map((l, i) => (
-                          <tr key={l}>
-                            <td>
-                              {i + 1}. {label(l)}
-                            </td>
-                            <td>{m.distribution[l]}</td>
-                            {["precision", "recall", "f1-score"].map((k) => (
-                              <td key={k}>{percent(m.report[l][k])}</td>
-                            ))}
-                            {m.confusion[i].map((v, j) => (
-                              <td
-                                key={j}
-                                title={label(l) + " → " + label(m.labels[j])}
-                                style={{
-                                  background:
-                                    "rgba(13,154,140," +
-                                    (v * 0.54) /
-                                      Math.max(m.report[l].support, 1) +
-                                    ")",
-                                }}
-                              >
-                                {v}
-                              </td>
-                            ))}
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </article>
               </>
             )}
           </Load>

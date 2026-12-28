@@ -142,10 +142,10 @@ def test_fee_interruption_and_provider_timeout_during_booking(voice, provider):
     assert (
         "1800" in fee["reply"] and "time" in fee["reply"] and fee["source"] == "Local"
     )
-    assert "full name" in voice("first")["reply"]
+    assert "patient's name" in voice("first")["reply"]
     voice("Rana Example")
     voice("03001238456")
-    recap = voice("5 January 1999")
+    recap = voice("twenty seven")
     assert "Please confirm" in recap["reply"]
     with Session() as db:
         assert not one(
@@ -153,7 +153,8 @@ def test_fee_interruption_and_provider_timeout_during_booking(voice, provider):
         )
     assert "confirm" in voice("maybe")["reply"]
     done = voice("yes")
-    assert done["done"] and done["outcome"] == "Booked" and done["source"] == "Local"
+    assert not done["done"] and "Booked." in done["reply"] and done["source"] == "Local"
+    assert voice("end call")["outcome"] == "Booked"
     with Session() as db:
         assert (
             one(

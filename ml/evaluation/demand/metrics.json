@@ -49,21 +49,43 @@
       "days": 84
     }
   },
-  "selected": "XGBoost",
+  "challenger": "XGBoost",
+  "challenger_test": {
+    "mae": 3.381315847237905,
+    "rmse": 4.523906672560319,
+    "r2": 0.9022184078516842,
+    "department_mae": 1.2569215389944257
+  },
+  "sensitivity": {
+    "Capacity": 0.7177220639623717,
+    "Season": 0.058112222281017936,
+    "Fixed holidays": 0.0,
+    "Recent demand": 0.0,
+    "Weekday": 0.182353945132836,
+    "Department": 0.04181176862377422
+  },
+  "selected": "XGBoost \u00b7 original calendar",
+  "uses_history": false,
   "validation": {
     "Linear regression": {
-      "mae": 4.127918033455603,
-      "rmse": 5.370452201220862,
-      "r2": 0.8726947893707226,
-      "department_mae": 1.2613568727931281
+      "mae": 4.179322855939351,
+      "rmse": 5.402041251230589,
+      "r2": 0.8711927639847274,
+      "department_mae": 1.259605204275635
     },
     "Random forest": {
-      "mae": 4.149480735510657,
-      "rmse": 5.339244291564816,
-      "r2": 0.874170041710211,
-      "department_mae": 1.2632596279767268
+      "mae": 4.175326935823078,
+      "rmse": 5.406663569742064,
+      "r2": 0.8709722389020567,
+      "department_mae": 1.2837019809446393
     },
     "XGBoost": {
+      "mae": 4.1122741387003945,
+      "rmse": 5.287226358742044,
+      "r2": 0.8766099112500059,
+      "department_mae": 1.243351284946714
+    },
+    "XGBoost \u00b7 original calendar": {
       "mae": 4.07029478322892,
       "rmse": 5.297730913664701,
       "r2": 0.8761191263028778,
@@ -79,7 +101,7 @@
   "seed": 47,
   "sha256": "fa17d5e6be6c801a31e66ff168da2aa0831bc6f7c4edd5a83ae8ba7bc5bba38b",
   "synthetic": true,
-  "version": "demand-1.0-fa17d5e6",
+  "version": "demand-2.0-fa17d5e6",
   "history": [
     {
       "date": "2026-10-01",

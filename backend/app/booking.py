@@ -1,10 +1,13 @@
 from datetime import date, datetime, time, timedelta
-from uuid import UUID
+from secrets import randbelow
 from typing import Literal
-from pydantic import BaseModel, AwareDatetime
+from uuid import UUID
+
 from fastapi import APIRouter, HTTPException
-from .auth import STAFF, USER, DB
-from .database import now, TZ, one, rows, audit
+from pydantic import AwareDatetime, BaseModel, Field
+
+from .auth import DB, STAFF, USER
+from .database import TZ, audit, now, one, rows
 
 router = APIRouter(prefix="/api")
 
@@ -38,14 +41,15 @@ def slots(db, doc, day, patient=None):
     return result
 
 
-def reserve(db, doc, patient, start, source, request_id, call=None, original=None):
+def reserve(db, doc, patient, start, source, request_id, call=None, original=None, *, reason=None, age=None):
     start = start.astimezone(TZ)
     doctor = one(
         db, "select duration from doctors where id=:d and active for update", d=doc
     )
-    if not doctor or not one(
-        db, "select 1 from patients where id=:p and active for update", p=patient
-    ):
+    record = one(
+        db, "select dob from patients where id=:p and active for update", p=patient
+    )
+    if not doctor or not record:
         raise HTTPException(409, "Choose an active doctor and patient.")
     if start not in slots(db, doc, start.date(), patient):
         raise HTTPException(409, "That slot is unavailable. Choose another time.")
@@ -60,8 +64,8 @@ def reserve(db, doc, patient, start, source, request_id, call=None, original=Non
         )
     return one(
         db,
-        """insert into appointments(doctor_id,patient_id,starts,ends,source,request_id,call_id,status)
-        values(:d,:p,:s,:e,:src,:r,:c,'Booked') returning *""",
+        """insert into appointments(doctor_id,patient_id,starts,ends,source,request_id,call_id,status,voice_reference,visit_reason,age_at_booking)
+        values(:d,:p,:s,:e,:src,:r,:c,'Booked',:ref,:reason,:age) returning *""",
         d=doc,
         p=patient,
         s=start,
@@ -69,6 +73,9 @@ def reserve(db, doc, patient, start, source, request_id, call=None, original=Non
         src=source,
         r=request_id,
         c=call,
+        reason=(reason or "").strip() or None,
+        age=age,
+        ref=100000000 + randbelow(900000000) if record["dob"] is None else None,
     )
 
 
@@ -107,6 +114,7 @@ class NewVisit(BaseModel):
     patient_id: int
     starts: AwareDatetime
     request_id: UUID
+    visit_reason: str | None = Field(default=None, max_length=180)
 
 
 class UpdateVisit(BaseModel):
@@ -124,17 +132,41 @@ def free(doctor: int, day: date, patient: int | None = None, u=STAFF, db=DB):
 def visits(u=USER, db=DB):
     return rows(
         db,
-        """select a.*,p.name patient,d.name doctor,s.name specialty from appointments a
+        """select a.id,a.doctor_id,a.patient_id,a.starts,a.ends,a.status,a.source,a.call_id,a.voice_reference,
+          p.name patient,d.name doctor,s.name specialty from appointments a
     join patients p on p.id=a.patient_id join doctors d on d.id=a.doctor_id
     join specialties s on d.specialty_id=s.id where (:d=0 or d.id=:d) order by a.starts""",
         d=u["doctor_id"] or 0,
     )
 
 
+@router.get("/appointments/{aid}")
+def visit_details(aid: int, u=USER, db=DB):
+    """Read one visit within the signed-in user's appointment scope."""
+    clinical = u["role"] == "Doctor"
+    visit = one(
+        db,
+        """select a.id, a.voice_reference, a.status, a.starts, a.ends, a.source,
+           a.visit_reason, a.age_at_booking, p.name patient, d.name doctor, s.name specialty,
+           case when :staff then p.phone end as phone,
+           p.reported_age, p.age_on,
+           extract(year from age(cast(a.starts at time zone 'Asia/Karachi' as date), p.dob))::integer as age_at_visit
+           from appointments a join doctors d on d.id=a.doctor_id
+           join specialties s on s.id=d.specialty_id join patients p on p.id=a.patient_id
+           where a.id=:aid and (:staff or a.doctor_id=:doctor)""",
+        aid=aid, staff=not clinical, doctor=u["doctor_id"],
+    )
+    if not visit:
+        raise HTTPException(404, "Visit not found.")
+    if clinical:
+        visit.pop("phone", None)
+    return visit
+
+
 @router.post("/appointments")
 def book(data: NewVisit, u=STAFF, db=DB):
     a = reserve(
-        db, data.doctor_id, data.patient_id, data.starts, u["role"], data.request_id
+        db, data.doctor_id, data.patient_id, data.starts, u["role"], data.request_id, reason=data.visit_reason
     )
     audit(db, u["username"], f"Booked visit #{a['id']}")
     db.commit()

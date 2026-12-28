@@ -132,7 +132,14 @@ export function Directory({ table }) {
                 ["duration", "Duration", (x) => x.duration + " min"],
               ]
             : [
-                ["dob", "Birth date", (x) => dateText(x.dob)],
+                [
+                  "dob",
+                  "Age or birth date",
+                  (x) =>
+                    x.dob
+                      ? dateText(x.dob)
+                      : x.reported_age + " years · " + dateText(x.age_on),
+                ],
                 ...(!doctor
                   ? [
                       ["phone", "Phone"],
@@ -194,7 +201,13 @@ export function Directory({ table }) {
             ) : (
               <>
                 <p>
-                  Born {dateText(item.dob)} · {item.gender || "Unspecified"}
+                  {item.dob
+                    ? "Born " + dateText(item.dob)
+                    : "Age " +
+                      item.reported_age +
+                      " on " +
+                      dateText(item.age_on)}{" "}
+                  · {item.gender || "Unspecified"}
                 </p>
                 <p>
                   {item.phone} {item.email}
@@ -337,7 +350,13 @@ export function RecordModal({ table, row, booking }) {
               {field("phone", "Mobile number", "tel", true, {
                 placeholder: "0300 1234567",
               })}
-              {field("dob", "Date of birth", "date", true, { max: today() })}
+              {row?.dob
+                ? field("dob", "Date of birth", "date", true, { max: today() })
+                : field("reported_age", "Age in years", "number", true, {
+                    min: 0,
+                    max: 120,
+                    step: 1,
+                  })}
             </div>
             {field("email", "Email · optional", "email", false)}
             {field("gender", "Gender · optional", "text", false)}

@@ -34,7 +34,6 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .forecast-grid .panel,
-.forecast-chart,
 .demand-view .panel {
   min-width: 0;
 }
@@ -105,34 +104,7 @@
   background: #edf4f3;
   border-radius: 5px;
 }
-.forecast-chart {
-  height: 265px;
-}
-.demand-view .tableWrap {
-  overflow: auto;
-}
-.demand-view table {
-  min-width: 0;
-  width: 100%;
-}
-.demand-view table :is(td, th) {
-  padding: 10px 6px;
-  font-size: 13px;
-}
-.split-line {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 5px;
-  padding: 10px 0;
-  border-bottom: 1px solid #e6edf3;
-  font-size: 13px;
-}
-.split-line b {
-  text-transform: capitalize;
-}
-.split-line small {
-  grid-column: 1/-1;
-}
+
 @media (max-width: 970px) {
   .forecast-grid {
     grid-template-columns: minmax(0, 1fr);
