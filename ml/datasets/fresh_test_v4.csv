@@ -19,6 +19,26 @@ can you fit my daughter in today,book_appointment,English,v4/book_appointment/te
 aaj shaam bachay ko dikhana hai,book_appointment,Roman Urdu or mixed,v4/book_appointment/test,test
 arrange an appointment for my sister,book_appointment,English,v4/book_appointment/test,test
 behen ke liye bhi appointment chahiye,book_appointment,Roman Urdu or mixed,v4/book_appointment/test,test
+confirm kar dein meri kal ki booking pakki hai,check_appointment,Roman Urdu or mixed,v4/check_appointment/test,test
+which day did I book my visit for,check_appointment,English,v4/check_appointment/test,test
+beti ki appointment kis doctor se hai bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/test,test
+am I booked for friday or saturday,check_appointment,English,v4/check_appointment/test,test
+meri booking kis din ki thi yaad dila dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/test,test
+what date is my son appointment on,check_appointment,English,v4/check_appointment/test,test
+check kar ke batao mera number kab ka hai,check_appointment,Roman Urdu or mixed,v4/check_appointment/test,test
+is my mother visit still on for monday,check_appointment,English,v4/check_appointment/test,test
+ammi ki appointment confirm hai ya nahi,check_appointment,Roman Urdu or mixed,v4/check_appointment/test,test
+tell me when my daughter is supposed to come,check_appointment,English,v4/check_appointment/test,test
+mere bete ki booking ki tafseel bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/test,test
+did my booking go through yesterday,check_appointment,English,v4/check_appointment/test,test
+booking ho gayi thi meri confirm kar dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/test,test
+what is my appointment reference and time,check_appointment,English,v4/check_appointment/test,test
+meri appointment ka waqt dobara bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/test,test
+who am I seeing on my next visit,check_appointment,English,v4/check_appointment/test,test
+agli appointment kis ke paas hai meri,check_appointment,Roman Urdu or mixed,v4/check_appointment/test,test
+check my wife appointment details please,check_appointment,English,v4/check_appointment/test,test
+biwi ki appointment kab ki hai zara dekhein,check_appointment,Roman Urdu or mixed,v4/check_appointment/test,test
+is there a booking under my name this week,check_appointment,English,v4/check_appointment/test,test
 scratch my booking for tomorrow,cancel_appointment,English,v4/cancel_appointment/test,test
 hum kal nahi aa sakenge cancel kar dein,cancel_appointment,Roman Urdu or mixed,v4/cancel_appointment/test,test
 remove my father's name from the list,cancel_appointment,English,v4/cancel_appointment/test,test
@@ -279,23 +299,3 @@ neend nahi aati raat ko,other,Roman Urdu or mixed,v4/other/test,test
 I cannot sleep at night,other,English,v4/other/test,test
 dost se narazgi kaise khatam karoon,other,English,v4/other/test,test
 how to end a fight with friend,other,English,v4/other/test,test
-confirm kar dein meri kal ki booking pakki hai,check_appointment,Roman Urdu or mixed,v4/check_appointment/test,test
-which day did I book my visit for,check_appointment,English,v4/check_appointment/test,test
-beti ki appointment kis doctor se hai bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/test,test
-am I booked for friday or saturday,check_appointment,English,v4/check_appointment/test,test
-meri booking kis din ki thi yaad dila dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/test,test
-what date is my son appointment on,check_appointment,English,v4/check_appointment/test,test
-check kar ke batao mera number kab ka hai,check_appointment,Roman Urdu or mixed,v4/check_appointment/test,test
-is my mother visit still on for monday,check_appointment,English,v4/check_appointment/test,test
-ammi ki appointment confirm hai ya nahi,check_appointment,Roman Urdu or mixed,v4/check_appointment/test,test
-tell me when my daughter is supposed to come,check_appointment,English,v4/check_appointment/test,test
-mere bete ki booking ki tafseel bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/test,test
-did my booking go through yesterday,check_appointment,English,v4/check_appointment/test,test
-booking ho gayi thi meri confirm kar dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/test,test
-what is my appointment reference and time,check_appointment,English,v4/check_appointment/test,test
-meri appointment ka waqt dobara bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/test,test
-who am I seeing on my next visit,check_appointment,English,v4/check_appointment/test,test
-agli appointment kis ke paas hai meri,check_appointment,Roman Urdu or mixed,v4/check_appointment/test,test
-check my wife appointment details please,check_appointment,English,v4/check_appointment/test,test
-biwi ki appointment kab ki hai zara dekhein,check_appointment,Roman Urdu or mixed,v4/check_appointment/test,test
-is there a booking under my name this week,check_appointment,English,v4/check_appointment/test,test

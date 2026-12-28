@@ -1,7 +1,7 @@
 """Patient isolation and sequential booking within a single active call."""
 
 import re
-from datetime import date
+from datetime import date, datetime
 
 from fastapi import HTTPException
 
@@ -172,11 +172,22 @@ def after_booking(db, call, appointment):
     batch["last_patient"] = s["name"]
     fee = s.get("doctor_fee")
     doctor = s.get("doctor_name")
+    starts = s.get("starts")
     s.clear()
     call["intent"] = "booking_completed"
     result = f"Booked. Your appointment reference is {ref}."
+    if doctor and starts:
+        when = datetime.fromisoformat(starts)
+        result += (
+            f" That is with Dr {doctor} on {when:%A, %d %B at %I:%M %p}, "
+            "Pakistan time."
+        )
     if doctor and fee:
-        result += f" The consultation fee with Dr {doctor} is {fee:,} rupees, payable at the clinic. Please arrive a few minutes early."
+        result += f" The consultation fee is {fee:,} rupees, payable at the clinic."
+    result += (
+        " Please arrive a few minutes early and bring any previous "
+        "reports you have."
+    )
     if batch.get("remaining", 1) > 1:
         batch["remaining"] -= 1
         return result + " " + first_step(db, call)

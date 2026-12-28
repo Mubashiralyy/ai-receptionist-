@@ -62,6 +62,8 @@ DATE = "Which day and time work for you? You can also say next available."
 def parse_day(text, birth=False):
     today = now().date()
     if not birth:
+        if re.search(r"\b(?:parso|parson|day after tomorrow)\b", text):
+            return today + timedelta(days=2)
         if "tomorrow" in text or "kal" in text.split():
             return today + timedelta(days=1)
         if "today" in text or "aaj" in text.split():
@@ -488,6 +490,33 @@ def handle_menu(db, call, text):
     return "Sorry, I didn't catch that. " + MENU
 
 
+COMPLAINT = re.compile(
+    r"\b(?:complaint|complain|shikayat|bad service|poor service|very bad|"
+    r"unacceptable|rude|misbehav\w*|badtameezi|waiting (?:too long|for hours)|"
+    r"bohat dair|bohat der|ghanta wait|nobody (?:cares|listens)|"
+    r"worst|disappointed|naraz|gussa|angry|furious|fed up|tang aa)\b"
+)
+
+
+def handle_complaint_offer(db, call, text):
+    s = call["state"]
+    if re.search(r"\b(?:message|staff|human|operator|yes|haan|please)\b", text):
+        s.pop("step", None)
+        return staff_message(call)
+    if re.search(r"\b(?:book|appointment|check|reschedule|cancel|fees?|timings?)\b", text):
+        return menu_reply(call, "Of course. ")
+    if text in {"no", "no thanks", "nothing", "that's all", "thanks", "thank you"}:
+        s.clear()
+        return "Thank you for telling me. Is there anything else I can help with?"
+    # Anything else is the complaint itself: save it for staff review.
+    call.update(message=text, outcome="Message recorded", escalated=True)
+    s.clear()
+    return (
+        "Thank you, I have saved that for the clinic staff to review. "
+        "I am sorry again for the trouble. Is there anything else I can help with?"
+    )
+
+
 def handle_checked(db, call, text):
     s = call["state"]
     if s.get("draft") and re.search(
@@ -606,7 +635,11 @@ def urgent(call):
     )
 
 
-MEDICAL_REPLY = "I can only help with clinic administration. Please ask a qualified clinician about medical care."
+MEDICAL_REPLY = (
+    "I understand you are looking for guidance, but I cannot diagnose or "
+    "suggest medicine. A doctor can examine you properly. Would you like "
+    "me to check appointment times, or save a message for staff?"
+)
 
 
 def medical_question(text):
@@ -995,10 +1028,37 @@ def _respond(db, call, raw):
         return menu_reply(call)
     if step == "menu":
         return handle_menu(db, call, text)
+    if step == "complaint_offer":
+        return handle_complaint_offer(db, call, text)
+    if call.get("route") == "complaint" or COMPLAINT.search(text):
+        call["intent"] = "complaint"
+        apology = (
+            "I am really sorry about that. That is not the experience we "
+            "want for you. "
+        )
+        if step:
+            return resume(call, apology.strip())
+        s["step"] = "complaint_offer"
+        return apology + (
+            "Would you like me to save a message for the clinic staff about "
+            "this, or shall I help you with an appointment?"
+        )
     if step == "checked":
         return handle_checked(db, call, text)
     if step == "verify_failed":
         return handle_verify_failed(db, call, text)
+    if (
+        step == "confirm"
+        and s.get("action") in ("book", "reschedule")
+        and re.search(r"\b(?:nahi|nahin|not|instead|change|badal)\b", text)
+        and (corrected_day := parse_day(text))
+    ):
+        for key in ("starts", "choices", "choice_doctors", "schedules",
+                    "slot_summary", "shown"):
+            s.pop(key, None)
+        remember_period(s, text)
+        call["intent"] = "correct_day"
+        return offer(db, call, corrected_day)
     if (
         step == "confirm"
         and s.get("action") == "book"
@@ -1186,7 +1246,29 @@ def _respond(db, call, raw):
         return control
     if medical_question(text) or call.get("route") == "medical_question":
         call["intent"] = "medical_question"
-        return MEDICAL_REPLY
+        return resume(call, MEDICAL_REPLY) if step else MEDICAL_REPLY
+    if not step and re.search(
+        r"\b(?:pain|hurts?|aching|dard|takleef|fever|bukhar|cough|khansi|rash|itch|"
+        r"swelling|soojan|vomiting|ulti|dizzy|chakkar|weakness|kamzori)\b",
+        text,
+    ) and departments(text):
+        # Symptom described: empathy, right department, offer times.
+        # Never a diagnosis or medicine suggestion.
+        matches = find_doctors(db, text)
+        if matches:
+            s.clear()
+            s.update(step="visit", suggestions=[m["id"] for m in matches])
+            remember_period(s, text)
+            day = parse_day(text)
+            if day:
+                s["day"] = day.isoformat()
+            dept = matches[0]["specialty"]
+            call["intent"] = "symptom_routing"
+            return (
+                f"I am sorry to hear that. That sounds like something our "
+                f"{dept} doctors should look at. Would you like me to check "
+                f"the earliest appointment times?"
+            )
     if s.get("action") == "book" and step in {"age", "confirm"}:
         if (
             SUFFIX.search(text)

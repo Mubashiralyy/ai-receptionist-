@@ -13,6 +13,22 @@ FACTS = {
     "sunday_hours": "Do you open on Sunday?",
     "walk_in": WALK_IN,
     "parking": "Is parking available?",
+    "insurance": "Do you accept health insurance?",
+    "payment": "How can I pay for my visit?",
+    "reports": "How do I get my lab reports?",
+    "accessibility": "Is the clinic wheelchair accessible?",
+    "bring": "What should I bring to my appointment?",
+    "pharmacy": "Is there a pharmacy at the clinic?",
+}
+# Honest fallbacks when no verified FAQ answer exists: never invent a
+# policy, always leave the caller a next step.
+FALLBACKS = {
+    "insurance": "I don't have a verified answer about insurance cover. I can save a message for staff to confirm, or help you book a visit.",
+    "payment": "Consultation fees are payable at the clinic. For card or other payment options, I can save a message for staff to confirm.",
+    "reports": "I don't have a verified answer about report collection. I can save a message for staff, or book a follow-up visit to discuss your reports with a doctor.",
+    "accessibility": "I don't have a verified answer about wheelchair access. I can save a message for staff to confirm before your visit.",
+    "bring": "Please bring any previous reports or prescriptions you have, and arrive a few minutes early. Anything else I can help with?",
+    "pharmacy": "I don't have a verified answer about an in-clinic pharmacy. I can save a message for staff to confirm.",
 }
 
 
@@ -21,6 +37,28 @@ def clinic_topic(text):
     text = " ".join(re.findall(r"[\w']+", text.casefold().replace("’", "'")))
     if re.search(r"\b(?:parking|car park|park my car)\b", text):
         return "parking"
+    if re.search(r"\b(?:insurance|sehat card|health card|panel|claim)\b", text):
+        return "insurance"
+    if re.search(
+        r"\b(?:pay|payment|card se|cash|online transfer|easypaisa|jazzcash|receipt)\b",
+        text,
+    ) and re.search(r"\b(?:how|can|accept|chalega|chalegi|deni|kar sakte|option)\b", text):
+        return "payment"
+    if re.search(
+        r"\b(?:reports?|lab results?|test results?|blood test report)\b", text
+    ) and re.search(
+        r"\b(?:get|collect|ready|when|how|mil|milegi|kab|lena|aayi|aa gayi)\b", text
+    ):
+        return "reports"
+    if re.search(r"\b(?:wheelchair|lift|ramp|disabled|accessib\w*)\b", text):
+        return "accessibility"
+    if re.search(
+        r"\b(?:what (?:should|to) (?:i )?bring|kya le kar (?:aaon|aana)|documents? (?:needed|required)|saath kya)\b",
+        text,
+    ):
+        return "bring"
+    if re.search(r"\bpharmacy\b", text):
+        return "pharmacy"
     if re.search(
         r"\b(?:walk ins?|walkin|walkins|visit without an appointment|come in without an appointment)\b",
         text,
@@ -89,4 +127,7 @@ def clinic_answer(db, topic, *, more=False):
     )
     if fact:
         return fact["answer"]
-    return "I don't have a verified answer for that. You can ask for staff assistance."
+    return FALLBACKS.get(
+        topic,
+        "I don't have a verified answer for that. I can save a message for staff, or help with an appointment.",
+    )

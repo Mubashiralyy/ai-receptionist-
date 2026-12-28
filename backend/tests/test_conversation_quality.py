@@ -171,7 +171,7 @@ def test_booking_recap_and_completion_include_fee():
     assert "consultation fee is 3,000 rupees" in recap
     done = say("yes")
     assert "Booked" in done and "reference is 123456789" in done
-    assert "fee with Dr Sara Khan is 3,000 rupees" in done
+    assert "Dr Sara Khan" in done and "3,000 rupees" in done
 
 
 def test_family_multiple_booking():
@@ -259,7 +259,7 @@ def test_emergency_rules_first():
 def test_medical_advice_refused_safely():
     call, say = make_call()
     reply = say("which medicine should I take for fever")
-    assert "qualified clinician" in reply or "administration" in reply
+    assert "cannot diagnose or suggest medicine" in reply
 
 
 def test_nonsense_redirected_not_stuck():

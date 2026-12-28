@@ -1,5 +1,38 @@
 # Progress
 
+## 28 December 2026 · Full conversational improvement round
+
+- Complaints and angry callers: apology and de-escalation first, then an
+  offer to save a message for staff (the complaint itself is saved for
+  review) or help with an appointment. Mid-booking complaints answer and
+  resume the exact step. Deepgram phone routing gained a complaint route.
+- Everyday questions now all have a path: insurance/sehat card, payment
+  options, lab report collection, wheelchair access, what to bring and
+  pharmacy answer from verified FAQs when present and otherwise say so
+  honestly with a staff-message next step; no policy is invented.
+- Symptom descriptions get empathy, the matching department and an offer
+  to check times. Diagnosis/medicine requests get a warm refusal with an
+  appointment or staff-message next step. Emergency rules still run first;
+  no diagnosis, medicine or dosage is ever given.
+- Corrections: "parso" means day after tomorrow, and "nahi kal nahi
+  parso" at confirmation changes the day while keeping name, number, age
+  and doctor. Closing summary now reads back doctor, day/time, fee,
+  reference, arrival and reports guidance, then offers anything else.
+- Learning loop: low-confidence turns (no digits/personal details) are
+  logged to the ML laboratory predictions review queue, so real phrasings
+  that confused the model can become training examples after staff review.
+- ML corpus expanded with messy real-conversation seeds (complaints,
+  insurance, reports, symptoms, corrections, vague follow-ups) in English
+  and Roman Urdu: 7,682 labeled examples (6,099 train, 947 validation,
+  496 held-out test, 140 historical test), overlap screen clean, synthetic
+  disclosure unchanged. Held-out test accuracy 87.9%, macro F1 87.8%.
+  Retrain with train_v4 (README step 3) after pulling.
+- New stubbed tests in backend/tests/test_conversation_round.py (15
+  passed locally) cover complaints, angry caller, insurance/reports/
+  payment/accessibility, symptom empathy, medicine refusal, day
+  correction and closing summary. Full suite still needs medicare_test
+  on the laptop; real handset audio remains unverified.
+
 ## 28 December 2026 · Check existing appointment, forgotten reference, menu
 
 - "Check my previous appointment" / "meri appointment kab hai" and similar

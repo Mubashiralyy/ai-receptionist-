@@ -33,6 +33,7 @@ ROUTES = (
     "menu",
     "human_assistance",
     "medical_question",
+    "complaint",
     "emergency",
 )
 

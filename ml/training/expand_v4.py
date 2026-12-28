@@ -183,7 +183,7 @@ SEEDS = {
             "what is the dentist's experience",
             "tell me about your senior doctor",
             "who treats heart patients here",
-            "doctor details please",
+            "doctor ki details bata dein please",
             "how many doctors do you have",
             "which doctor should my father see",
         ],
@@ -497,6 +497,116 @@ SEEDS = {
         ],
     ),
 }
+
+
+# Messy real-conversation seeds added 28 Dec 2026: complaints, insurance,
+# reports, symptoms, corrections and vague follow-ups, so the classifier
+# recognises how callers actually talk. Same family/split rules apply.
+EXTRA_SEEDS = {
+    "book_appointment": (
+        ["my knee hurts since yesterday need to see someone",
+         "I have fever and cough book me in",
+         "not tomorrow day after tomorrow evening please"],
+        ["ghutne mein dard hai doctor ko dikhana hai",
+         "bukhar aur khansi hai appointment laga dein",
+         "kal nahi parso shaam ko time dein"],
+    ),
+    "check_appointment": (
+        ["I booked last week when do I come",
+         "is my visit still on for friday",
+         "which doctor did I book with"],
+        ["main ne booking ki thi kab aana hai",
+         "meri booking pakki hai na",
+         "kis doctor ke paas number laga tha mera"],
+    ),
+    "cancel_appointment": (
+        ["sorry we cannot come please cancel",
+         "cancel it I will book again later"],
+        ["maazrat nahi aa sakte cancel kar dein",
+         "abhi cancel kar dein baad mein booking karenge"],
+    ),
+    "reschedule_appointment": (
+        ["same appointment but in the evening instead",
+         "move it two days later please"],
+        ["wohi appointment shaam ko kar dein",
+         "do din baad kar dein meri booking"],
+    ),
+    "doctor_availability": (
+        ["any doctor free this evening",
+         "who can see my mother today"],
+        ["aaj shaam koi doctor khali hai",
+         "ammi ko aaj kaun doctor dekh sakta hai"],
+    ),
+    "doctor_information": (
+        ["is the skin doctor experienced",
+         "tell me about your child specialist"],
+        ["jild wale doctor ka tajurba kaisa hai",
+         "bachon wale doctor ke baare mein bataein"],
+    ),
+    "specialty_information": (
+        ["which departments are in this clinic",
+         "do you have a department for bones"],
+        ["is clinic mein kaun kaun se shobe hain",
+         "haddiyon ka shoba hai yahan kya"],
+    ),
+    "clinic_timings": (
+        ["are you open right now",
+         "what time does the clinic close"],
+        ["abhi clinic khula hai kya",
+         "clinic band kab hota hai"],
+    ),
+    "consultation_fees": (
+        ["how much will the visit cost in total",
+         "fee for the skin doctor please"],
+        ["kul kitne paise lagenge visit ke",
+         "jild wale doctor ki fees bata dein"],
+    ),
+    "service_information": (
+        ["do you accept health insurance",
+         "how do I collect my lab report",
+         "can I pay by card at the clinic",
+         "medicine counter facility hai kya yahan"],
+        ["sehat card chalega yahan",
+         "meri report kab milegi",
+         "card se fees de sakte hain",
+         "dawai ki dukaan hai clinic mein"],
+    ),
+    "location_information": (
+        ["is there parking near the clinic",
+         "how do I reach your clinic"],
+        ["gaari khari karne ki jagah hai",
+         "clinic tak kaise pohnchoon"],
+    ),
+    "greeting": (
+        ["hello assalam o alaikum",
+         "good morning I need some help"],
+        ["salam jee kuch madad chahiye",
+         "assalam o alaikum baat karni hai"],
+    ),
+    "human_assistance": (
+        ["I want to complain about waiting so long",
+         "this service is very bad connect me to staff",
+         "I am angry nobody is listening"],
+        ["shikayat karni hai bohat dair wait kiya",
+         "service bohat kharab hai staff se baat karwao",
+         "mujhe gussa aa raha hai koi sun nahi raha"],
+    ),
+    "emergency": (
+        ["he fell down and is not responding",
+         "severe pain in chest right now"],
+        ["gir gaye hain hosh nahi aa raha",
+         "seene mein shadeed dard hai abhi"],
+    ),
+    "other": (
+        ["what is the weather like today",
+         "tell me something interesting"],
+        ["aaj mausam kaisa hai",
+         "koi mazay ki baat sunao"],
+    ),
+}
+for _label, (_en, _ru) in EXTRA_SEEDS.items():
+    _old_en, _old_ru = SEEDS[_label]
+    SEEDS[_label] = (_old_en + _en, _old_ru + _ru)
 
 OPENERS = ["", "please ", "jee ", "hello, ", "excuse me, ", "assalam o alaikum, ", "acha jee, ", "sunain, "]
 CLOSERS = ["", " please", " jee", " zara bata dein", " shukriya", " please bata dein"]

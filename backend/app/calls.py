@@ -298,6 +298,29 @@ def talk(cid: UUID, data: Turn, u=ACTOR, db=DB):
         ):
             reply, source, guidance = alternative, "Local", None
     routing = {"intent": call.get("intent"), "prediction": call.get("prediction")}
+    # Learning loop: unclear turns become ML review items in the lab, so
+    # real phrasings that confused the model can become training examples
+    # after staff review. Digits/personal turns are never stored here.
+    prediction = call.get("prediction") or {}
+    if (
+        prediction.get("low")
+        and not call.get("phone_input")
+        and not any(ch.isdigit() for ch in data.text)
+        and len(data.text) <= 280
+    ):
+        try:
+            with db.begin_nested():
+                one(
+                    db,
+                    "insert into predictions(utterance,intent,confidence,model) "
+                    "values(:t,:intent,:confidence,:model) returning id",
+                    t=data.text,
+                    intent=prediction.get("intent") or "other",
+                    confidence=prediction.get("confidence") or 0,
+                    model=prediction.get("model") or "unknown",
+                )
+        except Exception:
+            pass  # Review logging must never break a live call.
     if call.get("plan"):
         routing["language_route"] = call["plan"][0]
     caller_text = "[Mobile number input]" if call.get("phone_input") else data.text
