@@ -13,6 +13,12 @@ Open the project folder in VS Code, then open **three separate terminals**
 terminal and press Enter. Keep all three terminals open while using the
 project. Stop any of them with Ctrl+C.
 
+**Database update (run this once after pulling new code, before Terminal 1):**
+
+```powershell
+.\.venv\Scripts\python.exe -m alembic upgrade head
+```
+
 **Terminal 1 - backend (start this first):**
 
 ```powershell
