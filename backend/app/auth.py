@@ -95,6 +95,25 @@ class Change(BaseModel):
 def create_user(db, data):
     if (data.role == "Doctor") != (data.doctor_id is not None):
         raise HTTPException(422, "Link a doctor profile for the Doctor role only.")
+    if one(db, "select id from users where username=:u", u=data.username.lower()):
+        raise HTTPException(
+            409, "That username is already taken. Choose a different username."
+        )
+    if data.doctor_id is not None:
+        doctor = one(
+            db, "select id,active from doctors where id=:d", d=data.doctor_id
+        )
+        if not doctor:
+            raise HTTPException(422, "That doctor profile does not exist.")
+        if not doctor["active"]:
+            raise HTTPException(422, "That doctor profile is inactive.")
+        if one(db, "select id from users where doctor_id=:d", d=data.doctor_id):
+            raise HTTPException(
+                409,
+                "That doctor profile already has a login account. "
+                "Choose a doctor without a login, or add a new doctor "
+                "from the Doctors page.",
+            )
     return one(
         db,
         f"insert into users(username,password_hash,name,role,doctor_id) values(:u,:p,:n,:r,:d) returning {PUBLIC}",
