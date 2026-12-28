@@ -4435,3 +4435,319 @@ sonay ka rate kya hai aaj please bata dein,other,Roman Urdu or mixed,v4/other/35
 sonay ka rate kya hai aaj shukriya,other,Roman Urdu or mixed,v4/other/35,validation
 sonay ka rate kya hai aaj zara bata dein,other,Roman Urdu or mixed,v4/other/35,validation
 "sunain, sonay ka rate kya hai aaj",other,Roman Urdu or mixed,v4/other/35,validation
+Check my appointment please?,check_appointment,English,v4/check_appointment/0,train
+"acha jee, check my appointment please",check_appointment,English,v4/check_appointment/0,train
+"assalam o alaikum, check my appointment please",check_appointment,English,v4/check_appointment/0,train
+check my apointment please,check_appointment,English,v4/check_appointment/0,train
+check my appointment please jee,check_appointment,English,v4/check_appointment/0,train
+check my appointment please please bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/0,train
+check my appointment please shukriya,check_appointment,English,v4/check_appointment/0,train
+check my appointment please zara bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/0,train
+chek my appointment please,check_appointment,English,v4/check_appointment/0,train
+"excuse me, check my appointment please",check_appointment,English,v4/check_appointment/0,train
+"hello, check my appointment please",check_appointment,English,v4/check_appointment/0,train
+"sunain, check my appointment please",check_appointment,English,v4/check_appointment/0,train
+uh check my appointment please,check_appointment,English,v4/check_appointment/0,train
+Can you check my existing appointment?,check_appointment,English,v4/check_appointment/1,train
+"acha jee, can you check my existing appointment",check_appointment,English,v4/check_appointment/1,train
+"assalam o alaikum, can you check my existing appointment",check_appointment,English,v4/check_appointment/1,train
+can you check my existing apointment,check_appointment,English,v4/check_appointment/1,train
+can you check my existing appointment jee,check_appointment,English,v4/check_appointment/1,train
+can you check my existing appointment please,check_appointment,English,v4/check_appointment/1,train
+can you check my existing appointment please bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/1,train
+can you check my existing appointment shukriya,check_appointment,English,v4/check_appointment/1,train
+can you check my existing appointment zara bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/1,train
+can you chek my existing appointment,check_appointment,English,v4/check_appointment/1,train
+erm can you check my existing appointment,check_appointment,English,v4/check_appointment/1,train
+"excuse me, can you check my existing appointment",check_appointment,English,v4/check_appointment/1,train
+"hello, can you check my existing appointment",check_appointment,English,v4/check_appointment/1,train
+"sunain, can you check my existing appointment",check_appointment,English,v4/check_appointment/1,train
+When is my appointment?,check_appointment,English,v4/check_appointment/2,train
+"acha jee, when is my appointment",check_appointment,English,v4/check_appointment/2,train
+"assalam o alaikum, when is my appointment",check_appointment,English,v4/check_appointment/2,train
+"excuse me, when is my appointment",check_appointment,English,v4/check_appointment/2,train
+"hello, when is my appointment",check_appointment,English,v4/check_appointment/2,train
+jee when is my appointment,check_appointment,English,v4/check_appointment/2,train
+please when is my appointment,check_appointment,English,v4/check_appointment/2,train
+"sunain, when is my appointment",check_appointment,English,v4/check_appointment/2,train
+uh when is my appointment,check_appointment,English,v4/check_appointment/2,train
+when is my apointment,check_appointment,English,v4/check_appointment/2,train
+when is my appointment please bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/2,train
+when is my appointment shukriya,check_appointment,English,v4/check_appointment/2,train
+when is my appointment zara bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/2,train
+What time is my appointment tomorrow?,check_appointment,English,v4/check_appointment/3,train
+"acha jee, what time is my appointment tomorrow",check_appointment,English,v4/check_appointment/3,train
+"assalam o alaikum, what time is my appointment tomorrow",check_appointment,English,v4/check_appointment/3,train
+erm what time is my appointment tomorrow,check_appointment,English,v4/check_appointment/3,train
+"excuse me, what time is my appointment tomorrow",check_appointment,English,v4/check_appointment/3,train
+"hello, what time is my appointment tomorrow",check_appointment,English,v4/check_appointment/3,train
+jee what time is my appointment tomorrow,check_appointment,English,v4/check_appointment/3,train
+please what time is my appointment tomorrow,check_appointment,English,v4/check_appointment/3,train
+"sunain, what time is my appointment tomorrow",check_appointment,English,v4/check_appointment/3,train
+what time is my apointment tomorrow,check_appointment,English,v4/check_appointment/3,train
+what time is my appointment tomorrow please bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/3,train
+what time is my appointment tomorrow shukriya,check_appointment,English,v4/check_appointment/3,train
+what time is my appointment tomorrow zara bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/3,train
+Which doctor is my appointment with?,check_appointment,English,v4/check_appointment/4,train
+"acha jee, which doctor is my appointment with",check_appointment,English,v4/check_appointment/4,train
+"assalam o alaikum, which doctor is my appointment with",check_appointment,English,v4/check_appointment/4,train
+"excuse me, which doctor is my appointment with",check_appointment,English,v4/check_appointment/4,train
+"hello, which doctor is my appointment with",check_appointment,English,v4/check_appointment/4,train
+jee which doctor is my appointment with,check_appointment,English,v4/check_appointment/4,train
+matlab which doctor is my appointment with,check_appointment,English,v4/check_appointment/4,train
+please which doctor is my appointment with,check_appointment,English,v4/check_appointment/4,train
+"sunain, which doctor is my appointment with",check_appointment,English,v4/check_appointment/4,train
+which docter is my appointment with,check_appointment,English,v4/check_appointment/4,train
+which doctor is my apointment with,check_appointment,English,v4/check_appointment/4,train
+which doctor is my appointment with please bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/4,train
+which doctor is my appointment with shukriya,check_appointment,English,v4/check_appointment/4,train
+which doctor is my appointment with zara bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/4,train
+Is my appointment confirmed?,check_appointment,English,v4/check_appointment/5,train
+"acha jee, is my appointment confirmed",check_appointment,English,v4/check_appointment/5,train
+"assalam o alaikum, is my appointment confirmed",check_appointment,English,v4/check_appointment/5,train
+"excuse me, is my appointment confirmed",check_appointment,English,v4/check_appointment/5,train
+"hello, is my appointment confirmed",check_appointment,English,v4/check_appointment/5,train
+is my apointment confirmed,check_appointment,English,v4/check_appointment/5,train
+is my appointment confirmed jee,check_appointment,English,v4/check_appointment/5,train
+is my appointment confirmed please,check_appointment,English,v4/check_appointment/5,train
+is my appointment confirmed please bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/5,train
+is my appointment confirmed shukriya,check_appointment,English,v4/check_appointment/5,train
+is my appointment confirmed zara bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/5,train
+matlab is my appointment confirmed,check_appointment,English,v4/check_appointment/5,train
+"sunain, is my appointment confirmed",check_appointment,English,v4/check_appointment/5,train
+Tell me the details of my booking?,check_appointment,English,v4/check_appointment/6,train
+"acha jee, tell me the details of my booking",check_appointment,English,v4/check_appointment/6,train
+"assalam o alaikum, tell me the details of my booking",check_appointment,English,v4/check_appointment/6,train
+erm tell me the details of my booking,check_appointment,English,v4/check_appointment/6,train
+"excuse me, tell me the details of my booking",check_appointment,English,v4/check_appointment/6,train
+"hello, tell me the details of my booking",check_appointment,English,v4/check_appointment/6,train
+jee tell me the details of my booking,check_appointment,English,v4/check_appointment/6,train
+please tell me the details of my booking,check_appointment,English,v4/check_appointment/6,train
+"sunain, tell me the details of my booking",check_appointment,English,v4/check_appointment/6,train
+tell me the details of my booking please bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/6,train
+tell me the details of my booking shukriya,check_appointment,English,v4/check_appointment/6,train
+tell me the details of my booking zara bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/6,train
+tell me the details of my buking,check_appointment,English,v4/check_appointment/6,train
+I booked earlier can you check it,check_appointment,English,v4/check_appointment/7,train
+I booked earlier can you check it jee,check_appointment,English,v4/check_appointment/7,train
+I booked earlier can you check it please,check_appointment,English,v4/check_appointment/7,train
+I booked earlier can you check it please bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/7,train
+I booked earlier can you check it shukriya,check_appointment,English,v4/check_appointment/7,train
+I booked earlier can you check it zara bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/7,train
+I booked earlier can you chek it,check_appointment,English,v4/check_appointment/7,train
+"acha jee, I booked earlier can you check it",check_appointment,English,v4/check_appointment/7,train
+"assalam o alaikum, I booked earlier can you check it",check_appointment,English,v4/check_appointment/7,train
+"excuse me, I booked earlier can you check it",check_appointment,English,v4/check_appointment/7,train
+"hello, I booked earlier can you check it",check_appointment,English,v4/check_appointment/7,train
+"sunain, I booked earlier can you check it",check_appointment,English,v4/check_appointment/7,train
+uh I booked earlier can you check it,check_appointment,English,v4/check_appointment/7,train
+What is the status of my appointment?,check_appointment,English,v4/check_appointment/8,train
+"acha jee, what is the status of my appointment",check_appointment,English,v4/check_appointment/8,train
+"assalam o alaikum, what is the status of my appointment",check_appointment,English,v4/check_appointment/8,train
+"excuse me, what is the status of my appointment",check_appointment,English,v4/check_appointment/8,train
+"hello, what is the status of my appointment",check_appointment,English,v4/check_appointment/8,train
+jee what is the status of my appointment,check_appointment,English,v4/check_appointment/8,train
+please what is the status of my appointment,check_appointment,English,v4/check_appointment/8,train
+"sunain, what is the status of my appointment",check_appointment,English,v4/check_appointment/8,train
+what is the status of my apointment,check_appointment,English,v4/check_appointment/8,train
+what is the status of my appointment please bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/8,train
+what is the status of my appointment shukriya,check_appointment,English,v4/check_appointment/8,train
+what is the status of my appointment zara bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/8,train
+woh what is the status of my appointment,check_appointment,English,v4/check_appointment/8,train
+Remind me about my upcoming visit?,check_appointment,English,v4/check_appointment/10,train
+"acha jee, remind me about my upcoming visit",check_appointment,English,v4/check_appointment/10,train
+"assalam o alaikum, remind me about my upcoming visit",check_appointment,English,v4/check_appointment/10,train
+"excuse me, remind me about my upcoming visit",check_appointment,English,v4/check_appointment/10,train
+"hello, remind me about my upcoming visit",check_appointment,English,v4/check_appointment/10,train
+jee remind me about my upcoming visit,check_appointment,English,v4/check_appointment/10,train
+matlab remind me about my upcoming visit,check_appointment,English,v4/check_appointment/10,train
+please remind me about my upcoming visit,check_appointment,English,v4/check_appointment/10,train
+remind me about my upcoming visit please bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/10,train
+remind me about my upcoming visit shukriya,check_appointment,English,v4/check_appointment/10,train
+remind me about my upcoming visit zara bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/10,train
+"sunain, remind me about my upcoming visit",check_appointment,English,v4/check_appointment/10,train
+Do i have an appointment this week?,check_appointment,English,v4/check_appointment/11,train
+"acha jee, do I have an appointment this week",check_appointment,English,v4/check_appointment/11,train
+"assalam o alaikum, do I have an appointment this week",check_appointment,English,v4/check_appointment/11,train
+do I have an apointment this week,check_appointment,English,v4/check_appointment/11,train
+do I have an appointment this week jee,check_appointment,English,v4/check_appointment/11,train
+do I have an appointment this week please,check_appointment,English,v4/check_appointment/11,train
+do I have an appointment this week please bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/11,train
+do I have an appointment this week shukriya,check_appointment,English,v4/check_appointment/11,train
+do I have an appointment this week zara bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/11,train
+"excuse me, do I have an appointment this week",check_appointment,English,v4/check_appointment/11,train
+"hello, do I have an appointment this week",check_appointment,English,v4/check_appointment/11,train
+matlab do I have an appointment this week,check_appointment,English,v4/check_appointment/11,train
+"sunain, do I have an appointment this week",check_appointment,English,v4/check_appointment/11,train
+Meri previous appointment check karo?,check_appointment,Roman Urdu or mixed,v4/check_appointment/12,train
+"acha jee, meri previous appointment check karo",check_appointment,Roman Urdu or mixed,v4/check_appointment/12,train
+"assalam o alaikum, meri previous appointment check karo",check_appointment,Roman Urdu or mixed,v4/check_appointment/12,train
+"excuse me, meri previous appointment check karo",check_appointment,Roman Urdu or mixed,v4/check_appointment/12,train
+"hello, meri previous appointment check karo",check_appointment,Roman Urdu or mixed,v4/check_appointment/12,train
+jee meri previous appointment check karo,check_appointment,Roman Urdu or mixed,v4/check_appointment/12,train
+meri previous apointment check karo,check_appointment,Roman Urdu or mixed,v4/check_appointment/12,train
+meri previous appointment check karo please,check_appointment,Roman Urdu or mixed,v4/check_appointment/12,train
+meri previous appointment check karo please bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/12,train
+meri previous appointment check karo shukriya,check_appointment,Roman Urdu or mixed,v4/check_appointment/12,train
+meri previous appointment check karo zara bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/12,train
+meri previous appointment chek karo,check_appointment,Roman Urdu or mixed,v4/check_appointment/12,train
+"sunain, meri previous appointment check karo",check_appointment,Roman Urdu or mixed,v4/check_appointment/12,train
+uh meri previous appointment check karo,check_appointment,Roman Urdu or mixed,v4/check_appointment/12,train
+Meri appointment kab hai?,check_appointment,Roman Urdu or mixed,v4/check_appointment/13,train
+"acha jee, meri appointment kab hai",check_appointment,Roman Urdu or mixed,v4/check_appointment/13,train
+"assalam o alaikum, meri appointment kab hai",check_appointment,Roman Urdu or mixed,v4/check_appointment/13,train
+"excuse me, meri appointment kab hai",check_appointment,Roman Urdu or mixed,v4/check_appointment/13,train
+"hello, meri appointment kab hai",check_appointment,Roman Urdu or mixed,v4/check_appointment/13,train
+jee meri appointment kab hai,check_appointment,Roman Urdu or mixed,v4/check_appointment/13,train
+matlab meri appointment kab hai,check_appointment,Roman Urdu or mixed,v4/check_appointment/13,train
+meri apointment kab hai,check_appointment,Roman Urdu or mixed,v4/check_appointment/13,train
+meri appointment kab hai please,check_appointment,Roman Urdu or mixed,v4/check_appointment/13,train
+meri appointment kab hai please bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/13,train
+meri appointment kab hai shukriya,check_appointment,Roman Urdu or mixed,v4/check_appointment/13,train
+meri appointment kab hai zara bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/13,train
+"sunain, meri appointment kab hai",check_appointment,Roman Urdu or mixed,v4/check_appointment/13,train
+Appointment confirm hai kya?,check_appointment,Roman Urdu or mixed,v4/check_appointment/14,train
+"acha jee, appointment confirm hai kya",check_appointment,Roman Urdu or mixed,v4/check_appointment/14,train
+apointment confirm hai kya,check_appointment,Roman Urdu or mixed,v4/check_appointment/14,train
+appointment confirm hai kya jee,check_appointment,Roman Urdu or mixed,v4/check_appointment/14,train
+appointment confirm hai kya please,check_appointment,Roman Urdu or mixed,v4/check_appointment/14,train
+appointment confirm hai kya please bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/14,train
+appointment confirm hai kya shukriya,check_appointment,Roman Urdu or mixed,v4/check_appointment/14,train
+appointment confirm hai kya zara bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/14,train
+"assalam o alaikum, appointment confirm hai kya",check_appointment,Roman Urdu or mixed,v4/check_appointment/14,train
+"excuse me, appointment confirm hai kya",check_appointment,Roman Urdu or mixed,v4/check_appointment/14,train
+"hello, appointment confirm hai kya",check_appointment,Roman Urdu or mixed,v4/check_appointment/14,train
+matlab appointment confirm hai kya,check_appointment,Roman Urdu or mixed,v4/check_appointment/14,train
+"sunain, appointment confirm hai kya",check_appointment,Roman Urdu or mixed,v4/check_appointment/14,train
+Kis doctor ke paas meri appointment hai?,check_appointment,Roman Urdu or mixed,v4/check_appointment/15,train
+"acha jee, kis doctor ke paas meri appointment hai",check_appointment,Roman Urdu or mixed,v4/check_appointment/15,train
+"assalam o alaikum, kis doctor ke paas meri appointment hai",check_appointment,Roman Urdu or mixed,v4/check_appointment/15,train
+"excuse me, kis doctor ke paas meri appointment hai",check_appointment,Roman Urdu or mixed,v4/check_appointment/15,train
+"hello, kis doctor ke paas meri appointment hai",check_appointment,Roman Urdu or mixed,v4/check_appointment/15,train
+jee kis doctor ke paas meri appointment hai,check_appointment,Roman Urdu or mixed,v4/check_appointment/15,train
+kis docter ke paas meri appointment hai,check_appointment,Roman Urdu or mixed,v4/check_appointment/15,train
+kis doctor ke paas meri apointment hai,check_appointment,Roman Urdu or mixed,v4/check_appointment/15,train
+kis doctor ke paas meri appointment hai please,check_appointment,Roman Urdu or mixed,v4/check_appointment/15,train
+kis doctor ke paas meri appointment hai please bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/15,train
+kis doctor ke paas meri appointment hai shukriya,check_appointment,Roman Urdu or mixed,v4/check_appointment/15,train
+kis doctor ke paas meri appointment hai zara bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/15,train
+"sunain, kis doctor ke paas meri appointment hai",check_appointment,Roman Urdu or mixed,v4/check_appointment/15,train
+uh kis doctor ke paas meri appointment hai,check_appointment,Roman Urdu or mixed,v4/check_appointment/15,train
+Kis time par appointment hai meri?,check_appointment,Roman Urdu or mixed,v4/check_appointment/16,train
+"acha jee, kis time par appointment hai meri",check_appointment,Roman Urdu or mixed,v4/check_appointment/16,train
+"assalam o alaikum, kis time par appointment hai meri",check_appointment,Roman Urdu or mixed,v4/check_appointment/16,train
+"excuse me, kis time par appointment hai meri",check_appointment,Roman Urdu or mixed,v4/check_appointment/16,train
+"hello, kis time par appointment hai meri",check_appointment,Roman Urdu or mixed,v4/check_appointment/16,train
+jee kis time par appointment hai meri,check_appointment,Roman Urdu or mixed,v4/check_appointment/16,train
+kis time par apointment hai meri,check_appointment,Roman Urdu or mixed,v4/check_appointment/16,train
+kis time par appointment hai meri please,check_appointment,Roman Urdu or mixed,v4/check_appointment/16,train
+kis time par appointment hai meri please bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/16,train
+kis time par appointment hai meri shukriya,check_appointment,Roman Urdu or mixed,v4/check_appointment/16,train
+kis time par appointment hai meri zara bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/16,train
+"sunain, kis time par appointment hai meri",check_appointment,Roman Urdu or mixed,v4/check_appointment/16,train
+uh kis time par appointment hai meri,check_appointment,Roman Urdu or mixed,v4/check_appointment/16,train
+Kal wali appointment check kar dein?,check_appointment,Roman Urdu or mixed,v4/check_appointment/19,train
+"acha jee, kal wali appointment check kar dein",check_appointment,Roman Urdu or mixed,v4/check_appointment/19,train
+"assalam o alaikum, kal wali appointment check kar dein",check_appointment,Roman Urdu or mixed,v4/check_appointment/19,train
+"excuse me, kal wali appointment check kar dein",check_appointment,Roman Urdu or mixed,v4/check_appointment/19,train
+"hello, kal wali appointment check kar dein",check_appointment,Roman Urdu or mixed,v4/check_appointment/19,train
+jee kal wali appointment check kar dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/19,train
+kal wali apointment check kar dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/19,train
+kal wali appointment check kar dein please,check_appointment,Roman Urdu or mixed,v4/check_appointment/19,train
+kal wali appointment check kar dein please bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/19,train
+kal wali appointment check kar dein shukriya,check_appointment,Roman Urdu or mixed,v4/check_appointment/19,train
+kal wali appointment check kar dein zara bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/19,train
+kal wali appointment chek kar dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/19,train
+"sunain, kal wali appointment check kar dein",check_appointment,Roman Urdu or mixed,v4/check_appointment/19,train
+uh kal wali appointment check kar dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/19,train
+Meri appointment ka status bata dein?,check_appointment,Roman Urdu or mixed,v4/check_appointment/20,train
+"acha jee, meri appointment ka status bata dein",check_appointment,Roman Urdu or mixed,v4/check_appointment/20,train
+"assalam o alaikum, meri appointment ka status bata dein",check_appointment,Roman Urdu or mixed,v4/check_appointment/20,train
+"excuse me, meri appointment ka status bata dein",check_appointment,Roman Urdu or mixed,v4/check_appointment/20,train
+"hello, meri appointment ka status bata dein",check_appointment,Roman Urdu or mixed,v4/check_appointment/20,train
+jee meri appointment ka status bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/20,train
+matlab meri appointment ka status bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/20,train
+meri apointment ka status bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/20,train
+meri appointment ka status bata dein please,check_appointment,Roman Urdu or mixed,v4/check_appointment/20,train
+meri appointment ka status bata dein shukriya,check_appointment,Roman Urdu or mixed,v4/check_appointment/20,train
+meri appointment ka status bata dein zara bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/20,train
+"sunain, meri appointment ka status bata dein",check_appointment,Roman Urdu or mixed,v4/check_appointment/20,train
+Reference number se check kar dein meri booking?,check_appointment,Roman Urdu or mixed,v4/check_appointment/22,train
+"acha jee, reference number se check kar dein meri booking",check_appointment,Roman Urdu or mixed,v4/check_appointment/22,train
+"assalam o alaikum, reference number se check kar dein meri booking",check_appointment,Roman Urdu or mixed,v4/check_appointment/22,train
+erm reference number se check kar dein meri booking,check_appointment,Roman Urdu or mixed,v4/check_appointment/22,train
+"excuse me, reference number se check kar dein meri booking",check_appointment,Roman Urdu or mixed,v4/check_appointment/22,train
+"hello, reference number se check kar dein meri booking",check_appointment,Roman Urdu or mixed,v4/check_appointment/22,train
+jee reference number se check kar dein meri booking,check_appointment,Roman Urdu or mixed,v4/check_appointment/22,train
+please reference number se check kar dein meri booking,check_appointment,Roman Urdu or mixed,v4/check_appointment/22,train
+reference number se check kar dein meri booking please bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/22,train
+reference number se check kar dein meri booking shukriya,check_appointment,Roman Urdu or mixed,v4/check_appointment/22,train
+reference number se check kar dein meri booking zara bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/22,train
+reference number se check kar dein meri buking,check_appointment,Roman Urdu or mixed,v4/check_appointment/22,train
+reference number se chek kar dein meri booking,check_appointment,Roman Urdu or mixed,v4/check_appointment/22,train
+"sunain, reference number se check kar dein meri booking",check_appointment,Roman Urdu or mixed,v4/check_appointment/22,train
+Meri purani appointment ka batao zara?,check_appointment,Roman Urdu or mixed,v4/check_appointment/23,train
+"acha jee, meri purani appointment ka batao zara",check_appointment,Roman Urdu or mixed,v4/check_appointment/23,train
+"assalam o alaikum, meri purani appointment ka batao zara",check_appointment,Roman Urdu or mixed,v4/check_appointment/23,train
+"excuse me, meri purani appointment ka batao zara",check_appointment,Roman Urdu or mixed,v4/check_appointment/23,train
+"hello, meri purani appointment ka batao zara",check_appointment,Roman Urdu or mixed,v4/check_appointment/23,train
+jee meri purani appointment ka batao zara,check_appointment,Roman Urdu or mixed,v4/check_appointment/23,train
+meri purani apointment ka batao zara,check_appointment,Roman Urdu or mixed,v4/check_appointment/23,train
+meri purani appointment ka batao zara please,check_appointment,Roman Urdu or mixed,v4/check_appointment/23,train
+meri purani appointment ka batao zara please bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/23,train
+meri purani appointment ka batao zara shukriya,check_appointment,Roman Urdu or mixed,v4/check_appointment/23,train
+meri purani appointment ka batao zara zara bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/23,train
+"sunain, meri purani appointment ka batao zara",check_appointment,Roman Urdu or mixed,v4/check_appointment/23,train
+uh meri purani appointment ka batao zara,check_appointment,Roman Urdu or mixed,v4/check_appointment/23,train
+Check the appointment i made yesterday?,check_appointment,English,v4/check_appointment/9,validation
+"acha jee, check the appointment I made yesterday",check_appointment,English,v4/check_appointment/9,validation
+"assalam o alaikum, check the appointment I made yesterday",check_appointment,English,v4/check_appointment/9,validation
+check the apointment I made yesterday,check_appointment,English,v4/check_appointment/9,validation
+check the appointment I made yesterday jee,check_appointment,English,v4/check_appointment/9,validation
+check the appointment I made yesterday please,check_appointment,English,v4/check_appointment/9,validation
+check the appointment I made yesterday please bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/9,validation
+check the appointment I made yesterday shukriya,check_appointment,English,v4/check_appointment/9,validation
+check the appointment I made yesterday zara bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/9,validation
+chek the appointment I made yesterday,check_appointment,English,v4/check_appointment/9,validation
+"excuse me, check the appointment I made yesterday",check_appointment,English,v4/check_appointment/9,validation
+"hello, check the appointment I made yesterday",check_appointment,English,v4/check_appointment/9,validation
+matlab check the appointment I made yesterday,check_appointment,English,v4/check_appointment/9,validation
+"sunain, check the appointment I made yesterday",check_appointment,English,v4/check_appointment/9,validation
+Meri booking ki details bata dein?,check_appointment,Roman Urdu or mixed,v4/check_appointment/17,validation
+"acha jee, meri booking ki details bata dein",check_appointment,Roman Urdu or mixed,v4/check_appointment/17,validation
+"assalam o alaikum, meri booking ki details bata dein",check_appointment,Roman Urdu or mixed,v4/check_appointment/17,validation
+"excuse me, meri booking ki details bata dein",check_appointment,Roman Urdu or mixed,v4/check_appointment/17,validation
+"hello, meri booking ki details bata dein",check_appointment,Roman Urdu or mixed,v4/check_appointment/17,validation
+jee meri booking ki details bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/17,validation
+meri booking ki details bata dein please,check_appointment,Roman Urdu or mixed,v4/check_appointment/17,validation
+meri booking ki details bata dein shukriya,check_appointment,Roman Urdu or mixed,v4/check_appointment/17,validation
+meri booking ki details bata dein zara bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/17,validation
+meri buking ki details bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/17,validation
+"sunain, meri booking ki details bata dein",check_appointment,Roman Urdu or mixed,v4/check_appointment/17,validation
+woh meri booking ki details bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/17,validation
+Main ne appointment li thi us ka batao?,check_appointment,English,v4/check_appointment/18,validation
+"acha jee, main ne appointment li thi us ka batao",check_appointment,English,v4/check_appointment/18,validation
+"assalam o alaikum, main ne appointment li thi us ka batao",check_appointment,English,v4/check_appointment/18,validation
+"excuse me, main ne appointment li thi us ka batao",check_appointment,English,v4/check_appointment/18,validation
+"hello, main ne appointment li thi us ka batao",check_appointment,English,v4/check_appointment/18,validation
+jee main ne appointment li thi us ka batao,check_appointment,English,v4/check_appointment/18,validation
+main ne apointment li thi us ka batao,check_appointment,English,v4/check_appointment/18,validation
+main ne appointment li thi us ka batao please,check_appointment,English,v4/check_appointment/18,validation
+main ne appointment li thi us ka batao please bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/18,validation
+main ne appointment li thi us ka batao shukriya,check_appointment,English,v4/check_appointment/18,validation
+main ne appointment li thi us ka batao zara bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/18,validation
+"sunain, main ne appointment li thi us ka batao",check_appointment,English,v4/check_appointment/18,validation
+uh main ne appointment li thi us ka batao,check_appointment,English,v4/check_appointment/18,validation
+Jo appointment book ki thi wo kab hai?,check_appointment,Roman Urdu or mixed,v4/check_appointment/21,validation
+"acha jee, jo appointment book ki thi wo kab hai",check_appointment,Roman Urdu or mixed,v4/check_appointment/21,validation
+"assalam o alaikum, jo appointment book ki thi wo kab hai",check_appointment,Roman Urdu or mixed,v4/check_appointment/21,validation
+"excuse me, jo appointment book ki thi wo kab hai",check_appointment,Roman Urdu or mixed,v4/check_appointment/21,validation
+"hello, jo appointment book ki thi wo kab hai",check_appointment,Roman Urdu or mixed,v4/check_appointment/21,validation
+jee jo appointment book ki thi wo kab hai,check_appointment,Roman Urdu or mixed,v4/check_appointment/21,validation
+jo apointment book ki thi wo kab hai,check_appointment,Roman Urdu or mixed,v4/check_appointment/21,validation
+jo appointment book ki thi wo kab hai please,check_appointment,Roman Urdu or mixed,v4/check_appointment/21,validation
+jo appointment book ki thi wo kab hai please bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/21,validation
+jo appointment book ki thi wo kab hai shukriya,check_appointment,Roman Urdu or mixed,v4/check_appointment/21,validation
+jo appointment book ki thi wo kab hai zara bata dein,check_appointment,Roman Urdu or mixed,v4/check_appointment/21,validation
+"sunain, jo appointment book ki thi wo kab hai",check_appointment,Roman Urdu or mixed,v4/check_appointment/21,validation
+woh jo appointment book ki thi wo kab hai,check_appointment,Roman Urdu or mixed,v4/check_appointment/21,validation

@@ -392,6 +392,22 @@ def age_years(text):
     text = re.sub(
         r"\s+(?:years?(?: old)?|yrs?|سال(?: ہے)?|saal(?: ka| ki)?(?: hai)?)$", "", text
     ).strip()
+    # Roman Urdu ages: "bees saal", "meri umar pachis hai", "tees".
+    text = re.sub(r"^(?:meri |uski |unki )?umar ", "", text)
+    text = re.sub(r"\s+hai$", "", text).strip()
+    urdu_age = {
+        "das": 10, "gyarah": 11, "barah": 12, "terah": 13, "chaudah": 14,
+        "pandrah": 15, "solah": 16, "satrah": 17, "atharah": 18,
+        "unnees": 19, "bees": 20, "ikkees": 21, "baees": 22, "taees": 23,
+        "chaubees": 24, "pachis": 25, "chhabbees": 26, "sattaees": 27,
+        "athaeis": 28, "untees": 29, "tees": 30, "iktees": 31,
+        "battees": 32, "taintees": 33, "chauntees": 34, "paintees": 35,
+        "chhattees": 36, "saintees": 37, "artees": 38, "untaalees": 39,
+        "chalees": 40, "pachaas": 50, "saath": 60, "sattar": 70,
+        "assi": 80, "navay": 90, "sau": 100,
+    }
+    if text in urdu_age:
+        return urdu_age[text]
     if re.fullmatch(r"\d{1,3}", text):
         n = int(text)
     else:

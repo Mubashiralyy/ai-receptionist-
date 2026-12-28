@@ -122,39 +122,440 @@ def recap(s):
     return f"Please confirm. {s['action'].capitalize()} the appointment for {s['name']} with Dr {s['doctor_name']} on {start:%d %B %Y at %I:%M %p}, Pakistan time.{fee} Say yes to confirm or no to stop."
 
 
+# --- Existing appointments: check, and finding one without a reference -----
+# Callers are never asked to dictate a mobile number for these flows: it
+# takes too long and recognition mangles it. A reference plus the patient
+# name verifies a visit; without a reference, name plus age finds it.
+
+MENU = (
+    "I can help with five things: one, book a new appointment; two, check "
+    "an existing appointment; three, reschedule; four, cancel; or five, "
+    "fees and clinic timings. Which one would you like?"
+)
+
+_APPT = r"(?:app?ointments?|booking|visit)"
+CHECK_REQUEST = re.compile(
+    r"\b(?:check|chek|confirm|verify|see|view|show|status of|details of)\b[^.?!]*\b"
+    + _APPT
+    + r"\b(?!\s*(?:times?|slots?|availability|openings?))"
+    r"|\b(?:my|previous|existing|upcoming|purani|pehli|kal wali|meri)\b[^.?!]*\b"
+    + _APPT
+    + r"\b[^.?!]*\b(?:check|chek|confirm|details|status|when|kab|kis|what time|which doctor|bata\w*|hai kya)\b"
+    r"|\bwhen is my " + _APPT + r"\b"
+    r"|\bwhat time is my " + _APPT + r"\b"
+    r"|\bwhich doctor\b[^.?!]*\bmy " + _APPT + r"\b"
+    r"|\bis my " + _APPT + r" confirmed\b"
+    r"|\bmeri " + _APPT + r" kab hai\b"
+    r"|\b" + _APPT + r" kab hai(?: meri)?\b"
+    r"|\bkis (?:doctor|time|din)\b[^.?!]*\b" + _APPT + r"\b"
+    r"|\b" + _APPT + r" confirm hai(?: kya)?\b"
+    r"|\b" + _APPT + r" ki details bata\w*\b"
+    r"|\bmain ne " + _APPT + r" li thi\b"
+    r"|\bmaine " + _APPT + r" li thi\b"
+    r"|\breference(?: number)? se check\b"
+    r"|\bkal wali " + _APPT + r"\b"
+)
+FORGOT_REF = re.compile(
+    r"\b(?:reference|refrence|booking number)\b[^.?!]*\b(?:yaad nahi|nahi yaad|bhool\w*|nahi pata|nahi hai|don't remember|do not remember|forgot|not remember|nahi mil raha)\b"
+    r"|\b(?:i )?(?:don't|do not|dont) remember\b"
+    r"|\b(?:i )?(?:forgot|forget) (?:the |my )?(?:reference|booking number|it)\b"
+    r"|\b(?:reference )?(?:yaad nahi|nahi yaad|bhool gaya|bhool gayi|bhool gaye)\b"
+    r"|\bmere paas reference nahi\b"
+    r"|\bname (?:and|aur) age se\b|\bnaam (?:and|aur) (?:age|umar) se\b"
+)
+VAGUE_OPENING = re.compile(
+    r"^(?:(?:hello|hi|assalam o alaikum|salam|jee|ji)[, ]+)?(?:"
+    r"mujhe kuch poochna hai|mujhe kuch poochna tha|kuch poochna hai|kuch poochna tha|"
+    r"i have a question|i wanted to ask something|can i ask something|"
+    r"mujhe madad chahiye|help chahiye|i need (?:some )?help|can you help me|"
+    r"mujhe information chahiye|kuch kaam hai|baat karni hai|"
+    r"i need some information|mujhe kuch maloom karna hai)(?: please)?$"
+)
+WANT_VISIT = re.compile(
+    r"\b(?:doctor se milna hai|doctor ko dikhana hai|doctor ke paas jana hai|"
+    r"checkup karwana hai|check up karwana hai|muaina karwana hai|"
+    r"i (?:need|want|would like) to see (?:a |the )?doctor|"
+    r"i (?:need|want) a check ?up|doctor se appointment chahiye)\b"
+)
+FEE_FOLLOWUP = re.compile(
+    r"^(?:aur |and |to )?(?:fees?|charges?|kitni fees?|fees? kitni(?: hai)?)(?: hai| hain)?$"
+)
+# Clear action words route deterministically, even before the retrained
+# model is installed; ML/LLM understanding handles everything fuzzier.
+RESCHEDULE_REQUEST = re.compile(
+    r"\b(?:reschedule|rebook|postpone)\b"
+    r"|\b(?:move|change|shift|swap)\b[^.?!]*\b(?:appointment|booking|visit|time|date|day)\b"
+    r"|\b(?:appointment|booking|time|date|din)\b[^.?!]*\b(?:badal\w*|tabdeel|aage kar|dusre din|dusra din)\b"
+    r"|\btime badal\w*\b"
+)
+CANCEL_REQUEST = re.compile(
+    r"\b(?:cancel|cansel|mansookh)\b[^.?!]*\b(?:appointment|booking|visit|slot|number)?\b"
+    r"|\b(?:appointment|booking)\b[^.?!]*\b(?:cancel|khatam kar|mansookh)\b"
+)
+BOOK_REQUEST = re.compile(
+    r"\b(?:book|make|schedule|reserve)\b[^.?!]*\b(?:appointment|booking|visit|slot|checkup)\b"
+    r"|\bappointment\b[^.?!]*\b(?:leni|lena|chahiye|book kar|kar dein|kar do|laga dein)\b"
+    r"|\bnumber laga dein\b"
+)
+NEGATED_ACTION = re.compile(
+    r"\b(?:do not|don't|dont|never|not|nahi|nahin)\b[^.?!]*"
+    r"\b(?:cancel|reschedule|book|change|move)\b"
+    r"|\b(?:cancel|reschedule|book)\b[^.?!]*\b(?:nahi|nahin|mat)\b"
+)
+
+
+def _visit_start(a):
+    start = a["starts"]
+    return start if isinstance(start, datetime) else datetime.fromisoformat(str(start))
+
+
+def _serialise_visit(a):
+    out = {}
+    for key, value in a.items():
+        out[key] = value.isoformat() if hasattr(value, "isoformat") else value
+    return out
+
+
+def present_visit(db, call, a):
+    """Read back a verified visit exactly as stored, then offer next steps."""
+    s = call["state"]
+    start = _visit_start(a)
+    status = a.get("status") or "Booked"
+    can_change = start > now() and status in ("Booked", "Confirmed")
+    s["checked"] = _serialise_visit(a)
+    s["can_change"] = can_change
+    s.pop("lookup_options", None)
+    if s.get("action") in ("cancel", "reschedule") and can_change:
+        s.update(
+            visit_id=a["id"],
+            patient=a["patient_id"],
+            doctor=a["doctor_id"],
+            doctor_name=a["doctor"],
+            doctor_fee=a.get("doctor_fee"),
+            name=a["name"],
+            starts=start.isoformat(),
+            expected=start.isoformat(),
+        )
+        if s["action"] == "cancel":
+            return recap(s)
+        s["step"] = "date"
+        if s.get("day"):
+            return offer(db, call, date.fromisoformat(s["day"]))
+        return DATE
+    s["step"] = "checked"
+    call["intent"] = "check_appointment"
+    fee = (
+        f" The consultation fee is {a['doctor_fee']:,} rupees."
+        if a.get("doctor_fee")
+        else ""
+    )
+    specialty = f" ({a['specialty']})" if a.get("specialty") else ""
+    reference = a.get("voice_reference") or a["id"]
+    if can_change:
+        lead = (
+            f"I found it. {a['name']} has an appointment with Dr {a['doctor']}"
+            f"{specialty} on {start:%A, %d %B %Y at %I:%M %p}, Pakistan time. "
+            f"Status: {status}.{fee} Reference {reference}."
+        )
+        offer_text = (
+            " Would you like to reschedule it, cancel it, or is there "
+            "anything else I can help with?"
+        )
+    else:
+        if status == "Cancelled":
+            what = "was cancelled"
+        elif status in ("Completed", "No-show"):
+            what = f"is marked {status.lower()}"
+        else:
+            what = "has already passed"
+        lead = (
+            f"I found it. {a['name']}'s appointment with Dr {a['doctor']}"
+            f"{specialty} was on {start:%A, %d %B %Y at %I:%M %p}, Pakistan "
+            f"time, and it {what}.{fee} Reference {reference}."
+        )
+        offer_text = (
+            " Would you like to book a new appointment, or is there "
+            "anything else I can help with?"
+        )
+    if s.get("draft"):
+        offer_text += " Or say continue booking to go back to your new booking."
+    return lead + offer_text
+
+
+def verify_failed(call):
+    """Generic failure with real alternatives; never loop the same request."""
+    s = call["state"]
+    s["step"] = "verify_failed"
+    call["intent"] = "verify_failed"
+    return (
+        "I couldn't verify that appointment, and no changes have been made. "
+        "I can try again with the reference number, find it by patient name "
+        "and age, save a message for staff, or book a new appointment. "
+        "Which would you like?"
+    )
+
+
 def verify_visit(db, call):
     s = call["state"]
     a = one(
         db,
-        """select a.id,a.patient_id,a.doctor_id,a.starts,p.name,d.name doctor,d.fee doctor_fee from appointments a
-    join doctors d on d.id=a.doctor_id join patients p on p.id=a.patient_id
+        """select a.id,a.patient_id,a.doctor_id,a.starts,a.status,a.voice_reference,
+    a.age_at_booking,p.name,p.dob,p.reported_age,p.age_on,
+    d.name doctor,d.fee doctor_fee,sp.name specialty from appointments a
+    join doctors d on d.id=a.doctor_id join specialties sp on sp.id=d.specialty_id
+    join patients p on p.id=a.patient_id
     where ((a.voice_reference is null and a.id=:ref and p.dob=:dob)
-       or (a.voice_reference=:ref and lower(p.name)=lower(:patient_name)))
-       and p.phone=:phone and a.starts>now() and a.status in ('Booked','Confirmed')""",
+       or (a.voice_reference=:ref and lower(p.name)=lower(:patient_name)))""",
         ref=s["ref"],
-        phone=s["phone"],
         dob=s.get("dob"),
         patient_name=s.get("verify_name"),
     )
     if not a:
-        s.clear()
-        return "I couldn't verify that request. No changes made. Please ask for staff assistance."
-    s.update(
-        visit_id=a["id"],
-        patient=a["patient_id"],
-        doctor=a["doctor_id"],
-        doctor_name=a["doctor"],
-        doctor_fee=a.get("doctor_fee"),
-        name=a["name"],
-        starts=a["starts"].isoformat(),
-        expected=a["starts"].isoformat(),
+        return verify_failed(call)
+    return present_visit(db, call, a)
+
+
+def _age_matches(a, age):
+    if a.get("age_at_booking") == age:
+        return True
+    today = now().date()
+    dob = a.get("dob")
+    if dob:
+        if isinstance(dob, str):
+            dob = date.fromisoformat(dob)
+        years = today.year - dob.year - int((today.month, today.day) < (dob.month, dob.day))
+        return years == age
+    reported, age_on = a.get("reported_age"), a.get("age_on")
+    if reported is None or not age_on:
+        return False
+    if isinstance(age_on, str):
+        age_on = date.fromisoformat(age_on)
+    elapsed = today.year - age_on.year
+    months = (today - age_on).days
+    difference = age - reported
+    return max(0, elapsed - 1) <= difference <= min(elapsed + 1, (months + 364) // 365)
+
+
+def find_by_name_age(db, call):
+    """Name + age lookup for callers who do not remember their reference."""
+    s = call["state"]
+    found = rows(
+        db,
+        """select a.id,a.patient_id,a.doctor_id,a.starts,a.status,a.voice_reference,
+    a.age_at_booking,p.name,p.dob,p.reported_age,p.age_on,
+    d.name doctor,d.fee doctor_fee,sp.name specialty from appointments a
+    join doctors d on d.id=a.doctor_id join specialties sp on sp.id=d.specialty_id
+    join patients p on p.id=a.patient_id
+    where lower(p.name)=lower(:patient_name) order by a.starts""",
+        patient_name=s.get("verify_name"),
     )
-    if s["action"] == "cancel":
-        return recap(s)
-    s["step"] = "date"
-    if s.get("day"):
-        return offer(db, call, date.fromisoformat(s["day"]))
-    return DATE
+    found = [a for a in found if _age_matches(a, s.get("age"))]
+    if s.get("action") in ("cancel", "reschedule"):
+        found = [
+            a for a in found
+            if _visit_start(a) > now() and a.get("status") in ("Booked", "Confirmed")
+        ]
+    else:
+        upcoming = [a for a in found if _visit_start(a) > now()]
+        past = [a for a in found if _visit_start(a) <= now()]
+        found = upcoming + past[::-1]
+    if not found:
+        return verify_failed(call)
+    if len(found) == 1:
+        return present_visit(db, call, found[0])
+    options = found[:3]
+    s["lookup_options"] = [_serialise_visit(a) for a in options]
+    s["step"] = "lookup_pick"
+    call["intent"] = "check_appointment"
+    labels = []
+    for i, a in enumerate(options, 1):
+        start = _visit_start(a)
+        labels.append(
+            f"{i}: Dr {a['doctor']} on {start:%A, %d %B at %I:%M %p} ({a.get('status') or 'Booked'})"
+        )
+    return (
+        "I found more than one appointment for that name and age. "
+        + ". ".join(labels)
+        + ". Which one? You can say the number or the doctor's name."
+    )
+
+
+def start_existing(call, action, text=""):
+    s = call["state"]
+    draft = s.get("draft")
+    day = parse_day(text) if action == "reschedule" else None
+    s.clear()
+    s.update(
+        step="ref",
+        action=action,
+        day=day.isoformat() if day else None,
+    )
+    if draft:
+        s["draft"] = draft
+    remember_period(s, text)
+    call["intent"] = {
+        "check": "check_appointment",
+        "cancel": "cancel_appointment",
+        "reschedule": "reschedule_appointment",
+    }[action]
+    return PERSONAL["ref"]
+
+
+def start_alternative(call, text=""):
+    """Reference forgotten: find the visit by patient name and age instead."""
+    s = call["state"]
+    s["lookup"] = True
+    s.pop("ref", None)
+    s.pop("dob", None)
+    name = None
+    intro = re.search(
+                r"\b(?:my name is|mera naam) (.+?)(?: hai|,| and | but |$)", text
+            )
+    if intro:
+        name = patient_name(intro[1].strip())
+    if not name and not FORGOT_REF.search(text):
+        name = patient_name(text)
+    if name:
+        s["verify_name"] = name
+        s["step"] = "lookup_age"
+        return (
+            f"No problem, I can find it by name and age. I have the name as "
+            f"{name}. How old is the patient?"
+        )
+    s.pop("verify_name", None)
+    s["step"] = "lookup_name"
+    return (
+        "No problem at all. I can find it by patient name and age instead. "
+        "What full name was used for this appointment?"
+    )
+
+
+def menu_reply(call, lead="Of course. "):
+    call["state"]["step"] = "menu"
+    call["intent"] = "menu"
+    return lead + MENU
+
+
+def _restore_draft(call):
+    s = call["state"]
+    draft = s.pop("draft", None)
+    if not draft:
+        return None
+    s.clear()
+    s.update(draft)
+    return resume_draft(call)
+
+
+def handle_menu(db, call, text):
+    s = call["state"]
+    if re.search(r"\b(?:staff|human|operator|message)\b", text):
+        s.pop("step", None)
+        return staff_message(call)
+    if CHECK_REQUEST.search(text) or re.fullmatch(
+        r"(?:two|2|second|doosra|dusra|check|check appointment|existing appointment|previous appointment)(?: please)?",
+        text,
+    ):
+        return start_existing(call, "check", text)
+    if re.search(r"\b(?:reschedule|move|change|shift|badal)\b", text) or re.fullmatch(
+        r"(?:three|3|third|teesra)(?: please)?", text
+    ):
+        return start_existing(call, "reschedule", text)
+    if re.search(r"\b(?:cancel|delete|call off)\b", text) or re.fullmatch(
+        r"(?:four|4|fourth|chautha)(?: please)?", text
+    ):
+        return start_existing(call, "cancel", text)
+    if re.fullmatch(
+        r"(?:five|5|fifth|panchwan|fees?|timings?|fees and timings|clinic timings)(?: please)?",
+        text,
+    ) or FEE_FOLLOWUP.match(text):
+        hours = faq(db, HOURS) or ""
+        s.update(step="details", purpose="consultation_fees")
+        return (
+            (hours + " " if hours else "")
+            + "For fees, which department or doctor are you asking about?"
+        )
+    if re.search(r"\b(?:book|new appointment|appointment leni|appointment lena)\b", text) or re.fullmatch(
+        r"(?:one|1|first|pehla)(?: please)?", text
+    ):
+        s.clear()
+        s.update(action="book", step="concern")
+        remember_period(s, text)
+        return choose_doctor(db, call, find_doctors(db, text), parse_day(text), text)
+    if text in {"no", "no thanks", "nothing", "that's all", "thanks", "thank you"}:
+        s.clear()
+        call["outcome"] = "Ended"
+        return "Thank you for calling MediCare. Goodbye."
+    return "Sorry, I didn't catch that. " + MENU
+
+
+def handle_checked(db, call, text):
+    s = call["state"]
+    if s.get("draft") and re.search(
+        r"\b(?:continue|resume|back to|go back)\b.*\b(?:booking|appointment|new)\b|\bcontinue booking\b",
+        text,
+    ):
+        return _restore_draft(call)
+    if re.search(r"\b(?:staff|human|operator|message)\b", text):
+        return staff_message(call)
+    if CHECK_REQUEST.search(text) or re.search(
+        r"\b(?:check again|dusri appointment check|another appointment check)\b", text
+    ):
+        return start_existing(call, "check", text)
+    if s.get("can_change") and re.search(
+        r"\b(?:reschedule|move|change|shift|badal|dusre din|another day)\b", text
+    ):
+        s["action"] = "reschedule"
+        day = parse_day(text)
+        s["day"] = day.isoformat() if day else None
+        remember_period(s, text)
+        return present_visit(db, call, s["checked"])
+    if s.get("can_change") and re.search(r"\b(?:cancel|delete|call off)\b", text):
+        s["action"] = "cancel"
+        return present_visit(db, call, s["checked"])
+    if FEE_FOLLOWUP.match(text) or re.search(r"\b(?:fees?|cost|charge)\b", text):
+        fee = (s.get("checked") or {}).get("doctor_fee")
+        if fee:
+            return f"The consultation fee is {fee:,} rupees. Anything else I can help with?"
+    if re.search(r"\b(?:book|new appointment|nayi appointment|another appointment)\b", text):
+        draft = s.get("draft")
+        s.clear()
+        s.update(action="book", step="concern")
+        if draft:
+            s["draft"] = draft
+        return choose_doctor(db, call, find_doctors(db, text), parse_day(text), text)
+    if text in {
+        "no", "no thanks", "no thank you", "nothing", "nothing else",
+        "that's all", "thanks", "thank you", "okay", "ok", "theek hai",
+    }:
+        if s.get("draft"):
+            return _restore_draft(call)
+        s.clear()
+        return "You're welcome. Is there anything else I can help with?"
+    return (
+        "Would you like to reschedule it, cancel it, book a new appointment, "
+        "or is there something else?"
+        if s.get("can_change")
+        else "Would you like to book a new appointment, or is there something else?"
+    )
+
+
+def handle_verify_failed(db, call, text):
+    s = call["state"]
+    if re.search(r"\b(?:staff|human|operator|message)\b", text):
+        return staff_message(call)
+    if re.search(r"\b(?:name|naam|age|umar|find|dhoond|dhund)\b", text):
+        return start_alternative(call, text)
+    if re.search(r"\b(?:reference|try again|dobara|again)\b", text):
+        s["step"] = "ref"
+        s.pop("lookup", None)
+        return PERSONAL["ref"]
+    if re.search(r"\b(?:book|new appointment|nayi appointment)\b", text):
+        s.clear()
+        s.update(action="book", step="concern")
+        return choose_doctor(db, call, find_doctors(db, text), parse_day(text), text)
+    if s.get("draft") and re.search(r"\b(?:continue|resume|back)\b", text):
+        return _restore_draft(call)
+    return menu_reply(call, "No problem. ")
 
 
 def commit_request(db, s, call):
@@ -235,7 +636,13 @@ INTERRUPTION = re.compile(
     r"leave a message|how are you|who are you|where is|what is|what are|do you|can you|kitn\w*)\b"
 )
 PERSONAL = {
-    "ref": "Please give your booking reference.",
+    "ref": "Please give your booking reference. If you don't remember it, just say so and I will find it by name and age.",
+    "lookup_name": "What full name was used for this appointment?",
+    "lookup_age": "How old is the patient?",
+    "lookup_pick": "Which appointment? You can say the number or the doctor's name.",
+    "checked": "Would you like to reschedule it, cancel it, or is there anything else?",
+    "menu": "Which one would you like: book, check, reschedule, cancel, or fees and timings?",
+    "verify_failed": "Would you like to try the reference again, find it by name and age, speak to staff, or book a new appointment?",
     "name": "What's the patient's name?",
     "phone": "And what's the best mobile number? You can say it in parts, starting with zero three.",
     "age": "How old is the patient?",
@@ -524,6 +931,7 @@ def _respond(db, call, raw):
         "check_audio",
         "social",
         "composed",
+        "llm_slots",
     ):
         call.pop(key, None)
     s = call["state"]
@@ -583,6 +991,14 @@ def _respond(db, call, raw):
         if decision == "ask":
             return offer_line(call, requested=True)
         return after_contact(call)
+    if call.get("route") == "menu" and not step:
+        return menu_reply(call)
+    if step == "menu":
+        return handle_menu(db, call, text)
+    if step == "checked":
+        return handle_checked(db, call, text)
+    if step == "verify_failed":
+        return handle_verify_failed(db, call, text)
     if (
         step == "confirm"
         and s.get("action") == "book"
@@ -607,6 +1023,123 @@ def _respond(db, call, raw):
         return answer
     if wants_to_resume(original, s):
         return resume_draft(call)
+    if s.get("action") in ("check", "cancel", "reschedule") and step in (
+        "ref", "verify_name", "dob", "lookup_name", "lookup_age",
+    ):
+        if FORGOT_REF.search(text) or FORGOT_REF.search(original.lower()):
+            return start_alternative(call, text)
+        if step == "ref" and not digits(text) and not QUESTION.search(text):
+            # Caller gave a name instead of a reference: use it, do not loop.
+            if patient_name(text):
+                return start_alternative(call, text)
+    if (
+        step != "confirm"
+        and CHECK_REQUEST.search(text)
+        and not re.search(
+            r"\b(?:cancel|reschedule|book a new|new appointment)\b", text
+        )
+    ):
+        if step and s.get("action") == "book":
+            draft = {k: v for k, v in s.items() if k != "draft"}
+            s.clear()
+            s["draft"] = draft
+        return start_existing(call, "check", text)
+    if not NEGATED_ACTION.search(text) and step not in (
+        "ref", "verify_name", "dob", "lookup_name", "lookup_age", "lookup_pick",
+    ):
+        existing_action = None
+        if re.search(r"\b(?:how do i|how to|policy|procedure)\b", text):
+            existing_action = None
+        elif RESCHEDULE_REQUEST.search(text):
+            existing_action = "reschedule"
+        elif CANCEL_REQUEST.search(text):
+            existing_action = "cancel"
+        if existing_action and s.get("action") != existing_action:
+            if step and s.get("action") == "book":
+                draft = {k: v for k, v in s.items() if k != "draft"}
+                s.clear()
+                s["draft"] = draft
+            return start_existing(call, existing_action, text)
+        if (
+            not step
+            and BOOK_REQUEST.search(text)
+            and not re.search(
+                r"\b(?:two|three|four|both|do|teen|char|dono|bachon|children|kids)\b",
+                text,
+            )
+        ):
+            s.clear()
+            s.update(action="book", step="concern")
+            remember_period(s, text)
+            call["intent"] = "book_appointment"
+            return choose_doctor(
+                db, call, find_doctors(db, text), parse_day(text), text
+            )
+    if not step and VAGUE_OPENING.match(text):
+        return menu_reply(call)
+    if not step and WANT_VISIT.search(text):
+        s.clear()
+        s.update(action="book", step="concern")
+        remember_period(s, text)
+        call["intent"] = "book_appointment"
+        return choose_doctor(db, call, find_doctors(db, text), parse_day(text), text)
+    if FEE_FOLLOWUP.match(text):
+        doctor_id = s.get("doctor") or s.get("last_doctor")
+        docs = (
+            [d for d in active_doctors(db) if d["id"] == doctor_id]
+            if doctor_id else []
+        )
+        if docs:
+            answer = doctor_info(s, docs, "consultation_fees")
+            return resume(call, answer) if step else answer + " Anything else I can help with?"
+        if not step:
+            s.update(step="details", purpose="consultation_fees")
+            return prompt(call, "concern")
+    if not step and re.fullmatch(
+        r"(?:aur )?(?:kal|tomorrow|shaam ko|evening mein|subah ko|morning mein)"
+        r"(?: ho sakta hai| ho sakti hai| milega| milegi| available hai)?",
+        text,
+    ):
+        s.clear()
+        s.update(action="book", step="concern")
+        if "kal" in text or "tomorrow" in text:
+            s["day"] = (now().date() + timedelta(days=1)).isoformat()
+        if "shaam" in text or "evening" in text:
+            s["period"] = "evening"
+        if "subah" in text or "morning" in text:
+            s["period"] = "morning"
+        call["intent"] = "book_appointment"
+        return prompt(call, "concern")
+    if re.fullmatch(
+        r"(?:koi )?(?:dusra|doosra|another|different|other) doctor(?: hai| milega)?",
+        text,
+    ):
+        if step in ("slot", "date", "concern") and s.get("doctor"):
+            docs = [
+                d for d in active_doctors(db)
+                if d["id"] != s["doctor"]
+                and d.get("specialty") == s.get("doctor_specialty", d.get("specialty"))
+            ]
+            current = [d for d in active_doctors(db) if d["id"] == s["doctor"]]
+            if current:
+                docs = [
+                    d for d in active_doctors(db)
+                    if d["id"] != s["doctor"]
+                    and d.get("specialty") == current[0].get("specialty")
+                ]
+            if docs:
+                for key in ("schedules", "choices", "choice_doctors", "shown",
+                            "slot_summary", "starts"):
+                    s.pop(key, None)
+                day = date.fromisoformat(s["day"]) if s.get("day") else None
+                return choose_doctor(db, call, docs, day, text)
+            return resume(
+                call,
+                "There is only one active doctor in that department right now.",
+            ) if step else "Which department are you asking about?"
+        if not step:
+            return "Which department or specialty are you asking about?"
+
     plan, answer = call.get("plan") or (None, "")
     if step != "message" and not (
         medical_question(text) or call.get("route") == "medical_question"
@@ -963,7 +1496,8 @@ def _respond(db, call, raw):
     ):
         return continue_step(db, call, text)
     if (
-        step in {"age", "phone", "name", "verify_name", "ref", "dob"}
+        step in {"age", "phone", "name", "verify_name", "ref", "dob",
+                 "lookup_name", "lookup_age", "lookup_pick"}
         and call.get("route") == "continue"
         and not (QUESTION.search(text) or INTERRUPTION.search(text))
     ):
@@ -1058,40 +1592,35 @@ def _respond(db, call, raw):
         if intent == "wellbeing":
             return resume(call, "I'm doing well, thanks for asking!")
         return "I may have missed the question. Could you say it a different way?"
-    if intent in (
-        "greeting",
-        "wellbeing",
-        "thanks",
-        "other",
-        "clarify",
-        "clarify_action",
-    ):
-        if intent in {"other", "clarify"} and call.get("route") == "chat":
-            call["casual"] = "chat"
-        if s.get("unclear", 0) >= 2:
-            s.pop("unclear", None)
-            return (
-                "Sorry, I am having trouble understanding. You can say book "
-                "an appointment, ask about fees or clinic timings, or say "
-                "speak to staff and I will save a message for them."
-            )
-        return prompt(call, intent)
-    if intent in ("cancel_appointment", "reschedule_appointment"):
-        day = parse_day(text) if intent == "reschedule_appointment" else None
-        s.clear()
-        s.update(
-            step="ref", action=OPERATIONS[intent], day=day.isoformat() if day else None
+    if intent in ("other", "clarify", "clarify_action"):
+        s.pop("unclear", None)
+        return menu_reply(
+            call, "Sorry, I want to make sure I help with the right thing. "
         )
-        remember_period(s, text)
-        return PERSONAL["ref"]
+    if intent in ("greeting", "wellbeing", "thanks"):
+        return prompt(call, intent)
+    if intent in ("check_appointment", "cancel_appointment", "reschedule_appointment"):
+        return start_existing(call, OPERATIONS[intent], text)
     if intent in ("book_appointment", "doctor_availability"):
-        day = parse_day(text)
+        slots = call.pop("llm_slots", {})
+        day = parse_day(text) or (
+            parse_day(slots["day"]) if slots.get("day") else None
+        )
         doctors = contextual_doctors(db, s, text)
+        if not doctors and slots.get("specialty"):
+            doctors = find_doctors(db, slots["specialty"])
         s.clear()
         s.update(action="book", step="concern", day=day.isoformat() if day else None)
         remember_period(s, text)
+        if slots.get("period") and not s.get("period"):
+            s["period"] = slots["period"]
         return choose_doctor(db, call, doctors, day, text)
     if intent in ("consultation_fees", "doctor_information"):
+        slots = call.pop("llm_slots", {})
+        if slots.get("specialty"):
+            docs = find_doctors(db, slots["specialty"])
+            if docs:
+                return resume(call, doctor_info(s, docs, intent))
         s.update(step="details", purpose=intent)
         return prompt(call, "concern")
     return prompt(call, "clarify")
@@ -1104,7 +1633,8 @@ def resume(call, facts):
         # with everything already collected preserved.
         if step == "confirm" and call["state"].get("starts"):
             return facts + " Back to your booking. " + recap(call["state"])
-        return facts + " Back to your booking. " + PERSONAL[step]
+        back = "booking" if call["state"].get("action") == "book" else "appointment"
+        return facts + f" Back to your {back}. " + PERSONAL[step]
     if step == "visit":
         return facts + " Would you like me to check appointment times?"
     return prompt(
@@ -1182,6 +1712,7 @@ def information(db, call, text, intent):
         "clarify_action",
         "cancel_appointment",
         "reschedule_appointment",
+        "check_appointment",
     ):
         return None
     services = rows(
@@ -1289,9 +1820,18 @@ def continue_step(db, call, text):
     if step == "ref":
         ref = digits(text)
         if not 1 <= len(ref) <= 9:
-            return "Please say the numeric booking reference."
-        s.update(ref=int(ref), step="phone")
-        return "What is the registered mobile number?"
+            misses = s["ref_misses"] = s.get("ref_misses", 0) + 1
+            if misses >= 2:
+                return start_alternative(call, text)
+            return (
+                "The reference is the number given when the appointment was "
+                "booked. Please say it, or say I don't remember and I will "
+                "find it by name and age."
+            )
+        s.pop("ref_misses", None)
+        s["ref"] = int(ref)
+        s["step"] = "verify_name" if s["ref"] >= 100000000 else "dob"
+        return PERSONAL[s["step"]]
     if step == "phone":
         call["phone_input"] = True
         message = phone_entry(
@@ -1309,16 +1849,67 @@ def continue_step(db, call, text):
             ):
                 call["readback"] = "[Partial mobile number read back]"
             return message
-        if s["action"] == "book":
-            return after_contact(call)
-        s["step"] = "verify_name" if s["ref"] >= 100000000 else "dob"
-        return PERSONAL[s["step"]]
+        return after_contact(call)
     if step == "verify_name":
         name = patient_name(text)
         if not name:
-            return PERSONAL["verify_name"]
+            misses = s["name_misses"] = s.get("name_misses", 0) + 1
+            if misses >= 2:
+                return verify_failed(call)
+            return "Please say the patient's full name, as used when booking."
+        s.pop("name_misses", None)
         s["verify_name"] = name
         return verify_visit(db, call)
+    if step == "lookup_name":
+        name = patient_name(text)
+        if not name:
+            misses = s["name_misses"] = s.get("name_misses", 0) + 1
+            if misses >= 2:
+                return verify_failed(call)
+            return "Please say the patient's full name, as used when booking."
+        s.pop("name_misses", None)
+        s["verify_name"] = name
+        s["step"] = "lookup_age"
+        return PERSONAL["lookup_age"]
+    if step == "lookup_age":
+        years = age_years(text)
+        if years is None:
+            misses = s["age_misses"] = s.get("age_misses", 0) + 1
+            if misses >= 2:
+                return verify_failed(call)
+            return "Just the patient's age in years, please. For example, twenty five."
+        s.pop("age_misses", None)
+        s["age"] = years
+        return find_by_name_age(db, call)
+    if step == "lookup_pick":
+        options = s.get("lookup_options") or []
+        chosen = None
+        ordinal = re.search(
+            r"\b(first|second|third|pehla|doosra|dusra|teesra|one|two|three|1|2|3)\b",
+            text,
+        )
+        if ordinal:
+            index = {
+                "first": 0, "pehla": 0, "one": 0, "1": 0,
+                "second": 1, "doosra": 1, "dusra": 1, "two": 1, "2": 1,
+                "third": 2, "teesra": 2, "three": 2, "3": 2,
+            }[ordinal[1]]
+            if index < len(options):
+                chosen = options[index]
+        if not chosen:
+            named = [
+                a for a in options
+                if set(a["doctor"].lower().split()) & set(text.split())
+            ]
+            if len(named) == 1:
+                chosen = named[0]
+        if not chosen:
+            misses = s["pick_misses"] = s.get("pick_misses", 0) + 1
+            if misses >= 2:
+                return verify_failed(call)
+            return PERSONAL["lookup_pick"]
+        s.pop("pick_misses", None)
+        return present_visit(db, call, chosen)
     if step == "age":
         years = age_years(text)
         if years is None:
@@ -1328,7 +1919,10 @@ def continue_step(db, call, text):
     if step == "dob":
         dob = parse_day(text, True)
         if not dob or not date(1900, 1, 1) <= dob <= now().date():
-            return "Please give a valid birth date like 5 January 1999."
+            misses = s["dob_misses"] = s.get("dob_misses", 0) + 1
+            if misses >= 2:
+                return start_alternative(call, text)
+            return "Please give a valid birth date like 5 January 1999, or say I don't remember."
         s["dob"] = dob.isoformat()
         return verify_visit(db, call)
     if step == "name":

@@ -1,5 +1,39 @@
 # Progress
 
+## 28 December 2026 · Check existing appointment, forgotten reference, menu
+
+- "Check my previous appointment" / "meri appointment kab hai" and similar
+  English, Roman Urdu and mixed phrasings now start a check flow that reads
+  back the verified doctor, specialty, date/time, status and fee, then
+  offers reschedule, cancel or anything else. Past/cancelled/completed
+  visits say so and offer a new booking.
+- Check/reschedule/cancel no longer ask the caller to dictate a mobile
+  number. Reference plus patient name verifies a visit; "reference yaad
+  nahi / I don't remember" (or giving a name instead) switches to a
+  name-and-age lookup, listing matches for the caller to pick. Generic
+  failure message with alternatives (retry reference, name and age, staff
+  message, new booking); no request repeats in a loop.
+- Vague openings ("mujhe kuch poochna hai") and unclear turns get a short
+  spoken menu (book, check, reschedule, cancel, fees/timings) selectable by
+  word or number. "Doctor se milna hai" / "checkup karwana hai", short
+  follow-ups ("aur fees?", "kal ho sakta hai?", "shaam ko?", "dusra
+  doctor?") route into the right flow.
+- Understanding layer: new check_appointment intent (15 labels) with 316
+  new synthetic training/validation examples and 20 held-out test examples
+  (corpus 6,858; overlap screen clean). Retrain with train_v4 (README
+  step 3) before judging lab numbers. When ML is unsure, the Groq
+  interpretation may also return validated specialty/period/day hints;
+  digits and personal details are still never sent, rule vetoes and
+  safety/emergency rules still run first, and FastAPI remains the only
+  executor. Deepgram phone routing gained check_appointment and menu
+  routes. Phone booking caller-ID offer (last-four confirmation, manual
+  entry on no) is covered by tests.
+- New stubbed tests in backend/tests/test_check_appointment.py cover the
+  check phrasings, forgotten-reference scenario in English and Roman
+  Urdu, multiple matches, past visit, menu choices and caller-ID paths.
+  Full suite still needs medicare_test on the laptop; real handset audio
+  remains unverified.
+
 ## 28 December 2026 · Number capture, natural flow, lag and dynamic ML laboratory
 
 - Mobile capture: Roman Urdu digit words do (2) and chhe (6) were missing

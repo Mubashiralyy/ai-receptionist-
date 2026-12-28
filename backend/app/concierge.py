@@ -88,6 +88,9 @@ def public_question(text, state, previous):
         "ref",
         "dob",
         "verify_name",
+        "lookup_name",
+        "lookup_age",
+        "lookup_pick",
         "confirm",
         "message",
     }:

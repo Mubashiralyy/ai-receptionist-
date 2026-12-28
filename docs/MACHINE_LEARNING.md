@@ -75,7 +75,7 @@ Run `.\.venv\Scripts\python.exe -m ml.training.train` only if the original model
 
 ## Original model · design
 
-The question is whether a small supervised classifier can identify a caller's administrative intent on an ordinary laptop. The 14 labels cover booking, cancellation, rescheduling, open slots, clinician profiles, specialties, hours, consultation prices, services, location, greetings, staff help, emergencies and other speech. Labels and their wording examples live in [the corpus](../ml/datasets/intents.txt).
+The question is whether a small supervised classifier can identify a caller's administrative intent on an ordinary laptop. The 15 labels cover booking, checking an existing appointment, cancellation, rescheduling, open slots, clinician profiles, specialties, hours, consultation prices, services, location, greetings, staff help, emergencies and other speech. Labels and their wording examples live in [the corpus](../ml/datasets/intents.txt).
 
 The examples were written synthetically for this project. Each header is one intent. Each following line is a family of five related phrases separated by a pipe. There are ten families per intent, with varied phrasing, short answers, errors and Roman Urdu. No real callers or external model labels were used. A hand-written corpus may reflect the author's vocabulary. A balanced class count does not simulate real call frequency.
 

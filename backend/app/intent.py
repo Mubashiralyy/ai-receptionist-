@@ -10,10 +10,11 @@ import re
 
 from ml.inference import predict
 
-from .intent_fallback import llm_intent
+from .intent_fallback import llm_interpret
 
 OPERATIONS = {
     "book_appointment": "book",
+    "check_appointment": "check",
     "cancel_appointment": "cancel",
     "reschedule_appointment": "reschedule",
 }
@@ -23,6 +24,7 @@ ACTION_WORDS = {
     "book": r"\b(?:book|make|reserve|schedule|new)\b",
     "cancel": r"\b(?:cancel|delete|call off|drop)\b",
     "reschedule": r"\b(?:reschedule|move|postpone|rebook|change|shift|badal)\b",
+    "check": r"\b(?:check|confirm|verify|status|details|kab hai|kis time|chek)\b",
 }
 NEGATED = re.compile(
     r"\b(?:don['’]?t|do not|never|not|no longer|instead of|without|nahi)\b"
@@ -56,8 +58,11 @@ def social_topic(text):
 
 def _second_opinion(call, text, actions, ml_intent):
     """Ask the optional LLM fallback; return a label the rules accept, or None."""
-    label = llm_intent(text)
+    parsed = llm_interpret(text)
+    label = parsed["label"] if parsed else None
     call["prediction"]["fallback"] = label or "unavailable"
+    if parsed and parsed.get("slots"):
+        call["llm_slots"] = parsed["slots"]
     if not label or label in {"greeting", "other"}:
         return None
     if label in OPERATIONS:
@@ -97,6 +102,12 @@ def classify(call, text):
         if NEGATED.search(text) or len(actions) > 1:
             return "clarify_action"
         if actions == {OPERATIONS[route]}:
+            return route
+        if (
+            not actions
+            and route == "check_appointment"
+            and re.search(r"\b(?:appointment|booking|visit|reference)\b", text)
+        ):
             return route
         if (
             not actions
@@ -142,6 +153,14 @@ def classify(call, text):
             unclear = "clarify_action"
         elif intent != "book_appointment" and not actions and result["confidence"] < 0.75:
             unclear = "clarify_action"
+    if not unclear and intent == "other" and re.search(
+        r"\b(?:appointment|booking|doctor|clinic|visit|checkup|fees?|timings?|"
+        r"parking|specialist|department|dikha\w*|milna|poochna|madad)\b",
+        text,
+    ):
+        # Free-form clinic talk the classifier shrugs at still deserves a
+        # human-style reading before we offer the menu.
+        unclear = "clarify"
     if unclear:
         # One optional second opinion before asking the caller to repeat
         # themselves. With the fallback off this is the old behaviour.

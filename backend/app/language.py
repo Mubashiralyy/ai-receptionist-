@@ -114,6 +114,14 @@ def normalize(raw, step):
         return "clinic hours"
     if re.search(r"عملے سے|انسان سے|سٹاف سے", phrase):
         return "speak to staff"
+    if re.search(
+        r"\b(?:appointment|booking)\b.*\b(?:check|chek|kab|confirm|details|bata|status)\b"
+        r"|\b(?:check|chek)\b.*\b(?:appointment|booking)\b"
+        r"|reference.*(?:yaad nahi|nahi yaad|bhool|nahi pata|nahi hai)"
+        r"|(?:yaad nahi|bhool gaya|bhool gayi).*(?:reference|appointment)",
+        phrase,
+    ):
+        return phrase
     if step == "name" or re.search(r"میرا نام|mera naam", phrase):
         return re.sub(
             r"^(?:میرا نام|mera naam) (.+?)(?: ہے| hai)?$", r"my name is \1", phrase

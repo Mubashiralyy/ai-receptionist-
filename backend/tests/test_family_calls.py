@@ -82,18 +82,16 @@ def test_progressive_mobile_age_and_second_booking(client):
     with Session() as db:
         call = one(db, "select state,transcript from calls where id=:c", c=state["id"])
         assert call["state"] == {} and "0 3 4 5" not in str(call["transcript"])
-    # Age-only records use a random reference, registered mobile and full name.
+    # Age-only records use a random reference and full name. Callers are
+    # never asked to dictate a mobile number to change a visit.
     _, again = start(client)
     again("please cancel my appointment", "cancel_appointment")
-    again(str(booked[0]["voice_reference"]))
-    assert "full name" in again("03451123478")
+    assert "full name" in again(str(booked[0]["voice_reference"]))
     assert "verify" in again("Someone Else")
     assert visits(state)[0]["status"] == "Booked"
     _, again = start(client)
     again("please cancel my appointment", "cancel_appointment")
     again(str(booked[0]["voice_reference"]))
-    again("0345")
-    again("1123478")
     assert "confirm" in again("Sara Example")
     assert "Cancelled" in again("yes")
     assert [v["status"] for v in visits(state)] == ["Cancelled", "Booked"]

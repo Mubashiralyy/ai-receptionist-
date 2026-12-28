@@ -22,7 +22,7 @@ def prediction(**over):
 
 def test_low_confidence_fallback_resolves_booking(monkeypatch):
     monkeypatch.setattr(intent, "predict", lambda text: prediction())
-    monkeypatch.setattr(intent, "llm_intent", lambda text: "book_appointment")
+    monkeypatch.setattr(intent, "llm_interpret", lambda text: {"label": "book_appointment", "slots": {}})
     call = {}
     assert intent.classify(call, "doctor ko dikhana hai kal") == "book_appointment"
     assert call["prediction"]["fallback"] == "book_appointment"
@@ -41,13 +41,13 @@ def test_near_tied_actions_fallback_resolves(monkeypatch):
             alternatives=[{"intent": "cancel_appointment", "confidence": 0.43}],
         ),
     )
-    monkeypatch.setattr(intent, "llm_intent", lambda text: "cancel_appointment")
+    monkeypatch.setattr(intent, "llm_interpret", lambda text: {"label": "cancel_appointment", "slots": {}})
     assert intent.classify({}, "cancel my visit please") == "cancel_appointment"
 
 
 def test_fallback_unavailable_keeps_clarification(monkeypatch):
     monkeypatch.setattr(intent, "predict", lambda text: prediction())
-    monkeypatch.setattr(intent, "llm_intent", lambda text: None)
+    monkeypatch.setattr(intent, "llm_interpret", lambda text: None)
     assert intent.classify({}, "hmm woh wala kaam tha") == "clarify"
 
 
@@ -57,7 +57,7 @@ def test_fallback_cannot_do_the_negated_action(monkeypatch):
         "predict",
         lambda text: prediction(intent="cancel_appointment", confidence=0.9, low=False),
     )
-    monkeypatch.setattr(intent, "llm_intent", lambda text: "cancel_appointment")
+    monkeypatch.setattr(intent, "llm_interpret", lambda text: {"label": "cancel_appointment", "slots": {}})
     assert (
         intent.classify({}, "do not cancel my appointment") == "clarify_action"
     )
@@ -65,7 +65,7 @@ def test_fallback_cannot_do_the_negated_action(monkeypatch):
 
 def test_fallback_cannot_drop_a_stated_action(monkeypatch):
     monkeypatch.setattr(intent, "predict", lambda text: prediction())
-    monkeypatch.setattr(intent, "llm_intent", lambda text: "consultation_fees")
+    monkeypatch.setattr(intent, "llm_interpret", lambda text: {"label": "consultation_fees", "slots": {}})
     assert intent.classify({}, "book an appointment") == "clarify_action"
 
 
@@ -81,7 +81,7 @@ def test_high_confidence_never_calls_llm(monkeypatch):
     def forbidden(text):
         raise AssertionError("LLM must not run for a clear turn")
 
-    monkeypatch.setattr(intent, "llm_intent", forbidden)
+    monkeypatch.setattr(intent, "llm_interpret", forbidden)
     call = {}
     assert intent.classify(call, "book an appointment") == "book_appointment"
     assert "fallback" not in call["prediction"]
@@ -184,3 +184,20 @@ def test_fallback_off_by_default():
         raise AssertionError("disabled fallback must not call the provider")
 
     assert intent_fallback.llm_intent("book please", settings_obj=off, post=post) is None
+
+
+def test_llm_structured_slots_are_validated():
+    post = lambda url, **kwargs: reply(  # noqa: E731
+        "book_appointment|dermatology|evening|tomorrow")
+    parsed = intent_fallback.llm_interpret(
+        "skin dikhana hai kal shaam", settings_obj=SETTINGS, post=post)
+    assert parsed == {
+        "label": "book_appointment",
+        "slots": {"specialty": "dermatology", "period": "evening",
+                  "day": "tomorrow"},
+    }
+    bad = lambda url, **kwargs: reply(  # noqa: E731
+        "check_appointment|astrology|midnight|funday")
+    parsed = intent_fallback.llm_interpret(
+        "meri appointment kab hai", settings_obj=SETTINGS, post=bad)
+    assert parsed == {"label": "check_appointment", "slots": {}}

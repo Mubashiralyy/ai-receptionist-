@@ -9,6 +9,13 @@ I'd like to see Dr Malik|get me in with Raza please|book a skin specialist|I wan
 appointment leni hai|doctor ko dikhana hai|kal ka time laga dein|meri booking kar do|checkup ke liye parchi bana den
 book an a point ment|I wanna make an appoint mint|can ya book me|schedule uh a visit|lemme get a booking
 please arrange a meeting with a doctor|I want the earliest consultation|pencil me in for Friday|any chance of getting booked|I need to get seen this week
+# check_appointment
+check my appointment please|can you check my existing appointment|when is my appointment|what time is my appointment tomorrow|which doctor is my appointment with
+is my appointment confirmed|tell me the details of my booking|I booked earlier can you check it|what is the status of my appointment|check the appointment I made yesterday
+remind me about my upcoming visit|do I have an appointment this week
+meri previous appointment check karo|meri appointment kab hai|appointment confirm hai kya|kis doctor ke paas meri appointment hai
+kis time par appointment hai meri|meri booking ki details bata dein|main ne appointment li thi us ka batao|kal wali appointment check kar dein
+meri appointment ka status bata dein|jo appointment book ki thi wo kab hai|reference number se check kar dein meri booking|meri purani appointment ka batao zara
 # cancel_appointment
 cancel my appointment|I want to cancel a visit|please cancel the booking|need a cancellation|can you cancel it
 I won't make it|can't come today so drop it|I cannot attend my visit|I won't be there tomorrow take me off|I'm unable to come please cancel

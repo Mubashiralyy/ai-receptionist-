@@ -188,7 +188,6 @@ def test_cancel_requires_identity_and_confirmation(voice, provider):
         )["id"]
     assert "reference" in voice("Please cancel my appointment")["reply"]
     voice(str(ref))
-    voice(patient["phone"])
     assert "confirm" in voice(str(patient["dob"]))["reply"]
     assert voice("no")["done"] is False
     with Session() as db:
@@ -198,7 +197,6 @@ def test_cancel_requires_identity_and_confirmation(voice, provider):
         )
     voice("Cancel my appointment")
     voice(str(ref))
-    voice(patient["phone"])
     voice(str(patient["dob"]))
     assert voice("yes")["outcome"] == "Cancelled"
     assert not sent
@@ -268,7 +266,6 @@ def test_reschedule_remembers_day_when_verifying(voice):
         in voice(f"Move my appointment to {new_day.isoformat()} afternoon")["reply"]
     )
     voice(str(ref))
-    voice(patient["phone"])
     slots = voice(str(patient["dob"]))["reply"]
     assert "openings" in slots and "PM" in slots and "AM" not in slots
     assert "confirm" in voice("first")["reply"]
