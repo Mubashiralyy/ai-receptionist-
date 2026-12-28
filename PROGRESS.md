@@ -1,5 +1,35 @@
 # Progress
 
+## 28 December 2026 · Number capture, natural flow, lag and dynamic ML laboratory
+
+- Mobile capture: Roman Urdu digit words do (2) and chhe (6) were missing
+  and silently dropped digits; now complete, with common mishearings
+  (for/too/ate/tree/sex) accepted only next to real digits. A number whose
+  opening zero three was dropped by recognition (9 digits, or 10 starting
+  with 3) is completed instead of rejected, and the booking recap reads it
+  back, noting the added prefix, before explicit consent. Roman Urdu
+  corrections ("nahi aakhir mein saat hai") work. One digit too many now
+  reads back the ending and asks yes/no instead of wiping the number.
+  Repeated starts and repeated last groups no longer double up.
+- Natural flow: shorter varied acknowledgements in the Deepgram and browser
+  wording prompts, Roman Urdu mixing understood with simple English replies,
+  warmer mobile-number prompt. Groq intent fallback is now on by default
+  when a key exists (still only for unclear turns, never digits or personal
+  details; disable with GROQ_INTENT_FALLBACK=false).
+- Lag: Deepgram listen keyterms bias recognition toward "zero three" and
+  clinic words, with settings fallback if rejected. Roman Urdu number
+  fragments and corrections now skip the LLM routing round trip like English
+  digit fragments already did.
+- ML laboratory: both tabs show live training facts from the backend report
+  (labeled examples with train/validation/test split, macro F1, prediction
+  alternatives; demand rows, split days and held-out MAE/RMSE/R2) with
+  synthetic-data disclosure and local retrain commands under details.
+- 12 phone-capture tests, intent-fallback tests and Deepgram unit tests
+  passed in a stubbed offline run (33 passed; 2 voice tests need the real
+  LiveKit library). Full suite still needs medicare_test on the laptop.
+  Real handset playback remains unverified; a fresh inbound test call is
+  needed after pulling.
+
 ## 28 December 2026 · Laptop version merged with natural-conversation improvements
 
 - The laptop version (concierge routing, spoken-number recovery, speech

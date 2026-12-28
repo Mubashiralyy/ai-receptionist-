@@ -25,8 +25,10 @@ class Settings(BaseSettings):
     cookie_secure: bool = False
     groq_api_key: str = Field(default="", repr=False)
     groq_replies: bool = False
-    # Optional LLM second opinion for unclear intent only; see intent_fallback.py.
-    groq_intent_fallback: bool = False
+    # LLM second opinion for unclear intent only; see intent_fallback.py.
+    # On by default when a Groq key exists. It never receives digits or
+    # personal details. Disable with GROQ_INTENT_FALLBACK=false.
+    groq_intent_fallback: bool = True
     groq_model: str = "openai/gpt-oss-20b"
 
 

@@ -9,8 +9,8 @@ instead. The model may only return one label from LABELS. It cannot book,
 cancel, reschedule or confirm anything: FastAPI keeps sole authority over
 appointment changes, identity checks and verified clinic facts.
 
-Disabled by default. Enable with GROQ_INTENT_FALLBACK=true plus the existing
-GROQ_API_KEY / GROQ_MODEL settings. Any provider error, timeout, rate limit
+On by default when a Groq key is configured; disable with
+GROQ_INTENT_FALLBACK=false. Uses the existing GROQ_API_KEY / GROQ_MODEL settings. Any provider error, timeout, rate limit
 or invalid label returns None and the existing clarification reply is used.
 """
 

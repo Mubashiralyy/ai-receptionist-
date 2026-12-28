@@ -99,10 +99,15 @@ def recap(s):
     start = datetime.fromisoformat(s["starts"])
     if s["action"] == "book":
         number = ("ending in " + read_number(s["phone"][-4:])) if s.get("from_line") else read_number(local_number(s["phone"]))
+        check_start = (
+            " I added the zero three at the start, so please check that part."
+            if s.get("phone_inferred")
+            else ""
+        )
         return (
             f"Please confirm. {s['name']}, age {s['age']}, with Dr {s['doctor_name']} "
-            f"on {start:%d %B %Y at %I:%M %p}, Pakistan time. Mobile {number}. "
-            "Say yes to book, or tell me what to change."
+            f"on {start:%d %B %Y at %I:%M %p}, Pakistan time. Mobile {number}."
+            f"{check_start} Say yes to book, or tell me what to change."
         )
     return f"Please confirm. {s['action'].capitalize()} the appointment for {s['name']} with Dr {s['doctor_name']} on {start:%d %B %Y at %I:%M %p}, Pakistan time. Say yes to confirm or no to stop."
 
@@ -221,7 +226,7 @@ INTERRUPTION = re.compile(
 PERSONAL = {
     "ref": "Please give your booking reference.",
     "name": "What's the patient's name?",
-    "phone": "What's the patient's mobile number? You can say it in parts.",
+    "phone": "And what's the best mobile number? You can say it in parts, starting with zero three.",
     "age": "How old is the patient?",
     "verify_name": "What full name was used for this appointment?",
     "dob": "Please give the patient's date of birth, including the year.",
@@ -1261,7 +1266,10 @@ def continue_step(db, call, text):
             s.pop("offered_ending", None)
             s.pop("from_line", None)
         if message:
-            if s.get("phone_buffer") and read_number(s["phone_buffer"][:4]) in message:
+            if s.get("phone_buffer") and (
+                read_number(s["phone_buffer"][:4]) in message
+                or read_number(s["phone_buffer"][-4:]) in message
+            ):
                 call["readback"] = "[Partial mobile number read back]"
             return message
         if s["action"] == "book":

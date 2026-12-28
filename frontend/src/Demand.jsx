@@ -66,7 +66,7 @@ function Forecast({
           [
             "Average daily error",
             r.test.mae.toFixed(2),
-            "Bookings on test days",
+            "Bookings/day over " + r.splits.test.days + " held-out test days",
           ],
         ].map(([title, value, detail]) => (
           <div key={title} className="panel metric">
@@ -140,6 +140,28 @@ function Forecast({
           <Download size={15} /> Dataset CSV
         </a>
       </div>
+      <details className="panel pad">
+        <summary>Training data and retraining</summary>
+        <p>
+          Dataset: {amount(r.rows)} synthetic appointment rows. Train{" "}
+          {amount(r.split_rows.train)} rows ({r.splits.train.days} days,{" "}
+          {r.splits.train.from} to {r.splits.train.to}) · validation{" "}
+          {amount(r.split_rows.validation)} rows ({r.splits.validation.days}{" "}
+          days) · test {amount(r.split_rows.test)} rows ({r.splits.test.days}{" "}
+          days). Held-out test error: MAE {r.test.mae.toFixed(2)}, RMSE{" "}
+          {r.test.rmse.toFixed(2)}, R² {r.test.r2.toFixed(3)} bookings per
+          day. The data is synthetic, so real clinic demand will differ.
+        </p>
+        <p>
+          To retrain on a bigger synthetic history, regenerate or extend the
+          dataset, then run locally from the project folder:
+        </p>
+        <pre>{".\\.venv\\Scripts\\python.exe -m ml.training.demand"}</pre>
+        <p>
+          The model is never retrained on staff or patient records; the
+          calendar comparison above updates live from current bookings.
+        </p>
+      </details>
     </div>
   );
 }

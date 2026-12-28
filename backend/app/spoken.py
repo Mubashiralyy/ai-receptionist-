@@ -53,37 +53,59 @@ DIGIT.update(
         "o": "0",
         "nought": "0",
         "sifar": "0",
+        "sifr": "0",
         "aik": "1",
+        "ayk": "1",
         "ek": "1",
+        "do": "2",
         "teen": "3",
         "char": "4",
         "chaar": "4",
         "paanch": "5",
+        "panch": "5",
+        "chhe": "6",
+        "chay": "6",
+        "cheh": "6",
         "saat": "7",
         "aath": "8",
         "nau": "9",
     }
 )
 RESTART = re.compile(
-    r"\b(?:oh sorry|sorry|i meant|actually|correction|no wait|let me restart|start (?:the )?number (?:again|over)|i mean|instead|غلط|معاف)\b"
+    r"\b(?:oh sorry|sorry|i meant|actually|correction|no wait|let me restart|start (?:the )?number (?:again|over)|i mean|instead|nahi|nahin|غلط|معاف)\b"
 )
 SUFFIX = re.compile(
-    r"\b(?:last|final) (?:([1-9]|one|two|three|four|five|six|seven|eight|nine) )?(?:digit[s]?|number[s]?)\b"
+    r"\b(?:(?:last|final)(?: (?:mein|main))? (?:([1-9]|one|two|three|four|five|six|seven|eight|nine|ek|do|teen|char|paanch|chhe|saat|aath|nau) )?(?:digit[s]?|number[s]?)"
+    r"|(?:aakhir|akhir)(?: (?:mein|main))?"
+    r"|(?:akhri|aakhri)(?: (?:digit[s]?|number[s]?))?)\b"
 )
+# Common speech-recognition mishearings of digit words. These only count when
+# they sit next to a real digit, so ordinary sentences stay untouched.
+MISHEARD = {"for": "4", "too": "2", "ate": "8", "tree": "3", "sex": "6"}
 PHONE_CHANGE = re.compile(
     r"\b(?:change|correct|wrong|fix|different|replace|sorry|actually|i meant|instead|no[, ]|number is|number should|last digit)\b"
 )
 
 
 def digits(text):
-    tokens = re.findall(r"\d+|[a-z]+", text.lower())
+    text = text.lower().translate(
+        str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "01234567890123456789")
+    )
+    tokens = re.findall(r"\d+|[a-z]+", text)
     parts = []
     repeat = 1
-    for token in tokens:
+    for index, token in enumerate(tokens):
         if token in ("double", "triple"):
             repeat = 2 if token == "double" else 3
             continue
         number = DIGIT.get(token, token if token.isdecimal() else "")
+        if not number and token in MISHEARD:
+            neighbours = tokens[max(0, index - 1) : index] + tokens[index + 1 : index + 2]
+            if any(
+                neighbour.isdecimal() or neighbour in DIGIT or neighbour in ("double", "triple")
+                for neighbour in neighbours
+            ):
+                number = MISHEARD[token]
         if number:
             parts.append(number * (repeat if len(number) == 1 else 1))
         repeat = 1
@@ -150,12 +172,34 @@ def phone_entry(state, text, previous=None):
     suffix = SUFFIX.search(text)
     correction = RESTART.split(text)
     fragment = mobile_digits(correction[-1])
+    if pending := state.get("phone_pending"):
+        # We heard one digit too many and read back our best candidate.
+        if re.fullmatch(
+            r"(?:yes|yeah|yep|correct|right|okay|ok|sure|haan|ji haan|theek hai|thik hai)[ .!]*",
+            text,
+        ):
+            state.pop("phone_pending", None)
+            state.pop("phone_buffer", None)
+            state["phone"] = phone(pending)
+            return None
+        if re.fullmatch(r"(?:no|nope|nahi|nahin|wrong)[ .!]*", text):
+            state.pop("phone_pending", None)
+            state.pop("phone_buffer", None)
+            return "No problem. Let's start the number again, a few digits at a time."
+        if fragment and len(fragment) <= 4 and not suffix:
+            state.pop("phone_pending", None)
+            state.pop("phone_buffer", None)
+            state["phone"] = phone(pending[: 11 - len(fragment)] + fragment)
+            return None
+        if fragment and len(fragment) >= 11:
+            state.pop("phone_pending", None)
+            old = ""
     if re.search(r"(?:\+|\bplus\b)", correction[-1]) and fragment and not fragment.startswith("92"):
         try:
             international = phone("+" + fragment)
         except ValueError:
             return "Please give the complete international number, starting with plus and the country code."
-        for field in ("phone_buffer","replace_digits","phone_restart","prefix_zero"):
+        for field in ("phone_buffer","replace_digits","phone_restart","prefix_zero","phone_pending","phone_inferred"):
             state.pop(field, None)
         state["phone"] = international
         return None
@@ -177,7 +221,7 @@ def phone_entry(state, text, previous=None):
         )
         and not fragment
     ):
-        for key in ("phone_buffer", "replace_digits", "phone_restart", "prefix_zero"):
+        for key in ("phone_buffer", "replace_digits", "phone_restart", "prefix_zero", "phone_pending", "phone_inferred"):
             state.pop(key, None)
         return "Okay, let's start the number again."
     if (
@@ -218,6 +262,12 @@ def phone_entry(state, text, previous=None):
         if suffix:
             size = int(digits(suffix[1] or "1"))
             fragment = mobile_digits(text[suffix.end() :])
+            if len(base) < 10:
+                spoken_before = mobile_digits(text[: suffix.start()])
+                if len(spoken_before) >= 10:
+                    base = spoken_before
+            if size == 1 and 1 < len(fragment) <= 4:
+                size = len(fragment)
         else:
             size = state["replace_digits"]
         if len(base) < size:
@@ -232,8 +282,11 @@ def phone_entry(state, text, previous=None):
         value = base[:-size] + fragment
     elif not fragment:
         if old:
-            return f"I have {len(old)} digits so far. You can continue or say start the number again."
-        return "You can say the mobile number a few digits at a time."
+            return (
+                f"I have {read_number(old)} so far. "
+                "Go ahead with the rest, or say start the number again."
+            )
+        return "You can say the mobile number a few digits at a time, starting with zero three."
     elif (
         old
         and not old.startswith(("0", "9"))
@@ -248,8 +301,20 @@ def phone_entry(state, text, previous=None):
         )
     ):
         value = fragment
+    elif old and len(fragment) >= 4 and fragment.startswith(old):
+        # The caller repeated from the start and kept going; do not double up.
+        value = fragment
+    elif old and len(fragment) >= 4 and old.startswith(fragment):
+        state["phone_buffer"] = old
+        return f"I have {read_number(old)} so far. Go ahead with the rest."
     else:
         value = old + fragment
+        if len(value) > 11 and old and not fragment.startswith(("03", "92")):
+            # Rescue a repeated last group: "...123" then "1234567".
+            for overlap in range(min(len(old), len(fragment)), 2, -1):
+                if old.endswith(fragment[:overlap]) and len(value) - overlap <= 11:
+                    value = old + fragment[overlap:]
+                    break
     if (
         value.startswith("0")
         and value.isdigit()
@@ -259,29 +324,58 @@ def phone_entry(state, text, previous=None):
         state["phone_buffer"] = value
         return "Please correct the first digits, or say start the number again."
     value = value.removeprefix("00") if value.startswith("0092") else value
+    inferred = False
+    if value.isdigit() and not value.startswith(("0", "9")):
+        # Speech recognition often drops the opening "zero three". A Pakistani
+        # mobile is always 03 plus nine digits, so a 9-digit fragment (or a
+        # 10-digit one starting with 3) can only be that number with its
+        # prefix missing. Complete it; the booking recap reads the whole
+        # number back and still needs an explicit yes.
+        if value.startswith("3") and len(value) in (9, 10):
+            value, inferred = "0" + value, True
+        elif len(value) in (8, 9):
+            value, inferred = "03" + value, True
     try:
         validated = phone(value)
     except ValueError:
         limit = 12 if value.startswith("92") else 11
-        if len(value) > limit or len(value) > 13:
-            return "Too many digits. Please repeat just the last part."
+        if len(value) > limit:
+            if value.startswith("03") and len(value) == 12:
+                candidate = value[:11]
+                state["phone_buffer"] = candidate
+                state["phone_pending"] = candidate
+                return (
+                    "That was one digit too many. I have the number ending in "
+                    f"{read_number(candidate[-4:])}. Say yes if that's right, "
+                    "or repeat just the last part."
+                )
+            state["phone_buffer"] = value[:limit]
+            return (
+                f"That was a few digits too many. I have {read_number(value[:4])} "
+                "at the start. Please repeat just the last part."
+            )
         state["phone_buffer"] = value
+        if inferred:
+            state["phone_inferred"] = True
         if value not in ("0", "00", "009", "9") and not value.startswith(("03", "92")):
-            # Keep the fragment until the caller supplies a correction. Never guess the prefix.
-            return f"I heard {read_number(value[:4])}. What comes before that?"
+            # Short fragment without the prefix: keep listening, never reject.
+            return f"I heard {read_number(value)}. Go ahead with the rest."
         if edit:
             return f"I have {read_number(value[:4])} at the start. Go ahead."
         left = limit - len(value)
         if left <= 0:
             state.pop("phone_buffer", None)
             return "That number doesn't match a Pakistani mobile. Can we start with zero three?"
-        return (
-            f"Got it. Just {left} more digit{'s' if left != 1 else ''}."
-            if left <= 4
-            else "Go ahead, I'm listening."
-        )
+        if left <= 4:
+            return f"Got it. Just {left} more digit{'s' if left != 1 else ''}."
+        return f"Got {read_number(value[:4])}. Go ahead with the rest."
     state.pop("phone_buffer", None)
     state.pop("prefix_zero", None)
+    state.pop("phone_pending", None)
+    if inferred:
+        state["phone_inferred"] = True
+    else:
+        state.pop("phone_inferred", None)
     state["phone"] = validated
     return None
 

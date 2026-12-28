@@ -219,3 +219,24 @@ def test_urdu_confirmation_also_requires_committed_turn():
         clinic.submit.assert_not_awaited()
 
     asyncio.run(scenario())
+
+
+def test_settings_bias_recognition_toward_number_opening():
+    spec = settings("Welcome.")
+    provider = spec["agent"]["listen"]["provider"]
+    assert provider["model"] == "nova-3"
+    assert "zero three" in provider["keyterms"]
+
+
+def test_roman_urdu_number_fragment_skips_llm_routing():
+    async def scenario():
+        clinic = SimpleNamespace(
+            state={"step": "phone", "llm_routing": True},
+            submit=AsyncMock(return_value="Got it. Just 4 more digits."),
+        )
+        agent = Dialogue(clinic, "Welcome.")
+        send = AsyncMock()
+        await agent.handle(transcript("sifar teen char paanch"), send)
+        clinic.submit.assert_awaited_once_with("sifar teen char paanch")
+
+    asyncio.run(scenario())

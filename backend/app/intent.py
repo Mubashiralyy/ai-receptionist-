@@ -1,7 +1,7 @@
 """Route new requests with the local classifier. Rules can veto unsafe actions.
 
 When the local model is unsure, an optional LLM second opinion may resolve
-the label (see intent_fallback.py). It is off by default, only ever returns
+the label (see intent_fallback.py). On by default when a Groq key exists (GROQ_INTENT_FALLBACK=false disables it), it only ever returns
 one of the classifier's labels, and the rule vetoes below still apply to
 whatever it suggests. Clear, high-confidence turns never leave the machine.
 """

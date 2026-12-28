@@ -363,10 +363,14 @@ export function Lab() {
                 <div className="stats">
                   {[
                     [
-                      "Dataset",
+                      "Labeled examples",
                       m.size.toLocaleString("en-US"),
                       m.splits.train.toLocaleString("en-US") +
-                        " training examples",
+                        " train · " +
+                        (m.splits.validation || 0).toLocaleString("en-US") +
+                        " validation · " +
+                        m.splits.test.toLocaleString("en-US") +
+                        " test",
                     ],
                     [
                       "Test accuracy",
@@ -377,9 +381,11 @@ export function Lab() {
                         " correct",
                     ],
                     [
-                      "Intent categories",
-                      m.labels.length,
-                      "Model " + m.version,
+                      "Macro F1 (test)",
+                      percent(m.report["macro avg"]["f1-score"]),
+                      m.labels.length +
+                        " intent categories · Model " +
+                        m.version,
                     ],
                     [
                       "Emergencies detected",
@@ -433,7 +439,23 @@ export function Lab() {
                     {result ? (
                       <div className="summary" aria-live="polite">
                         <h2>{label(result.intent)}</h2>
-                        <p>{percent(result.confidence)} confidence</p>
+                        <p>
+                          {percent(result.confidence)} confidence · model{" "}
+                          {result.model}
+                        </p>
+                        {result.alternatives?.length > 0 && (
+                          <p>
+                            Also considered:{" "}
+                            {result.alternatives
+                              .map(
+                                (a) =>
+                                  label(a.intent) +
+                                  " " +
+                                  percent(a.confidence),
+                              )
+                              .join(" · ")}
+                          </p>
+                        )}
                         {result.low && (
                           <p className="notice">
                             Low confidence. Ask a clarifying question.
@@ -456,6 +478,35 @@ export function Lab() {
                     )}
                   </article>
                 </div>
+                <details className="panel pad">
+                  <summary>Training data and retraining</summary>
+                  <p>
+                    Trained on {m.splits.train.toLocaleString("en-US")} of{" "}
+                    {m.size.toLocaleString("en-US")} labeled synthetic
+                    requests (English, Roman Urdu and mixed).{" "}
+                    {(m.splits.validation || 0).toLocaleString("en-US")}{" "}
+                    validation and {m.splits.test.toLocaleString("en-US")}{" "}
+                    held-out test examples were never trained on; the accuracy
+                    above is measured live on that test set. Synthetic data
+                    means real-world accuracy will differ.
+                  </p>
+                  <p>
+                    To grow the dataset, add new labeled examples to the
+                    training data (keep the test set separate), then retrain
+                    locally from the project folder:
+                  </p>
+                  <pre>
+                    {".\\.venv\\Scripts\\python.exe -m ml.training.train\n" +
+                      ".\\.venv\\Scripts\\python.exe -m ml.training.expand"}
+                  </pre>
+                  <p>
+                    More varied Roman Urdu and misheard-speech examples help
+                    most. Corrections saved in prediction history (
+                    {m.usage?.predictions ?? 0} predictions,{" "}
+                    {m.usage?.reviewed ?? 0} reviewed) do not retrain the
+                    model by themselves.
+                  </p>
+                </details>
                 {history && (
                   <Modal
                     title="Prediction history"

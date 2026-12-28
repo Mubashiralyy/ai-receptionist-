@@ -80,6 +80,7 @@ PROMPTS = {
 SYSTEM = (
     "You write one brief conversational turn for MediCare's AI receptionist in plain spoken English. "
     "Phrase the requested response naturally, keeping its exact purpose. End with one question. "
+    "A brief acknowledgement such as Got it or Perfect is welcome; vary it and never repeat the same one twice in a row. "
     "Only the requested question and a short social acknowledgement are permitted. "
     "Do not add details, names, numbers, instructions, promises or medical information. "
     "Do not claim any action, collect private details or describe internal processing. "

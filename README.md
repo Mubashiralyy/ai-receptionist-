@@ -55,10 +55,10 @@ Notes:
   PostgreSQL, both virtual environments, migration, local configuration,
   synthetic records and the trained model were prepared during development.
   Do not rerun provisioning on this installation.
-- Optional: to let an LLM help only when the local intent model is unsure
-  what the caller wants, add `GROQ_INTENT_FALLBACK=true` to `backend/.env`
-  and restart Terminal 1. It is off by default and never receives phone
-  numbers or other digits.
+- The Groq intent fallback helps only when the local intent model is unsure
+  what the caller wants. It is on by default when a Groq key is configured
+  and never receives phone numbers or other digits. To turn it off, add
+  `GROQ_INTENT_FALLBACK=false` to the project `.env` and restart Terminal 1.
 - Telephone setup details: [voice guide](docs/TELEPHONY.md). Check
   [costs and limits](docs/PROVIDER_COSTS.md) before connecting a number.
 
@@ -78,7 +78,7 @@ A visitor's browser receives an HTTP-only cookie scoped to the individual call. 
 
 For telephone calls, LiveKit carries the audio. Deepgram Voice Agent transcribes speech and uses the conversational context to answer greetings, connection checks and routine questions. The local intent model and FastAPI control appointment actions. For verified facts, safety guidance and appointment changes, the worker checks the spoken wording against the clinic response. Saying “Can you hear me?” or “Please repeat that” preserves the pending task. Deepgram processes caller audio and clinic replies, so use fictional information only. Keep the existing `medicare` dispatch and use **Set up Deepgram.cmd** to save or replace a private key on this PC. Check [free allowances](docs/PROVIDER_COSTS.md) before a call.
 
-Browser calls keep their own speech recognition and playback. Optional Groq wording for browser calls and the older phone mode is controlled by `GROQ_REPLIES`. Deepgram calls skip this wording step. Separately, `GROQ_INTENT_FALLBACK=true` (off by default) lets Groq label one unclear request when the local classifier is low-confidence or near-tied, instead of asking the caller to repeat themselves. Only that single utterance is sent, and only when it contains no digits or personal details; the reply must be one of the classifier's 14 labels, rule vetoes still apply, and FastAPI alone authorizes booking changes. Mobile numbers are captured digit by digit, may arrive across several turns, and a missing opening 03 can be supplied on the next turn without starting over. The **Voice console** and **Call history** show predictions for new requests. The workflow handles structured replies such as phone digits. See [telephone configuration](docs/TELEPHONY.md).
+Browser calls keep their own speech recognition and playback. Optional Groq wording for browser calls and the older phone mode is controlled by `GROQ_REPLIES`. Deepgram calls skip this wording step. Separately, the Groq intent fallback (on by default when a key exists; `GROQ_INTENT_FALLBACK=false` disables it) lets Groq label one unclear request when the local classifier is low-confidence or near-tied, instead of asking the caller to repeat themselves. Only that single utterance is sent, and only when it contains no digits or personal details; the reply must be one of the classifier's 14 labels, rule vetoes still apply, and FastAPI alone authorizes booking changes. Mobile numbers are captured digit by digit in English or Roman Urdu, may arrive across several turns, and a dropped opening 03 is completed automatically and read back in the booking recap for confirmation. The **Voice console** and **Call history** show predictions for new requests. The workflow handles structured replies such as phone digits. See [telephone configuration](docs/TELEPHONY.md).
 
 ## Staff workflows
 
