@@ -23,4 +23,11 @@ ALERT = re.compile(
 
 def emergency(text):
     words = " ".join(re.findall(r"\w+", unicodedata.normalize("NFKC", text).casefold()))
-    return bool(ALERT.search(words))
+    return bool(
+        ALERT.search(words)
+        or re.search(
+            r"ایمرجنسی|ایمبولینس|بے ہوش|بیہوش|دل کا دورہ|فالج|خودکشی|"
+            r"سینے?.{0,24}(?:درد|دباؤ)|سانس.{0,24}(?:نہیں|مشکل|دقت|بند)|خون.{0,18}(?:بہہ|بہ رہا|نہیں رک)",
+            words,
+        )
+    )

@@ -10,9 +10,12 @@ from datetime import date, timedelta
 
 import joblib
 import numpy as np
+from sklearn.base import clone
+from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error, r2_score, root_mean_squared_error
+from sklearn.pipeline import make_pipeline
 from threadpoolctl import threadpool_limits
 from xgboost import XGBRegressor
 
@@ -128,10 +131,11 @@ def matrix(path):
                 hours[row["time"]] += 1
     dates = [START + timedelta(days=i) for i in range(DAYS)]
     x, y = [], []
+    history = {(d, label): counts[d, label] for d in dates for label in LABELS}
     for day in dates:
         seats = capacity(ROSTER, day)
         for label in LABELS:
-            x.append(features(day, label, seats[label], LABELS))
+            x.append(features(day, label, seats[label], LABELS, history))
             y.append(counts[day, label])
     meta = {
         "rows": len(seen),
@@ -185,6 +189,12 @@ def train():
             random_state=SEED,
         ),
     }
+    # Compare against the previous feature set on the same validation weeks.
+    old_columns = [0, 1, 2, *range(8, x.shape[1])]
+    models["XGBoost · original calendar"] = make_pipeline(
+        ColumnTransformer([("calendar", "passthrough", old_columns)]),
+        clone(models["XGBoost"]),
+    )
     validation = {}
     for name, model in models.items():
         model.fit(x[:left], y[:left])
@@ -193,14 +203,39 @@ def train():
     # The selected estimator is frozen before inspecting any test targets.
     fitted = models[winner]
     predictions = estimate(fitted, x[right:])
+    # Absolute model response to permuting each group in validation weeks.
+    # Normalize the magnitudes so the comparison works across model families.
+    weights = {}
+    rng = np.random.default_rng(SEED)
+    baseline = estimate(fitted, x[left:right])
+    for name, cols in {
+        "Capacity": [0],
+        "Season": [1, 2, 3, 4],
+        "Fixed holidays": [5],
+        "Recent demand": [6, 7],
+        "Weekday": list(range(8, 15)),
+        "Department": list(range(15, x.shape[1])),
+    }.items():
+        changed = x[left:right].copy()
+        changed[:, cols] = changed[rng.permutation(len(changed))][:, cols]
+        weights[name] = float(np.mean(abs(estimate(fitted, changed) - baseline)))
+    total = sum(weights.values()) or 1
+    challenger = min(
+        (key for key in validation if "original" not in key),
+        key=lambda key: validation[key]["mae"],
+    )
     report.update(
+        challenger=challenger,
+        challenger_test=scores(y[right:], estimate(models[challenger], x[right:])),
+        sensitivity={name: value / total for name, value in weights.items()},
         selected=winner,
+        uses_history=winner != "XGBoost · original calendar",
         validation=validation,
         test=scores(y[right:], predictions),
         seed=SEED,
         sha256=fingerprint(DATA),
         synthetic=True,
-        version="demand-1.0-" + fingerprint(DATA)[:8],
+        version="demand-2.0-" + fingerprint(DATA)[:8],
     )
     report["history"] = [
         {"date": str(d), "actual": int(a), "predicted": round(float(p), 2)}
@@ -215,7 +250,16 @@ def train():
     )
     MODEL.parent.mkdir(exist_ok=True, parents=True)
     tmp = MODEL.with_suffix(".pending.joblib")
-    joblib.dump({"model": fitted, "labels": LABELS, "report": report}, tmp, compress=3)
+    joblib.dump(
+        {
+            "model": fitted,
+            "challenger": models[challenger],
+            "labels": LABELS,
+            "report": report,
+        },
+        tmp,
+        compress=3,
+    )
     tmp.replace(MODEL)
     print(
         "Synthetic bookings", report["rows"], "winner", winner, "test", report["test"]

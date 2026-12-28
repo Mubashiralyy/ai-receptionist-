@@ -24,7 +24,10 @@ def encode_caller(frame):
 class TelephoneStream:
     """Absorb uneven first packets without delaying a complete short response."""
 
-    def __init__(self, out):
+    def __init__(self, out, bridge=None):
+        self.bridge = bridge
+        self.clean = 0
+        self.last_stalls = 0
         self.out = out
         self.metrics = out.audio.metrics
         self.metrics.update(audio_codec="G.711 mu-law", max_receive_gap_ms=0)
@@ -59,9 +62,20 @@ class TelephoneStream:
                 )
             # A packet gap is harmless while enough decoded speech remains.
             # Increase the reserve only after a measured underrun on this call.
-            if self.metrics.get("max_playout_stall_ms", 0) > 40:
+            stalls = self.metrics.get(
+                "playout_stalls", int(self.metrics.get("max_playout_stall_ms", 0) > 40)
+            )
+            if stalls > self.last_stalls:
+                self.clean = 0
                 self.reserve = RECOVERY_MS
                 self.wait_ms = RECOVERY_WAIT_MS
+            elif self.clean >= 3:
+                self.reserve = 200
+                self.wait_ms = 90
+            elif self.clean >= 2:
+                self.reserve = START_MS
+                self.wait_ms = MAX_WAIT_MS
+            self.last_stalls = stalls
             self.timer = asyncio.get_running_loop().call_later(
                 self.wait_ms / 1000, self._release
             )
@@ -77,6 +91,10 @@ class TelephoneStream:
             self.metrics["startup_buffer_ms"] = round(
                 (perf_counter() - self.started) * 1000
             )
+            if self.bridge is not None and self.transcript_at is not None:
+                self.bridge.previous_audio_ms = min(
+                    300000, round((perf_counter() - self.transcript_at) * 1000)
+                )
             self._decode(bytes(self.pending))
             self.pending.clear()
             self.streaming = True
@@ -99,6 +117,8 @@ class TelephoneStream:
 
     def finish(self):
         self._release()
+        if self.streaming:
+            self.clean += 1
         self.out.finish()
         self.reset()
 

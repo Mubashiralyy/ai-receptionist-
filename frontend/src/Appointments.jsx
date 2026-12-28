@@ -157,7 +157,12 @@ export function Appointments() {
           [
             "patient",
             "Patient",
-            (r) => <Person name={r.patient} sub={"Visit #" + r.id} />,
+            (r) => (
+              <Person
+                name={r.patient}
+                sub={"Visit #" + (r.voice_reference ?? r.id)}
+              />
+            ),
           ],
           [
             "doctor",
@@ -247,7 +252,7 @@ export function VisitModal({ visit, patientId, doctorId, day }) {
         visit
           ? move
             ? "Reschedule appointment"
-            : "Visit #" + visit.id
+            : "Visit #" + (visit.voice_reference ?? visit.id)
           : "New appointment"
       }
       close={close}

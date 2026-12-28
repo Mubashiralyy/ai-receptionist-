@@ -1,0 +1,133 @@
+.report {
+  margin: 18px 0;
+  min-width: 0;
+}
+.report-header,
+.report-live,
+.report-terms {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.report-header h2 {
+  margin: 0 auto 0 0;
+}
+.report-header .secondary {
+  font-size: 13px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.report-live,
+.report-terms span {
+  font-weight: 600;
+  font-size: 12px;
+  background: #e7f7f2;
+  color: #146657;
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+.report-metrics,
+.report-split {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin: 18px 0;
+}
+.report-metrics div {
+  display: grid;
+  gap: 4px;
+  padding-left: 14px;
+  border-left: 3px solid #a9dfd5;
+}
+.report-metrics span,
+.report p,
+.report small {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #526879;
+}
+.report-metrics strong {
+  font-size: 23px;
+  letter-spacing: -0.6px;
+  font-variant-numeric: tabular-nums;
+}
+.report-split {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+.report h3 {
+  font-size: 15px;
+  margin: 0 0 10px;
+}
+.report summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: #176355;
+}
+.report-bars {
+  margin: 12px 0 20px;
+  display: grid;
+  gap: 7px;
+}
+.report-bars > div {
+  display: grid;
+  grid-template-columns: minmax(90px, 1fr) minmax(56px, 1.2fr) 65px;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.report-bars b {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.report-bars meter {
+  width: 100%;
+  height: 16px;
+}
+.report-bars meter::-webkit-meter-bar {
+  background: #edf3f5;
+  border: none;
+}
+.report-bars meter::-webkit-meter-optimum-value {
+  background: #149780;
+  border-radius: 9px;
+}
+.report select {
+  max-width: 100%;
+  width: 100%;
+}
+.report-terms {
+  margin: 10px 0;
+}
+
+@media (max-width: 900px) {
+  .report-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .report-split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+@media (max-width: 500px) {
+  .report-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .report-metrics {
+    gap: 16px 8px;
+  }
+  .report-metrics div {
+    padding-left: 7px;
+  }
+  .report-metrics strong {
+    font-size: 19px;
+  }
+  .report-metrics small {
+    font-size: 11px;
+  }
+}

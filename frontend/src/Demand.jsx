@@ -64,9 +64,9 @@ function Forecast({
             peak.forecast + " appointments",
           ],
           [
-            "Mean absolute error",
+            "Average daily error",
             r.test.mae.toFixed(2),
-            "Bookings per day · test",
+            "Bookings on test days",
           ],
         ].map(([title, value, detail]) => (
           <div key={title} className="panel metric">
@@ -78,11 +78,6 @@ function Forecast({
           </div>
         ))}
       </div>
-      <p className="notice">
-        Seven-day forecast from synthetic booking history. Counts are
-        non-cancelled appointments; scheduled counts come from the clinic
-        calendar.
-      </p>
       {unmodeled.length > 0 && (
         <p className="notice">Forecasts exclude {unmodeled.join(", ")}.</p>
       )}
@@ -135,11 +130,16 @@ function Forecast({
           ))}
         </article>
       </div>
-      <p>
+
+      <div className="forecast-intro">
+        <small>
+          {r.selected} trained on {amount(r.split_rows.train)} synthetic
+          bookings. Scheduled visits come from the clinic calendar.
+        </small>
         <a className="secondary" href="/api/lab/demand/dataset" download>
-          <Download size={15} /> Synthetic booking history (CSV)
+          <Download size={15} /> Dataset CSV
         </a>
-      </p>
+      </div>
     </div>
   );
 }

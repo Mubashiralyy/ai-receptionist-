@@ -1,0 +1,362 @@
+"""Parse spoken values only in the appropriate step of one call."""
+
+import re
+from datetime import datetime
+
+from .records import phone
+
+UNITS = [
+    "zero",
+    "one",
+    "two",
+    "three",
+    "four",
+    "five",
+    "six",
+    "seven",
+    "eight",
+    "nine",
+    "ten",
+    "eleven",
+    "twelve",
+    "thirteen",
+    "fourteen",
+    "fifteen",
+    "sixteen",
+    "seventeen",
+    "eighteen",
+    "nineteen",
+]
+NUMBERS = {w: i for i, w in enumerate(UNITS)}
+TENS = {
+    w: i * 10
+    for i, w in enumerate(
+        [
+            "xx",
+            "xx",
+            "twenty",
+            "thirty",
+            "forty",
+            "fifty",
+            "sixty",
+            "seventy",
+            "eighty",
+            "ninety",
+        ]
+    )
+    if i >= 2
+}
+DIGIT = {w: str(n) for w, n in NUMBERS.items() if n <= 9}
+DIGIT.update(
+    {
+        "oh": "0",
+        "o": "0",
+        "nought": "0",
+        "sifar": "0",
+        "aik": "1",
+        "ek": "1",
+        "teen": "3",
+        "char": "4",
+        "chaar": "4",
+        "paanch": "5",
+        "saat": "7",
+        "aath": "8",
+        "nau": "9",
+    }
+)
+RESTART = re.compile(
+    r"\b(?:oh sorry|sorry|i meant|actually|correction|no wait|let me restart|start (?:the )?number (?:again|over)|i mean|instead|غلط|معاف)\b"
+)
+SUFFIX = re.compile(
+    r"\b(?:last|final) (?:([1-9]|one|two|three|four|five|six|seven|eight|nine) )?(?:digit[s]?|number[s]?)\b"
+)
+PHONE_CHANGE = re.compile(
+    r"\b(?:change|correct|wrong|fix|different|replace|sorry|actually|i meant|instead|no[, ]|number is|number should|last digit)\b"
+)
+
+
+def digits(text):
+    tokens = re.findall(r"\d+|[a-z]+", text.lower())
+    parts = []
+    repeat = 1
+    for token in tokens:
+        if token in ("double", "triple"):
+            repeat = 2 if token == "double" else 3
+            continue
+        number = DIGIT.get(token, token if token.isdecimal() else "")
+        if number:
+            parts.append(number * (repeat if len(number) == 1 else 1))
+        repeat = 1
+    return "".join(parts)
+
+
+def mobile_digits(text):
+    """Interpret paired digits only for mobiles, never for ages or references."""
+
+    grouped = re.sub(
+        r"\b(" + "|".join(TENS) + r")\b(?:[ -](" + "|".join(UNITS[1:10]) + r")\b)?",
+        lambda m: str(TENS[m[1]] + NUMBERS.get(m[2], 0)),
+        text.lower(),
+    )
+    grouped = re.sub(
+        r"\b(" + "|".join(UNITS[10:]) + r")\b", lambda m: str(NUMBERS[m[1]]), grouped
+    )
+    return digits(grouped)
+
+
+PREFIX_EDIT = re.compile(
+    r"\b(?:before|in front of|at the (?:start|beginning)|prepend|you (?:missed|skipped|forgot)|"
+    r"(?:starts?|begins?) with|first (?:\w+ )?digits?)\b"
+)
+TIME_REQUEST = re.compile(
+    r"\b(?:can i come|come in|slot|time|appointment|arrive|today|tomorrow|[ap]\.?m|o'clock)\b|:\d\d"
+)
+
+
+def prefix_edit(text):
+    """Return the caller's insertion and optional anchor. Never infer omitted digits."""
+    if TIME_REQUEST.search(text) or not PREFIX_EDIT.search(text):
+        return None
+    parts = re.split(r"\b(?:before|in front of)\b", text, maxsplit=1)
+    if len(parts) == 2:
+        left, right = parts
+        if not mobile_digits(left):
+            reverse = re.split(r"\b(?:add|put|insert|say)\b", right, maxsplit=1)
+            if len(reverse) != 2:
+                return None
+            right, left = reverse
+        prefix, anchor = mobile_digits(left), mobile_digits(right)
+        if prefix and anchor:
+            return prefix, anchor
+        return None
+    prefix = mobile_digits(re.sub(r"\bfirst (?:\w+ )?digits?\b", "", text))
+    if prefix:
+        return prefix, ""
+
+
+def local_number(value):
+    return "0" + value[3:] if value.startswith("+92") else value
+
+
+def read_number(value):
+    return ", ".join(" ".join(g) for g in (value[:4], value[4:7], value[7:]) if g)
+
+
+def phone_entry(state, text, previous=None):
+    """A completed number stays reversible until the explicit booking confirmation."""
+    text = text.lower().replace("’", "'")
+    old = state.get("phone_buffer", "")
+    edit = prefix_edit(text)
+    suffix = SUFFIX.search(text)
+    correction = RESTART.split(text)
+    fragment = mobile_digits(correction[-1])
+    if re.search(r"(?:\+|\bplus\b)", correction[-1]) and fragment and not fragment.startswith("92"):
+        try:
+            international = phone("+" + fragment)
+        except ValueError:
+            return "Please give the complete international number, starting with plus and the country code."
+        for field in ("phone_buffer","replace_digits","phone_restart","prefix_zero"):
+            state.pop(field, None)
+        state["phone"] = international
+        return None
+    if fragment and state.pop("phone_restart", False) and not edit:
+        old = ""
+        state.pop("phone_buffer", None)
+        state.pop("replace_digits", None)
+    if re.search(
+        r"\b(?:same (?:phone |mobile )?number|use the previous one)\b", text
+    ) and not re.search(r"\b(?:no|not|different|don.t)\b", text):
+        if not previous:
+            return "I don't have a previous number for this call. What mobile number should I use?"
+        state.pop("replace_digits", None)
+        fragment = local_number(previous)
+        old = ""
+    if (
+        re.search(
+            r"\b(?:start (?:the )?number (?:over|again)|clear (?:the )?number)\b", text
+        )
+        and not fragment
+    ):
+        for key in ("phone_buffer", "replace_digits", "phone_restart", "prefix_zero"):
+            state.pop(key, None)
+        return "Okay, let's start the number again."
+    if (
+        re.match(r"^(?:no[, ]|wait[, ]|let me correct|that should be)", text)
+        and fragment
+    ):
+        old = ""
+    if not suffix and len(fragment) >= 11:
+        state.pop("replace_digits", None)
+    if not edit and old and not old.startswith(("0", "9")) and len(correction) == 1:
+        # A missing initial zero can itself arrive on a separate turn.
+        if fragment == "0" and not old.startswith("3"):
+            state["prefix_zero"] = True
+            return "Zero. What comes next?"
+        if fragment and state.pop("prefix_zero", False):
+            fragment = fragment if fragment.startswith("0") else "0" + fragment
+        if fragment in {"0", "03"}:
+            edit = (fragment, old)
+    if edit:
+        state.pop("prefix_zero", None)
+        prefix, anchor = edit
+        base = state.get("phone_buffer") or local_number(state.get("phone", ""))
+        if base.startswith(prefix + anchor):
+            value = base
+        elif anchor and not base.startswith(anchor):
+            return (
+                "That doesn't match the start I heard. What are the first four digits?"
+            )
+        elif re.search(r"\bfirst (?:\w+ )?digits?\b", text) and base.startswith(
+            ("03", "92")
+        ):
+            value = prefix + base[len(prefix) :]
+        else:
+            value = prefix + base
+        state.pop("replace_digits", None)
+    elif suffix or state.get("replace_digits"):
+        base = old or local_number(state.get("phone", ""))
+        if suffix:
+            size = int(digits(suffix[1] or "1"))
+            fragment = mobile_digits(text[suffix.end() :])
+        else:
+            size = state["replace_digits"]
+        if len(base) < size:
+            state.pop("replace_digits", None)
+            return (
+                "I don't have that many digits yet. Please say the correct beginning."
+            )
+        if len(fragment) != size:
+            state["replace_digits"] = size
+            return f"Please say the replacement for the last {size} digit{'s' if size != 1 else ''}."
+        state.pop("replace_digits", None)
+        value = base[:-size] + fragment
+    elif not fragment:
+        if old:
+            return f"I have {len(old)} digits so far. You can continue or say start the number again."
+        return "You can say the mobile number a few digits at a time."
+    elif (
+        old
+        and not old.startswith(("0", "9"))
+        and fragment.startswith("03")
+        and old.startswith(fragment[2:])
+    ):
+        value = "03" + old
+    elif len(correction) > 1 or (
+        fragment.startswith(("03", "92", "0092"))
+        and (
+            len(fragment) >= 11 or (old and not old.startswith(("03", "92", "0", "9")))
+        )
+    ):
+        value = fragment
+    else:
+        value = old + fragment
+    if (
+        value.startswith("0")
+        and value.isdigit()
+        and len(value) == 11
+        and not value.startswith("03")
+    ):
+        state["phone_buffer"] = value
+        return "Please correct the first digits, or say start the number again."
+    value = value.removeprefix("00") if value.startswith("0092") else value
+    try:
+        validated = phone(value)
+    except ValueError:
+        limit = 12 if value.startswith("92") else 11
+        if len(value) > limit or len(value) > 13:
+            return "Too many digits. Please repeat just the last part."
+        state["phone_buffer"] = value
+        if value not in ("0", "00", "009", "9") and not value.startswith(("03", "92")):
+            # Keep the fragment until the caller supplies a correction. Never guess the prefix.
+            return f"I heard {read_number(value[:4])}. What comes before that?"
+        if edit:
+            return f"I have {read_number(value[:4])} at the start. Go ahead."
+        left = limit - len(value)
+        if left <= 0:
+            state.pop("phone_buffer", None)
+            return "That number doesn't match a Pakistani mobile. Can we start with zero three?"
+        return (
+            f"Got it. Just {left} more digit{'s' if left != 1 else ''}."
+            if left <= 4
+            else "Go ahead, I'm listening."
+        )
+    state.pop("phone_buffer", None)
+    state.pop("prefix_zero", None)
+    state["phone"] = validated
+    return None
+
+
+def age_years(text):
+    if re.search(r"[-−]\s*\d", text):
+        return None
+    text = text.lower().replace("-", " ").replace("’", "'").strip(" .!,")
+    text = re.sub(
+        r"^(?:actually |sorry |no,? )?(?:(?:my|his|her|their|the patient's) age is |(?:he|she|i|they|my son|my daughter|my child)(?:'m|'s| is| am| are) |(?:age|aged|i am) |میری عمر )?",
+        "",
+        text,
+    )
+    text = re.sub(
+        r"\s+(?:years?(?: old)?|yrs?|سال(?: ہے)?|saal(?: ka| ki)?(?: hai)?)$", "", text
+    ).strip()
+    if re.fullmatch(r"\d{1,3}", text):
+        n = int(text)
+    else:
+        pieces = text.split()
+        if len(pieces) == 1:
+            n = NUMBERS.get(text, TENS.get(text, -1))
+        elif (
+            len(pieces) == 2
+            and pieces[0] in TENS
+            and 0 < NUMBERS.get(pieces[1], -1) < 10
+        ):
+            n = TENS[pieces[0]] + NUMBERS[pieces[1]]
+        elif text in ("one hundred", "a hundred"):
+            n = 100
+        else:
+            return None
+    return n if 0 <= n <= 120 else None
+
+
+HOUR = r"(?:1[0-2]|0?[1-9]|" + "|".join(UNITS[1:13]) + ")"
+TIME = re.compile(
+    rf"\b(?:(half past|quarter past|quarter to)\s+)?({HOUR})(?:[:. ]([0-5]\d|thirty|fifteen|forty five))?(?:\s*o[' ]?clock)?(?:\s*([ap])\.?\s*m\.?)?\b"
+)
+
+
+def spoken_choice(text, choices):
+    """Match only real choices. A bare time must have a unique interpretation."""
+    if re.search(r"\b(?:not|don't|instead of|before|after|except)\b", text):
+        return None
+    phrase = RESTART.split(text)[-1].strip(" ,.")
+    options = [datetime.fromisoformat(t) for t in choices]
+    selected = set()
+    for i, word in enumerate(("first", "second", "third", "fourth")):
+        if re.search(rf"\b{word}\b", phrase) and i < len(choices):
+            selected.add(choices[i])
+    if selected:
+        phrase = re.sub(r"\b(?:first|second|third|fourth) one\b", "", phrase)
+    for m in TIME.finditer(phrase):
+        direction, hour, minute, period = m.groups()
+        h = int(hour) if hour.isdecimal() else NUMBERS[hour]
+        mm = {"thirty": 30, "fifteen": 15, "forty five": 45}.get(minute, 0)
+        if minute and minute.isdecimal():
+            mm = int(minute)
+        if direction:
+            mm = {"half past": 30, "quarter past": 15, "quarter to": 45}[direction]
+            h -= int(direction == "quarter to")
+        if not period:
+            if "morning" in phrase:
+                period = "a"
+            elif "afternoon" in phrase or "evening" in phrase:
+                period = "p"
+        found = [
+            v
+            for v, t in zip(choices, options, strict=True)
+            if t.hour % 12 == h % 12
+            and t.minute == mm
+            and (period is None or (period == "p") == (t.hour >= 12))
+        ]
+        if len(found) != 1:
+            return None
+        selected.add(found[0])
+    return next(iter(selected)) if len(selected) == 1 else None

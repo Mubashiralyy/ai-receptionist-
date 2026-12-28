@@ -34,7 +34,7 @@ SOCIAL = {
     "pause": r"(?:wait|hold on|hang on|one moment|just a (?:second|moment)|give me a (?:second|moment))(?: please)?",
     "wellbeing": r"how (?:are you|are things|is it going)(?: doing| feeling)?(?: today)?",
     "thanks": r"(?:thank you|thanks)(?: very much| a lot| so much)?",
-    "identity": r"(?:who are you|are you (?:a )?(?:robot|human|real person|bot|ai))",
+    "identity": r"(?:who are you|(?:can you |please )?(?:tell me (?:a (?:little|bit) )?about yourself|introduce yourself)|what(?:'s| is) your name|are you (?:a )?(?:robot|human|real person|bot|ai))",
 }
 
 
@@ -85,6 +85,35 @@ def _second_opinion(call, text, actions, ml_intent):
 
 
 def classify(call, text):
+    # The phone LLM selects a route, never patient data or permission to write.
+    # Keep the trained classifier for browsers, missing tools and ambiguous cases.
+    route = call.get("route")
+    if route and (topic := social_topic(text)):
+        return topic
+    if route in OPERATIONS:
+        actions = {
+            key for key, pattern in ACTION_WORDS.items() if re.search(pattern, text)
+        }
+        if NEGATED.search(text) or len(actions) > 1:
+            return "clarify_action"
+        if actions == {OPERATIONS[route]}:
+            return route
+        if (
+            not actions
+            and route == "book_appointment"
+            and re.search(r"\b(?:appointment|visit|checkup|see a|see the)\b", text)
+        ):
+            return route
+    elif route in {
+        "consultation_fees",
+        "doctor_information",
+        "doctor_availability",
+        "specialty_information",
+        "service_information",
+        "clinic_timings",
+        "location_information",
+    } and not any(re.search(p, text) for p in ACTION_WORDS.values()):
+        return route
     result = predict(text)
     call["prediction"] = {
         k: result[k] for k in ("intent", "confidence", "model", "low")

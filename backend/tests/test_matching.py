@@ -27,7 +27,7 @@ def test_department_and_real_slot(accounts):
         assert "Dermatology" in reply and "day" in reply
         reply = respond(db, call, day.isoformat() + " afternoon")
         assert "Dr Saad Mir" in reply and "PM" in reply and "AM" not in reply
-        assert "full name" in respond(db, call, "first")
+        assert "patient's name" in respond(db, call, "first")
         assert call["state"]["doctor_name"] == "Saad Mir"
 
 
@@ -71,16 +71,17 @@ def test_guest_browser_cookie_and_booking(client):
 
         assert "reason" in say("I want to book an appointment")
         assert "Dentistry" in say("tooth pain, Monday morning")
-        assert "full name" in say("first")
+        assert "patient's name" in say("first")
         say("Amin Example")
-        assert "I heard" in say("03001237478")
-        say("yes")
-        assert "Please confirm" in say("5 January 1999")
+        say("03001237478")
+        assert "Please confirm" in say("27")
         with Session() as db:
             assert not one(
                 db, "select id from appointments where call_id=:id", id=data["id"]
             )
-        assert "Booked" in say("yes") and data["done"]
+        assert "Booked" in say("yes") and not data["done"]
+        say("end call")
+        assert data["done"]
         with Session() as db:
             assert (
                 one(

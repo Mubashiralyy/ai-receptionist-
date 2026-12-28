@@ -1,12 +1,20 @@
-"""Generate conversational wording. No caller text, database values or tools are sent to Groq."""
+"""Browser language requests use public vocabulary or fixed topics, never patient fields."""
 
+import atexit
 import re
 import time
+from concurrent.futures import ThreadPoolExecutor
+from functools import cache
+from threading import BoundedSemaphore
 from typing import NamedTuple
 
 import httpx
 
+from .concierge import SYSTEM as DESK_SYSTEM
+from .concierge import model_question, parse_plan
 from .database import settings
+from .small_talk import SYSTEM as CHAT_SYSTEM
+from .small_talk import TOPICS, social_line
 
 
 class Wording(NamedTuple):
@@ -49,17 +57,17 @@ PROMPTS = {
     ),
     "concern": Wording(
         "Ask for a brief reason for the visit or main concern. Do not ask for a doctor, department or specialty.",
-        "What's the main reason for your visit? A few words are enough, or say general checkup.",
+        "What's the main reason for your visit?",
         r"\b(?:reason|concern|brings|visit about)\b",
     ),
     "date": Wording(
         "Ask what day and time works for the caller.",
-        "What day and time work for you? You can say next available.",
+        "What day and time work for you?",
         r"(?=.*\b(?:day|date)\b)(?=.*\btime\b)",
     ),
     "slot": Wording(
         "Ask which of the offered times works for them. Allow a different day.",
-        "Which time would work for you, or would you prefer another day?",
+        "Which time works?",
         r"\btime\b|\bslot\b",
     ),
     "info": Wording(
@@ -75,7 +83,7 @@ SYSTEM = (
     "Only the requested question and a short social acknowledgement are permitted. "
     "Do not add details, names, numbers, instructions, promises or medical information. "
     "Do not claim any action, collect private details or describe internal processing. "
-    "Any verified facts are spoken separately. Return only the words to say, up to 28 words."
+    "Any verified facts are spoken separately. Return only the words to say, up to 16 words."
 )
 UNSAFE = re.compile(
     r"\b(?:booked|cancelled|canceled|scheduled|rescheduled|confirmed|reserved|done|complete\w*|"
@@ -95,6 +103,21 @@ def prompt(call, goal, facts=""):
     return (facts + " " + PROMPTS[goal].fallback).strip()
 
 
+@cache
+def _social_client():
+    client = httpx.Client(
+        limits=httpx.Limits(
+            max_connections=3, max_keepalive_connections=3, keepalive_expiry=60
+        )
+    )
+    atexit.register(client.close)
+    return client
+
+
+def _chat_post(*args, **kwargs):
+    return _social_client().post(*args, **kwargs)
+
+
 def generate(goal, topic=None, previous=None):
     """Return a checked line or None. The caller always has an offline reply."""
     global _cooldown_until
@@ -104,7 +127,16 @@ def generate(goal, topic=None, previous=None):
         or time.monotonic() < _cooldown_until
     ):
         return None
-    instruction, _, required = PROMPTS[goal]
+    planning = goal == "interpret"
+    chat = planning or (goal == "small_talk" and topic in TOPICS)
+    if planning:
+        instruction = model_question(previous)
+    elif chat:
+        instruction = TOPICS[topic].instruction
+        if previous == topic:
+            instruction += " They asked again. Try a fresh answer."
+    else:
+        instruction, _, required = PROMPTS[goal]
     if topic in {
         "consultation_fees",
         "doctor_information",
@@ -113,7 +145,7 @@ def generate(goal, topic=None, previous=None):
         "doctor_availability",
     }:
         instruction += " The caller asked about " + topic.replace("_", " ") + "."
-    if previous in PROMPTS:
+    if not chat and previous in PROMPTS:
         if previous == goal:
             instruction += " This is a follow-up. Vary the phrasing without restarting."
         elif previous in {"date", "slot"}:
@@ -121,7 +153,10 @@ def generate(goal, topic=None, previous=None):
     body = {
         "model": settings.groq_model,
         "messages": [
-            {"role": "system", "content": SYSTEM},
+            {
+                "role": "system",
+                "content": DESK_SYSTEM if planning else CHAT_SYSTEM if chat else SYSTEM,
+            },
             {"role": "user", "content": instruction},
         ],
         "max_completion_tokens": 256,
@@ -129,11 +164,14 @@ def generate(goal, topic=None, previous=None):
     if settings.groq_model.startswith("openai/gpt-oss"):
         body["reasoning_effort"] = "low"
     try:
-        response = httpx.post(
+        post = _chat_post if chat else httpx.post
+        response = post(
             "https://api.groq.com/openai/v1/chat/completions",
             headers={"Authorization": "Bearer " + settings.groq_api_key},
             json=body,
-            timeout=httpx.Timeout(3, connect=1.5),
+            timeout=httpx.Timeout(1.5, connect=0.8)
+            if chat
+            else httpx.Timeout(3, connect=1.5),
         )
         if response.status_code == 429:
             delay = response.headers.get("retry-after", "")
@@ -156,9 +194,13 @@ def generate(goal, topic=None, previous=None):
     ):
         _cooldown_until = time.monotonic() + 15
         return None
+    if planning:
+        return parse_plan(line, previous)
+    if chat:
+        return social_line(topic, line)
     if (
         re.fullmatch(r"[A-Za-z ,.'’!-]{5,178}\?", line)
-        and len(line.split()) <= 28
+        and len(line.split()) <= 16
         and re.search(required, line, re.IGNORECASE)
         and not UNSAFE.search(line)
         and not re.search(
@@ -170,6 +212,48 @@ def generate(goal, topic=None, previous=None):
         )
     ):
         return line
+
+
+# A slow provider may finish in the background, but can never make a second
+# turn or access a caller's session. No backlog of social requests is queued.
+_social_pool = ThreadPoolExecutor(max_workers=3, thread_name_prefix="social")
+_free = BoundedSemaphore(3)
+SOCIAL_TIMEOUT = 0.85
+
+
+def limited_generation(goal, topic, context, timeout):
+    if not settings.groq_replies or not _free.acquire(blocking=False):
+        return None
+    try:
+        job = _social_pool.submit(generate, goal, topic, context)
+    except RuntimeError:
+        _free.release()
+        return None
+    job.add_done_callback(lambda _: _free.release())
+    try:
+        return job.result(timeout=timeout)
+    except TimeoutError:
+        return None
+
+
+@cache
+def prepare_browser_language():
+    """Initialize the reusable HTTP client off the first turn, without an API request."""
+    if settings.groq_replies:
+        _social_pool.submit(_social_client)
+
+
+def interpret(public_question):
+    return limited_generation("interpret", None, public_question, 1.15)
+
+
+def finish_social(topic, previous, fallback):
+    if topic not in TOPICS:
+        return fallback, "Local"
+    line = limited_generation(
+        "small_talk", topic, previous if previous in TOPICS else None, SOCIAL_TIMEOUT
+    )
+    return (line, "Groq") if line else (fallback, "Local")
 
 
 def finish(call, fallback):

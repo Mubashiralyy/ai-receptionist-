@@ -905,15 +905,7 @@ dialog::backdrop,
 .sectionTitle {
   margin: 26px 0 14px;
 }
-.matrix th,
-.matrix td {
-  text-align: center;
-  font-size: 11px;
-  padding: 8px;
-}
-.matrix tr > :first-child {
-  text-align: left;
-}
+
 .pad h2:not(:first-child) {
   margin-top: 22px;
 }

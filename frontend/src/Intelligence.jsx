@@ -184,9 +184,8 @@ export function Console() {
           <h2>Call privacy</h2>
           <p>
             Keep the reason brief. Give only the details needed for scheduling.
-            The clinic saves transcripts. Optional Groq wording uses fixed
-            prompts; if the intent fallback is enabled, one unclear request
-            (without digits or personal details) may be sent for labelling.
+            The clinic saves transcripts. Groq receives fixed wording prompts
+            without your transcript.
           </p>
           <p className="notice">
             For scheduling and clinic information only. For emergencies contact
@@ -311,6 +310,7 @@ function Dataset({ close }) {
 }
 
 export function Lab() {
+  const [history, showHistory] = useState(false);
   const [dataset, browse] = useState(false);
   const [forecast, setForecast] = useState(false);
   const q = useData("lab"),
@@ -336,7 +336,7 @@ export function Lab() {
       sub={
         forecast
           ? "Appointment forecasts and scheduled visits"
-          : "Intent classification · Synthetic English and Roman Urdu requests."
+          : "Classify English and Roman Urdu requests using labeled synthetic data."
       }
       actions={
         !forecast && (
@@ -377,14 +377,18 @@ export function Lab() {
                         " correct",
                     ],
                     [
-                      "Macro F1",
-                      percent(m.report["macro avg"]["f1-score"]),
-                      m.labels.length + " intent labels",
+                      "Intent categories",
+                      m.labels.length,
+                      "Model " + m.version,
                     ],
                     [
-                      "Emergency recall",
+                      "Emergencies detected",
                       percent(m.emergency_recall),
-                      m.results.test.emergencies + " test examples",
+                      m.results.test.emergencies -
+                        m.results.test.missed +
+                        " of " +
+                        m.results.test.emergencies +
+                        " test cases",
                     ],
                   ].map(([k, v, detail]) => (
                     <div className="metric panel" key={k}>
@@ -398,7 +402,7 @@ export function Lab() {
                 </div>
                 <div className="dash">
                   <article className="panel pad">
-                    <h2>Test an utterance</h2>
+                    <h2>Test a request</h2>
                     <form onSubmit={test}>
                       <label>
                         Caller request
@@ -415,116 +419,133 @@ export function Lab() {
                         Predict
                       </Submit>
                     </form>
-                    {result && (
-                      <div className="summary">
-                        <h2>
-                          {label(result.intent)} · {percent(result.confidence)}
-                        </h2>
+                  </article>
+                  <article className="panel pad">
+                    <div className="forecast-intro">
+                      <h2>Prediction</h2>
+                      <button
+                        className="secondary"
+                        onClick={() => showHistory(true)}
+                      >
+                        Prediction history
+                      </button>
+                    </div>
+                    {result ? (
+                      <div className="summary" aria-live="polite">
+                        <h2>{label(result.intent)}</h2>
+                        <p>{percent(result.confidence)} confidence</p>
                         {result.low && (
                           <p className="notice">
                             Low confidence. Ask a clarifying question.
                           </p>
                         )}
-                        {result.alternatives.map((r) => (
-                          <p key={r.intent}>
-                            {label(r.intent)} · {percent(r.confidence)}
-                          </p>
-                        ))}
                       </div>
+                    ) : (
+                      <p>
+                        Enter a request and select Predict to see the likely
+                        intent and confidence.
+                      </p>
+                    )}
+                    {m.results.test.missed > 0 && (
+                      <p className="notice">
+                        <AlertTriangle size={16} /> The classifier missed{" "}
+                        {m.results.test.missed} of {m.results.test.emergencies}{" "}
+                        emergency test cases. Calls also use separate safety
+                        checks.
+                      </p>
                     )}
                   </article>
-                  <article className="panel pad">
-                    <h2>Model {m.version}</h2>
-                    <p>
-                      Synthetic English and Roman Urdu data. Accuracy and F1
-                      above are from the held-out test set, not live calls.
-                    </p>
-                    <p className="notice">
-                      <AlertTriangle /> Emergency recall is not perfect, so
-                      separate safety rules always run before routing.
-                    </p>
-                  </article>
                 </div>
-                <h2 className="sectionTitle">Prediction history</h2>
-                <p className="mb-3">
-                  {m.usage.predictions.toLocaleString("en-US")} predictions ·{" "}
-                  {m.usage.reviewed.toLocaleString("en-US")} reviewed. Latest{" "}
-                  {m.history.length} shown.
-                </p>
-                <Table
-                  data={m.history}
-                  pageSize={5}
-                  columns={[
-                    [
-                      "utterance",
-                      "Request",
-                      (r) => <div className="wrap">{r.utterance}</div>,
-                    ],
-                    [
-                      "intent",
-                      "Prediction",
-                      (r) => (
-                        <>
-                          {label(r.intent)}
-                          <small>{r.model}</small>
-                        </>
-                      ),
-                    ],
-                    ["confidence", "Score", (r) => percent(r.confidence)],
-                    [
-                      "$review",
-                      "Human correction",
-                      (r) =>
-                        r.reviewed ? (
-                          <Badge>{"Reviewed · " + label(r.correction)}</Badge>
-                        ) : (
-                          <div className="actions">
-                            <select
-                              disabled={saving}
-                              aria-label="Correct intent"
-                              value={r.correction || ""}
-                              onChange={(e) =>
-                                save(
-                                  "lab/" + r.id + "?label=" + e.target.value,
-                                  "PATCH",
-                                  null,
-                                  "Submitted for review",
-                                )
-                              }
-                            >
-                              <option disabled value="">
-                                Suggest label
-                              </option>
-                              {m.labels.map((l) => (
-                                <option value={l} key={l}>
-                                  {label(l)}
-                                </option>
-                              ))}
-                            </select>
-                            {r.correction && admin && (
-                              <button
-                                disabled={saving}
-                                className="textBtn"
-                                onClick={() =>
-                                  save(
-                                    "lab/" +
-                                      r.id +
-                                      "?approve=true&label=" +
-                                      r.correction,
-                                    "PATCH",
-                                    null,
-                                    "Reviewed · training unchanged",
-                                  )
-                                }
-                              >
-                                Approve
-                              </button>
-                            )}
-                          </div>
-                        ),
-                    ],
-                  ]}
-                />
+                {history && (
+                  <Modal
+                    title="Prediction history"
+                    close={() => showHistory(false)}
+                    wide
+                  >
+                    <p>
+                      Reviews are kept separate from training and test scores.
+                    </p>
+                    <Table
+                      data={m.history}
+                      pageSize={5}
+                      columns={[
+                        [
+                          "utterance",
+                          "Request",
+                          (r) => <div className="wrap">{r.utterance}</div>,
+                        ],
+                        [
+                          "intent",
+                          "Prediction",
+                          (r) => (
+                            <>
+                              {label(r.intent)}
+                              <small>{r.model}</small>
+                            </>
+                          ),
+                        ],
+                        ["confidence", "Score", (r) => percent(r.confidence)],
+                        [
+                          "$review",
+                          "Human correction",
+                          (r) =>
+                            r.reviewed ? (
+                              <Badge>
+                                {"Reviewed · " + label(r.correction)}
+                              </Badge>
+                            ) : (
+                              <div className="actions">
+                                <select
+                                  disabled={saving}
+                                  aria-label="Correct intent"
+                                  value={r.correction || ""}
+                                  onChange={(e) =>
+                                    save(
+                                      "lab/" +
+                                        r.id +
+                                        "?label=" +
+                                        e.target.value,
+                                      "PATCH",
+                                      null,
+                                      "Submitted for review",
+                                    )
+                                  }
+                                >
+                                  <option disabled value="">
+                                    Suggest label
+                                  </option>
+                                  {m.labels.map((l) => (
+                                    <option value={l} key={l}>
+                                      {label(l)}
+                                    </option>
+                                  ))}
+                                </select>
+                                {r.correction && admin && (
+                                  <button
+                                    disabled={saving}
+                                    className="textBtn"
+                                    onClick={() =>
+                                      save(
+                                        "lab/" +
+                                          r.id +
+                                          "?approve=true&label=" +
+                                          r.correction,
+                                        "PATCH",
+                                        null,
+                                        "Reviewed · training unchanged",
+                                      )
+                                    }
+                                  >
+                                    Approve
+                                  </button>
+                                )}
+                              </div>
+                            ),
+                        ],
+                      ]}
+                    />
+                  </Modal>
+                )}
               </>
             )}
           </Load>

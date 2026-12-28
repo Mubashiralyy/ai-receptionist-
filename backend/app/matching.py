@@ -1,17 +1,18 @@
 """Match a stated visit reason to clinic departments without inferring a diagnosis."""
 
 import re
-from datetime import timedelta
+from datetime import datetime, timedelta
 
 from .booking import slots
 from .conversation import prompt
 from .database import now, rows
+from .spoken import TIME, spoken_choice
 
 REASONS = {
     "dermatology": r"skin|acne|rash(?:es)?|eczema|pimples?|itch(?:y|ing)?|hair loss|hair fall|scalp|nails?|derma(?:tologist|tology)?|jild",
     "dentistry": r"dent(?:ist|al|istry)?|tooth(?:ache)?|teeth|gums?|cavit(?:y|ies)|daant|dant",
     "ophthalmology": r"eyes?|eyesight|vision|glasses|ophthalmolog(?:y|ist)|aankh",
-    "orthopaedics": r"orthop(?:a?edics?|a?edist)|ortho|bones?|joints?|knees?|back(?:ache)?|ankles?|wrists?|shoulders?|hips?|ghutn[ae]|kamar",
+    "orthopaedics": r"orthop(?:a?edics?|a?edist)|ortho|fractures?|fractured|bones?|joints?|knees?|back(?:ache)?|ankles?|wrists?|shoulders?|hips?|ghutn[ae]|kamar",
     "cardiology": r"heart|cardio(?:logy|logist)?",
     "paediatrics": r"child(?:ren)?|kids?|bab(?:y|ies)|infant|toddler|son|daughter|p(?:a?)ediatr(?:ics|ician)|bach[ae]",
     "gynaecology": r"gyn(?:a?ecolog(?:y|ist))?|women(?:'s)? health|menstrua\w*|periods|pregnan(?:t|cy)",
@@ -27,6 +28,19 @@ UNCERTAIN = re.compile(
 )
 
 
+def visit_reason(text):
+    """Only keep a stated reason from a fixed vocabulary, never a caller transcript."""
+    if re.search(r"\b(?:not|don't|no|without|private|skip)\b", text):
+        return None
+    if re.search(r"\b(?:check[ -]?up|routine|physical exam)\b", text):
+        return "General checkup" if not departments(text) - {"general medicine"} else "Checkup"
+    for pattern in REASONS.values():
+        match = re.search(rf"\b(?:{pattern})\b", text)
+        if match and match[0] not in {"general","family doctor","doctor","son","daughter","kids","child","children","baby"}:
+            return match[0].capitalize()
+    return None
+
+
 def departments(text):
     matches = {
         key
@@ -35,6 +49,10 @@ def departments(text):
     }
     if len(matches) > 1:
         matches.discard("general medicine")
+    # "My child has tooth pain" describes the patient and one concern.
+    # Keep an explicit request for a paediatrician as a separate preference.
+    if len(matches) > 1 and not re.search(r"\bp(?:a?)ediatr", text):
+        matches.discard("paediatrics")
     return matches
 
 
@@ -90,10 +108,123 @@ def fits(s, dt):
     return low <= dt.hour < high
 
 
+def clinic_openings(db):
+    """Answer clinic-wide availability without selecting a doctor for the caller."""
+    docs = active_doctors(db)
+    today = now().date()
+    for offset in range(8):
+        day = today + timedelta(days=offset)
+        opening = []
+        for doc in docs:
+            if times := slots(db, doc["id"], day):
+                opening.append((times[0], doc["name"], doc["specialty"]))
+        if opening:
+            examples = ", ".join(
+                f"Dr {name} in {department} at {start:%I:%M %p}"
+                for start, name, department in sorted(opening)[:3]
+            )
+            return (
+                f"The earliest openings I can see for {day:%A, %d %B} are {examples}."
+            )
+    return "I don't see any openings in the next eight days. I can take a message for staff."
+
+
+def show_options(s, later=False):
+    """Keep the order callers heard and the clinician behind each opening."""
+    schedules = s["schedules"]
+    shown = s.get("shown", []) if later else []
+    options = []
+    for doc in schedules:
+        times = [v for v in doc["times"] if [doc["id"], v] not in shown]
+        if times:
+            options.append((times[0], doc))
+    if not options:
+        return None
+    # For equal start times put the clinician with more free slots first.
+    options.sort(key=lambda x: (x[0], -len(x[1]["times"])))
+    first, lead = options[0]
+    day = datetime.fromisoformat(first)
+    s.update(doctor=lead["id"], doctor_name=lead["name"])
+    if len(options) == 1:
+        choices = [(t, lead) for t in lead["times"] if [lead["id"], t] not in shown][:3]
+        times = ", ".join(
+            datetime.fromisoformat(t).strftime("%I:%M %p") for t, _ in choices
+        )
+        summary = f"Dr {lead['name']} in {lead['specialty']} has openings on {day:%A, %d %B} at {times}."
+    else:
+        choices = options[:2]
+        labels = " or ".join(
+            f"Dr {d['name']} at {datetime.fromisoformat(t):%I:%M %p}"
+            for t, d in choices
+        )
+        summary = f"{day:%A, %d %B} openings in {lead['specialty']}. {labels}."
+    s["choices"] = [t for t, _ in choices]
+    s["choice_doctors"] = [d["id"] for _, d in choices]
+    s["shown"] = shown + [[d["id"], t] for t, d in choices]
+    s["slot_summary"] = summary
+    s.pop("slot_misses", None)
+    return summary
+
+
+def pick_slot(s, text):
+    """Resolve a spoken option first, then other actual times for the requested doctor."""
+    if not s.get("schedules"):
+        return spoken_choice(text, s["choices"])
+    if re.search(
+        r"\b(?:not|don't|instead of|before|after|except|none|neither)\b", text
+    ):
+        return None
+    docs = s["schedules"]
+    words = set(re.findall("[a-z]+", text))
+    named = [d for d in docs if words.intersection(d["name"].lower().split())]
+    if len(named) > 1 or (not named and words.intersection({"dr", "doctor"})):
+        return None
+    if named:
+        docs = named
+    offered = list(zip(s["choices"], s["choice_doctors"], strict=True))
+    ordinal = re.search(r"\b(first|second|third)\b", text)
+    if ordinal:
+        index = ("first", "second", "third").index(ordinal[1])
+        if index >= len(offered):
+            return None
+        offered = [offered[index]]
+    if "noon" in words:
+        text = re.sub(r"\bnoon\b", "12 pm", text)
+    clock = TIME.search(re.sub(r"\b(first|second|third) one\b", "", text))
+    if clock:
+        if ordinal:
+            # Ordinals refer to the spoken list, never a doctor's entire day.
+            if spoken_choice(text, s["choices"]) != offered[0][0]:
+                return None
+        else:
+            possible = {d["id"]: spoken_choice(text, d["times"]) for d in docs}
+            matched = [(t, i) for t, i in offered if possible.get(i) == t]
+            offered = matched or [(t, i) for i, t in possible.items() if t]
+    elif not ordinal and not named:
+        return None
+    selected = [(t, d) for t, i in offered for d in docs if i == d["id"]]
+    if len(selected) > 1 and len({t for t, _ in selected}) == 1:
+        # Keep the exact time the caller requested for the next ordinal or name.
+        s["choices"] = [t for t, _ in selected]
+        s["choice_doctors"] = [d["id"] for _, d in selected]
+        names = " or ".join("Dr " + d["name"] for _, d in selected)
+        dt = datetime.fromisoformat(selected[0][0])
+        s["slot_summary"] = f"{dt:%A at %I:%M %p} works with {names}. Which one?"
+        s["clarify_doctor"] = True
+    if len(selected) != 1:
+        return None
+    start, doctor = selected[0]
+    s.update(doctor=doctor["id"], doctor_name=doctor["name"])
+    return start
+
+
 def offer(db, call, day, *, flexible=False):
     s = call["state"]
     ids = s.get("candidates") or [s["doctor"]]
     docs = [d for d in active_doctors(db) if d["id"] in ids]
+    s.pop("slot_misses", None)
+    for key in ("schedules", "slot_summary", "choice_doctors", "shown"):
+        s.pop(key, None)
     s.update(step="date", choices=[])
     if not docs:
         return "There is no active clinician for that request. Say staff assistance or start over."
@@ -116,25 +247,24 @@ def offer(db, call, day, *, flexible=False):
             if times:
                 matches.append((times[0], d, times))
         if matches:
-            _, doc, options = min(matches, key=lambda x: x[0])
+            matches.sort(key=lambda item: item[0])
+            if docs[0]["specialty"].lower() != "general medicine":
+                matches = matches[:1]
             s.update(
                 step="slot",
-                doctor=doc["id"],
-                doctor_name=doc["name"],
                 day=target.isoformat(),
-                choices=[x.isoformat() for x in options],
+                schedules=[
+                    {
+                        "id": d["id"],
+                        "name": d["name"],
+                        "specialty": d["specialty"],
+                        "times": [t.isoformat() for t in times],
+                    }
+                    for _, d, times in matches
+                ],
             )
-            prefix = (
-                "That date is unavailable at the requested time. "
-                if offset and day
-                else ""
-            )
-            choices = ", ".join(x.strftime("%I:%M %p") for x in options[:3])
-            return prompt(
-                call,
-                "slot",
-                f"{prefix}Dr {doc['name']} in {doc['specialty']} has openings on {target:%A, %d %B} at {choices}.",
-            )
+            prefix = "That date is unavailable. " if offset and day else ""
+            return prompt(call, "slot", prefix + show_options(s))
     s.pop("minute", None)
     s.pop("period", None)
     s.pop("day", None)
@@ -170,6 +300,8 @@ def choose_doctor(db, call, doctors, day, text):
         if not doctors:
             return "Please ask for staff assistance so the clinic can help with this request."
     s.update(candidates=[d["id"] for d in doctors], step="date")
+    if reason := visit_reason(text):
+        s["visit_reason"] = reason
     if len(doctors) == 1:
         s.update(doctor=doctors[0]["id"], doctor_name=doctors[0]["name"])
     return offer(db, call, day, flexible=s.pop("flexible", False))

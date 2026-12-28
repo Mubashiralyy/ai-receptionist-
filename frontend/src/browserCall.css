@@ -3,6 +3,25 @@
   gap: 14px;
   min-width: 0;
 }
+.browser-call .bc-interrupt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.browser-call .bc-interrupt input {
+  accent-color: #08765b;
+  width: 17px;
+  height: 17px;
+  margin: 0;
+}
+.browser-call .bc-interrupt small {
+  display: block;
+  font-weight: 400;
+  color: #4b6371;
+}
 .browser-call .bc-note {
   font-size: 14px;
   line-height: 1.55;
@@ -74,4 +93,21 @@
     flex: auto;
     justify-content: center;
   }
+}
+.bc-clock {
+  font-variant-numeric: tabular-nums;
+  margin-left: auto;
+}
+.bc-controls select {
+  width: auto;
+  max-width: 100%;
+  font-size: 14px;
+  padding: 8px;
+  border: 1px solid #cedddc;
+  border-radius: 10px;
+  background: white;
+  color: #275950;
+}
+.bc-controls {
+  flex-wrap: wrap;
 }

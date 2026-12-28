@@ -142,11 +142,10 @@ def test_fee_interruption_and_provider_timeout_during_booking(voice, provider):
     assert (
         "1800" in fee["reply"] and "time" in fee["reply"] and fee["source"] == "Local"
     )
-    assert "full name" in voice("first")["reply"]
+    assert "patient's name" in voice("first")["reply"]
     voice("Rana Example")
-    assert "I heard" in voice("03001238456")["reply"]
-    voice("yes")
-    recap = voice("5 January 1999")
+    voice("03001238456")
+    recap = voice("twenty seven")
     assert "Please confirm" in recap["reply"]
     with Session() as db:
         assert not one(
@@ -154,7 +153,8 @@ def test_fee_interruption_and_provider_timeout_during_booking(voice, provider):
         )
     assert "confirm" in voice("maybe")["reply"]
     done = voice("yes")
-    assert done["done"] and done["outcome"] == "Booked" and done["source"] == "Local"
+    assert not done["done"] and "Booked." in done["reply"] and done["source"] == "Local"
+    assert voice("end call")["outcome"] == "Booked"
     with Session() as db:
         assert (
             one(
@@ -189,7 +189,6 @@ def test_cancel_requires_identity_and_confirmation(voice, provider):
     assert "reference" in voice("Please cancel my appointment")["reply"]
     voice(str(ref))
     voice(patient["phone"])
-    voice("yes")
     assert "confirm" in voice(str(patient["dob"]))["reply"]
     assert voice("no")["done"] is False
     with Session() as db:
@@ -200,7 +199,6 @@ def test_cancel_requires_identity_and_confirmation(voice, provider):
     voice("Cancel my appointment")
     voice(str(ref))
     voice(patient["phone"])
-    voice("yes")
     voice(str(patient["dob"]))
     assert voice("yes")["outcome"] == "Cancelled"
     assert not sent

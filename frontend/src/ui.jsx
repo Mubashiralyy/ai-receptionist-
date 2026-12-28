@@ -35,7 +35,10 @@ export async function api(
   if (!response.ok) {
     if (response.status === 401 && path !== "login" && path !== "me")
       window.dispatchEvent(new Event("expired"));
-    throw new Error(result.detail || "Unable to complete request.");
+    throw Object.assign(
+      new Error(result.detail || "Unable to complete request."),
+      { status: response.status },
+    );
   }
   return result;
 }

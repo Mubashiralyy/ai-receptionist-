@@ -6,28 +6,55 @@ MediCare combines a clinic home page, staff workspace, PostgreSQL scheduling, in
 
 ![Clinic overview with fictional records](docs/screenshots/dashboard.png)
 
-## Start on this laptop
+## Run the project (copy-paste)
 
-Run PowerShell in the repository root. PostgreSQL, both virtual environments, migration, local configuration, synthetic records and the trained model were prepared during development. Do not rerun provisioning on this installation.
+Open the project folder in VS Code, then open **three separate terminals**
+(Terminal menu -> New Terminal, three times). Paste one block in each
+terminal and press Enter. Keep all three terminals open while using the
+project. Stop any of them with Ctrl+C.
 
-1. Double-click **Create clinic admin.cmd** to create the first administrator or use the PowerShell command below. Choose a private username and password at the local prompt. Typing the password does not show characters.
+**Terminal 1 - backend (start this first):**
 
-   ```powershell
-   .\.venv\Scripts\python.exe -m backend.scripts.admin
-   ```
-2. When the servers are stopped, start them in separate terminals.
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+```
 
-   ```powershell
-   .\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
-   ```
+**Terminal 2 - frontend (website):**
 
-   ```powershell
-   Set-Location frontend
-   npm.cmd run dev
-   ```
+```powershell
+Set-Location frontend
+npm.cmd run dev
+```
 
-3. Open [the clinic](http://127.0.0.1:5173/) or [staff sign-in](http://127.0.0.1:5173/login). [API health](http://127.0.0.1:8000/api/health) should report ready. Sign in with the clinic account, separate from PostgreSQL. Stop each foreground process with Ctrl+C. The avatar menu changes passwords or signs out all sessions for the account.
-4. To use an existing free telephone number, follow [the voice guide](docs/TELEPHONY.md). Check [costs and limits](docs/PROVIDER_COSTS.md) before connecting. Public calling requires a running local worker and API.
+Then open http://127.0.0.1:5173/ in the browser
+(staff sign-in: http://127.0.0.1:5173/login).
+API health check: http://127.0.0.1:8000/api/health should report ready.
+
+**Terminal 3 - voice worker (only for phone calls):**
+
+```powershell
+.\.venv-voice\Scripts\python.exe -m voice_agent.worker start
+```
+
+Wait until the worker shows it is registered, then call the clinic number.
+Do not start a second worker while one is already running.
+
+Notes:
+
+- PostgreSQL must be running, and the laptop must stay awake with internet
+  access for phone calls.
+- First time only: create the clinic admin by double-clicking
+  **Create clinic admin.cmd** (or run
+  `.\.venv\Scripts\python.exe -m backend.scripts.admin`).
+  PostgreSQL, both virtual environments, migration, local configuration,
+  synthetic records and the trained model were prepared during development.
+  Do not rerun provisioning on this installation.
+- Optional: to let an LLM help only when the local intent model is unsure
+  what the caller wants, add `GROQ_INTENT_FALLBACK=true` to `backend/.env`
+  and restart Terminal 1. It is off by default and never receives phone
+  numbers or other digits.
+- Telephone setup details: [voice guide](docs/TELEPHONY.md). Check
+  [costs and limits](docs/PROVIDER_COSTS.md) before connecting a number.
 
 ## Clinic home page
 
@@ -45,7 +72,7 @@ A visitor's browser receives an HTTP-only cookie scoped to the individual call. 
 
 For telephone calls, LiveKit carries the audio. Deepgram Voice Agent transcribes speech and uses the conversational context to answer greetings, connection checks and routine questions. The local intent model and FastAPI control appointment actions. For verified facts, safety guidance and appointment changes, the worker checks the spoken wording against the clinic response. Saying “Can you hear me?” or “Please repeat that” preserves the pending task. Deepgram processes caller audio and clinic replies, so use fictional information only. Keep the existing `medicare` dispatch and use **Set up Deepgram.cmd** to save or replace a private key on this PC. Check [free allowances](docs/PROVIDER_COSTS.md) before a call.
 
-Browser calls keep their own speech recognition and playback. Optional Groq wording for browser calls and the older phone mode is controlled by `GROQ_REPLIES`. Deepgram calls skip this wording step. Separately, `GROQ_INTENT_FALLBACK=true` (off by default) lets Groq label one unclear request when the local classifier is low-confidence or near-tied, instead of asking the caller to repeat themselves. Only that single utterance is sent, and only when it contains no digits or personal details; the reply must be one of the classifier's 14 labels, rule vetoes still apply, and FastAPI alone authorizes booking changes. Mobile numbers are captured digit by digit, may arrive across several turns, and are read back in chunks for correction before the birth-date question. The **Voice console** and **Call history** show predictions for new requests. The workflow handles structured replies such as phone digits. See [telephone configuration](docs/TELEPHONY.md).
+Browser calls keep their own speech recognition and playback. Optional Groq wording for browser calls and the older phone mode is controlled by `GROQ_REPLIES`. Deepgram calls skip this wording step. Separately, `GROQ_INTENT_FALLBACK=true` (off by default) lets Groq label one unclear request when the local classifier is low-confidence or near-tied, instead of asking the caller to repeat themselves. Only that single utterance is sent, and only when it contains no digits or personal details; the reply must be one of the classifier's 14 labels, rule vetoes still apply, and FastAPI alone authorizes booking changes. Mobile numbers are captured digit by digit, may arrive across several turns, and a missing opening 03 can be supplied on the next turn without starting over. The **Voice console** and **Call history** show predictions for new requests. The workflow handles structured replies such as phone digits. See [telephone configuration](docs/TELEPHONY.md).
 
 ## Staff workflows
 

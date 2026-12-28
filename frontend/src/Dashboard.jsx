@@ -1,3 +1,4 @@
+import { Performance } from "./Reports";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -42,7 +43,7 @@ const colors = ["#0ca58c", "#5183e5", "#8ba6d4", "#f4b35d", "#ea7781"];
 export default function Dashboard() {
   const { visits, patients, doctors, specs, open, admin, doctor, user } =
     useApp();
-  const calls = useData("calls", !doctor),
+  const calls = useData("calls?summary=true", !doctor),
     lab = useData("lab", !doctor),
     audit = useData("audit", admin);
   const [days, range] = useState(7);
@@ -85,7 +86,7 @@ export default function Dashboard() {
       "AI calls",
       calls.data ? history.length : "—",
       PhoneCall,
-      history.filter((c) => c.outcome === "Booked").length + " booked via AI",
+      history.reduce((sum, c) => sum + c.bookings, 0) + " booked via AI",
     ],
   ];
   const chart = Array.from({ length: days }, (_, i) => {
@@ -186,6 +187,7 @@ export default function Dashboard() {
           </article>
         ))}
       </div>
+      {!doctor && <Performance days={days} />}
       <div className="dash">
         <article className="panel">
           <div className="panelHead">
