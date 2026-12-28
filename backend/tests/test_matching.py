@@ -73,7 +73,8 @@ def test_guest_browser_cookie_and_booking(client):
         assert "Dentistry" in say("tooth pain, Monday morning")
         assert "full name" in say("first")
         say("Amin Example")
-        say("03001237478")
+        assert "I heard" in say("03001237478")
+        say("yes")
         assert "Please confirm" in say("5 January 1999")
         with Session() as db:
             assert not one(

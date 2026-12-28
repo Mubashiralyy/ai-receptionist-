@@ -1,8 +1,16 @@
-"""Route new requests with the local classifier. Rules can veto unsafe actions."""
+"""Route new requests with the local classifier. Rules can veto unsafe actions.
+
+When the local model is unsure, an optional LLM second opinion may resolve
+the label (see intent_fallback.py). It is off by default, only ever returns
+one of the classifier's labels, and the rule vetoes below still apply to
+whatever it suggests. Clear, high-confidence turns never leave the machine.
+"""
 
 import re
 
 from ml.inference import predict
+
+from .intent_fallback import llm_intent
 
 OPERATIONS = {
     "book_appointment": "book",
@@ -46,6 +54,36 @@ def social_topic(text):
     )
 
 
+def _second_opinion(call, text, actions, ml_intent):
+    """Ask the optional LLM fallback; return a label the rules accept, or None."""
+    label = llm_intent(text)
+    call["prediction"]["fallback"] = label or "unavailable"
+    if not label or label in {"greeting", "other"}:
+        return None
+    if label in OPERATIONS:
+        operation = OPERATIONS[label]
+        # Never let the fallback perform the one action the caller negated,
+        # or an action whose words are absent while another action was said.
+        if NEGATED.search(text) and actions == {operation}:
+            return None
+        if actions and operation not in actions:
+            return None
+        # Switching to cancel/reschedule on a weak ML guess needs the caller
+        # to have actually said an action word, or both models to agree.
+        if (
+            operation != "book"
+            and not actions
+            and label != ml_intent
+        ):
+            return None
+    elif actions:
+        # The caller clearly asked for an action; an information label
+        # would silently drop that request.
+        return None
+    call["prediction"]["source"] = "ml+llm"
+    return label
+
+
 def classify(call, text):
     result = predict(text)
     call["prediction"] = {
@@ -59,19 +97,24 @@ def classify(call, text):
     if topic := social_topic(text):
         return topic
     actions = {a for a, pattern in ACTION_WORDS.items() if re.search(pattern, text)}
+    unclear = None
     if actions and (len(actions) > 1 or NEGATED.search(text)):
-        return "clarify_action"
-    if result["low"]:
-        return "clarify_action" if actions else "clarify"
-    if intent in OPERATIONS:
+        unclear = "clarify_action"
+    elif result["low"]:
+        unclear = "clarify_action" if actions else "clarify"
+    elif intent in OPERATIONS:
         # Near-tied actions need an explicit choice, even when one clears the threshold.
         if (
             result.get("margin", 1.0) < 0.12
             and result.get("alternatives", [{}])[0].get("intent") in OPERATIONS
         ):
-            return "clarify_action"
-        if (actions and OPERATIONS[intent] not in actions) or NEGATED.search(text):
-            return "clarify_action"
-        if intent != "book_appointment" and not actions and result["confidence"] < 0.75:
-            return "clarify_action"
+            unclear = "clarify_action"
+        elif (actions and OPERATIONS[intent] not in actions) or NEGATED.search(text):
+            unclear = "clarify_action"
+        elif intent != "book_appointment" and not actions and result["confidence"] < 0.75:
+            unclear = "clarify_action"
+    if unclear:
+        # One optional second opinion before asking the caller to repeat
+        # themselves. With the fallback off this is the old behaviour.
+        return _second_opinion(call, text, actions, intent) or unclear
     return intent

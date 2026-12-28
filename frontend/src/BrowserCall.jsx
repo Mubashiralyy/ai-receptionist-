@@ -321,6 +321,13 @@ export default function BrowserCall({
           </div>
         )}
         {error && <p role="alert">{error}</p>}
+        {phase === "ended" && (
+          <p className="bc-note">
+            Call ended. If an appointment was booked, keep the reference from
+            the last reply; quote it to change or cancel. Start a new call
+            for anything else.
+          </p>
+        )}
         {!Recognition && (
           <p className="bc-note">
             Voice recognition is unavailable here. You can type during the call.

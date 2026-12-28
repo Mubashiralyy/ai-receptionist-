@@ -144,7 +144,8 @@ def test_fee_interruption_and_provider_timeout_during_booking(voice, provider):
     )
     assert "full name" in voice("first")["reply"]
     voice("Rana Example")
-    voice("03001238456")
+    assert "I heard" in voice("03001238456")["reply"]
+    voice("yes")
     recap = voice("5 January 1999")
     assert "Please confirm" in recap["reply"]
     with Session() as db:
@@ -188,6 +189,7 @@ def test_cancel_requires_identity_and_confirmation(voice, provider):
     assert "reference" in voice("Please cancel my appointment")["reply"]
     voice(str(ref))
     voice(patient["phone"])
+    voice("yes")
     assert "confirm" in voice(str(patient["dob"]))["reply"]
     assert voice("no")["done"] is False
     with Session() as db:
@@ -198,6 +200,7 @@ def test_cancel_requires_identity_and_confirmation(voice, provider):
     voice("Cancel my appointment")
     voice(str(ref))
     voice(patient["phone"])
+    voice("yes")
     voice(str(patient["dob"]))
     assert voice("yes")["outcome"] == "Cancelled"
     assert not sent

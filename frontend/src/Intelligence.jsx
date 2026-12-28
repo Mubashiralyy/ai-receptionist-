@@ -184,8 +184,9 @@ export function Console() {
           <h2>Call privacy</h2>
           <p>
             Keep the reason brief. Give only the details needed for scheduling.
-            The clinic saves transcripts. Groq receives fixed wording prompts
-            without your transcript.
+            The clinic saves transcripts. Optional Groq wording uses fixed
+            prompts; if the intent fallback is enabled, one unclear request
+            (without digits or personal details) may be sent for labelling.
           </p>
           <p className="notice">
             For scheduling and clinic information only. For emergencies contact
@@ -435,93 +436,20 @@ export function Lab() {
                   <article className="panel pad">
                     <h2>Model {m.version}</h2>
                     <p>
-                      {m.splits.train.toLocaleString("en-US")} training ·{" "}
-                      {m.splits.validation} validation · {m.splits.test}{" "}
-                      {m.comparison ? "fresh test" : "test"}
-                      {m.splits.historical_test &&
-                        " · " + m.splits.historical_test + " original test"}
-                    </p>
-                    <p>
-                      Majority baseline · {percent(m.baseline.accuracy)}{" "}
-                      accuracy
-                    </p>
-                    <p>
-                      Weighted F1 ·{" "}
-                      {percent(m.report["weighted avg"]["f1-score"])}
-                    </p>
-                    <p>
-                      {m.low_confidence} test requests below{" "}
-                      {percent(m.threshold)} confidence.
+                      Synthetic English and Roman Urdu data. Accuracy and F1
+                      above are from the held-out test set, not live calls.
                     </p>
                     <p className="notice">
-                      <AlertTriangle /> The model missed {m.results.test.missed}{" "}
-                      of {m.results.test.emergencies} emergencies in the current
-                      test
-                      {m.results.historical_test &&
-                        " and " +
-                          m.results.historical_test.missed +
-                          " of " +
-                          m.results.historical_test.emergencies +
-                          " in the original test"}
-                      . The receptionist checks separate safety rules first.
+                      <AlertTriangle /> Emergency recall is not perfect, so
+                      separate safety rules always run before routing.
                     </p>
                   </article>
                 </div>
-                {m.comparison && (
-                  <article className="panel pad">
-                    <h2>How much did more data help?</h2>
-                    <p>
-                      The original dataset contained{" "}
-                      {m.original_size.toLocaleString("en-US")} examples.
-                      Training grew from{" "}
-                      {m.original_train.toLocaleString("en-US")} to{" "}
-                      {m.splits.train.toLocaleString("en-US")} labeled requests.
-                      All models were evaluated on the same {m.splits.test}{" "}
-                      fresh, synthetic text examples.
-                    </p>
-                    <div className="list">
-                      {[
-                        ["Original classifier", "v1"],
-                        [
-                          "More data, original settings",
-                          "more_data_same_settings",
-                        ],
-                        ["More data, tuned settings", "v2"],
-                      ].map(([name, key]) => {
-                        const score = m.comparison[key].fresh;
-                        return (
-                          <div key={key}>
-                            <span>{name}</span>
-                            <strong>
-                              {score.correct} / {score.n} ·{" "}
-                              {percent(score.accuracy)}
-                            </strong>
-                          </div>
-                        );
-                      })}
-                    </div>
-                    <p>
-                      New model by language · English{" "}
-                      {percent(m.comparison.v2.English.accuracy)} (n ={" "}
-                      {m.comparison.v2.English.n}){" · "}Roman Urdu or mixed{" "}
-                      {percent(m.comparison.v2["Roman Urdu or mixed"].accuracy)}{" "}
-                      (n = {m.comparison.v2["Roman Urdu or mixed"].n})
-                    </p>
-                    <p>
-                      On the separate original test of{" "}
-                      {m.splits.historical_test} requests, accuracy changed from{" "}
-                      {percent(m.comparison.v1.historical.accuracy)} to{" "}
-                      {percent(m.comparison.v2.historical.accuracy)}. These
-                      results measure written intent recognition only.
-                    </p>
-                  </article>
-                )}
                 <h2 className="sectionTitle">Prediction history</h2>
                 <p className="mb-3">
-                  Active model · {m.usage.predictions.toLocaleString("en-US")}{" "}
-                  staff predictions · {m.usage.reviewed.toLocaleString("en-US")}{" "}
-                  reviewed. Reviews stay separate from training and test scores.
-                  Showing the latest {m.history.length} across versions.
+                  {m.usage.predictions.toLocaleString("en-US")} predictions ·{" "}
+                  {m.usage.reviewed.toLocaleString("en-US")} reviewed. Latest{" "}
+                  {m.history.length} shown.
                 </p>
                 <Table
                   data={m.history}
@@ -597,60 +525,6 @@ export function Lab() {
                     ],
                   ]}
                 />
-                <article className="panel pad mt-5">
-                  <h2>Confusion matrix</h2>
-                  <p>
-                    Rows show true labels. Numbered columns show predictions.
-                    Precision, recall and F1 are measured on the held-out test
-                    set.
-                  </p>
-                  <div className="scroll">
-                    <table className="matrix">
-                      <thead>
-                        <tr>
-                          <th>Class</th>
-                          <th>Dataset</th>
-                          <th>Precision</th>
-                          <th>Recall</th>
-                          <th>F1</th>
-                          {m.labels.map((l, i) => (
-                            <th key={l} title={l}>
-                              {i + 1}
-                            </th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {m.labels.map((l, i) => (
-                          <tr key={l}>
-                            <td>
-                              {i + 1}. {label(l)}
-                            </td>
-                            <td>{m.distribution[l]}</td>
-                            {["precision", "recall", "f1-score"].map((k) => (
-                              <td key={k}>{percent(m.report[l][k])}</td>
-                            ))}
-                            {m.confusion[i].map((v, j) => (
-                              <td
-                                key={j}
-                                title={label(l) + " → " + label(m.labels[j])}
-                                style={{
-                                  background:
-                                    "rgba(13,154,140," +
-                                    (v * 0.54) /
-                                      Math.max(m.report[l].support, 1) +
-                                    ")",
-                                }}
-                              >
-                                {v}
-                              </td>
-                            ))}
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </article>
               </>
             )}
           </Load>

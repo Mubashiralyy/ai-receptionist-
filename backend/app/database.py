@@ -25,6 +25,8 @@ class Settings(BaseSettings):
     cookie_secure: bool = False
     groq_api_key: str = Field(default="", repr=False)
     groq_replies: bool = False
+    # Optional LLM second opinion for unclear intent only; see intent_fallback.py.
+    groq_intent_fallback: bool = False
     groq_model: str = "openai/gpt-oss-20b"
 
 
@@ -32,8 +34,9 @@ settings = Settings()
 if os.getenv("CLINIC_TEST") == "1":
     # Test sessions always run offline, even if a shell has provider credentials.
     settings.groq_replies = False
+    settings.groq_intent_fallback = False
     settings.groq_api_key = ""
-elif settings.groq_replies and not settings.groq_api_key:
+elif (settings.groq_replies or settings.groq_intent_fallback) and not settings.groq_api_key:
     settings.groq_api_key = (
         dotenv_values(ROOT / "voice_agent/.env", interpolate=False).get("GROQ_API_KEY")
         or ""

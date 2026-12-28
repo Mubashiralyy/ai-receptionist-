@@ -43,15 +43,91 @@ DIGITS = dict(
             "nine",
         ],
         "0123456789",
-    )
+    ),
+    # Callers often say the number in Roman Urdu, or "oh" for zero.
+    oh="0",
+    sifar="0",
+    ek="1",
+    do="2",
+    teen="3",
+    chaar="4",
+    char="4",
+    paanch="5",
+    panch="5",
+    chhe="6",
+    chay="6",
+    saat="7",
+    aath="8",
+    nau="9",
 )
 
 
+TENS = {
+    "twenty": "2",
+    "thirty": "3",
+    "forty": "4",
+    "fifty": "5",
+    "sixty": "6",
+    "seventy": "7",
+    "eighty": "8",
+    "ninety": "9",
+}
+
+
 def digits(text):
+    # Numbers are often said in pairs: "zero three forty five", "ninety two".
+    text = re.sub(
+        r"\b(" + "|".join(TENS) + r")(?:\s+(" + "|".join(DIGITS) + r"))?\b",
+        lambda m: TENS[m[1]] + (DIGITS[m[2]] if m[2] else "0"),
+        text,
+    )
+    # "double three" and "triple seven" are common ways to say a number.
+    text = re.sub(
+        r"\b(double|triple)\s+(\w+)\b",
+        lambda m: " ".join(
+            [m[2]] * (2 if m[1] == "double" else 3)
+        )
+        if m[2] in DIGITS or m[2].isdigit()
+        else m[0],
+        text,
+    )
     return re.sub(
         r"\D",
         "",
         re.sub(r"\b(" + "|".join(DIGITS) + r")\b", lambda m: DIGITS[m[0]], text),
+    )
+
+
+def spoken_number(value):
+    """Read a stored +92 number back in local 03xx xxx xxxx chunks."""
+    local = "0" + value[3:]
+    return ", ".join(
+        " ".join(group) for group in (local[:4], local[4:7], local[7:])
+    )
+
+
+def phone_readback(s, inferred=False):
+    s["step"] = "phone_confirm"
+    if inferred:
+        # The leading zero three may have been clipped while the prompt
+        # was still playing. Never save an inferred number unconfirmed.
+        return (
+            "I may have missed the start. Is your number "
+            + spoken_number(s["phone"])
+            + "? Say yes, or say the full number again."
+        )
+    return (
+        "I heard "
+        + spoken_number(s["phone"])
+        + ". Is that correct? Say yes, or say the full number again."
+    )
+
+
+def start_correction(text):
+    """'shuru mein zero three hai' patches the start; it is not a new number."""
+    return bool(
+        re.search(r"\b(?:shuru|pehle|start|beginning|first)\b", text)
+        and ("zero three" in text or digits(text) in {"03", "0", "3"})
     )
 
 
@@ -93,7 +169,9 @@ def parse_day(text, birth=False):
 def recap(s):
     s["step"] = "confirm"
     start = datetime.fromisoformat(s["starts"])
-    return f"Please confirm. {s['action'].capitalize()} the appointment for {s['name']} with Dr {s['doctor_name']} on {start:%d %B %Y at %I:%M %p}, Pakistan time. Say yes to confirm or no to stop."
+    ending = s.get("phone", "")[-4:]
+    mobile = f", mobile ending {ending}" if ending else ""
+    return f"Please confirm. {s['action'].capitalize()} the appointment for {s['name']}{mobile} with Dr {s['doctor_name']} on {start:%d %B %Y at %I:%M %p}, Pakistan time. Say yes to confirm or no to stop."
 
 
 def verify_visit(db, call):
@@ -108,8 +186,17 @@ def verify_visit(db, call):
         dob=s["dob"],
     )
     if not a:
-        s.clear()
-        return "I couldn't verify that request. No changes made. Please ask for staff assistance."
+        s["verify_tries"] = s.get("verify_tries", 0) + 1
+        if s["verify_tries"] >= 2:
+            s.clear()
+            return "I couldn't verify that request. No changes made. Please ask for staff assistance."
+        s["step"] = "phone"
+        s.pop("phone", None)
+        s.pop("dob", None)
+        return (
+            "I couldn't verify that. No changes made. Please give the "
+            "registered mobile number again, one digit at a time."
+        )
     s.update(
         patient=a["patient_id"],
         doctor=a["doctor_id"],
@@ -166,7 +253,16 @@ def commit_request(db, s, call):
         s["action"]
     ]
     call["outcome"] = word
-    return f"{word}. Your appointment reference is {a['id']}. Thank you for calling MediCare."
+    if s["action"] == "cancel":
+        return (
+            f"{word}. Your appointment reference is {a['id']}. "
+            "No further action is needed. Thank you for calling MediCare. Goodbye."
+        )
+    return (
+        f"{word}. Your appointment reference is {a['id']}. Please keep it. "
+        "To change or cancel, call us and quote this reference. "
+        "Thank you for calling MediCare. Goodbye."
+    )
 
 
 def urgent(call):
@@ -207,7 +303,8 @@ INTERRUPTION = re.compile(
 PERSONAL = {
     "ref": "Please give your booking reference.",
     "name": "Please say the patient's full name.",
-    "phone": "Please give the patient's mobile number.",
+    "phone": "Please give the patient's mobile number, one digit at a time.",
+    "phone_confirm": "Please say yes if the number is correct, or say the full number again.",
     "dob": "Please give the patient's date of birth, including the year.",
     "confirm": "Please say yes to confirm the details I read back, or no to stop.",
 }
@@ -311,7 +408,7 @@ def respond(db, call, raw):
         if text in ("no", "nope", "not yet"):
             call["intent"] = "audio_issue"
             return "Sorry the sound is unclear. You can also use the clinic's browser chat."
-    if text in (
+    if step != "phone_confirm" and text in (
         "no",
         "no thanks",
         "stop",
@@ -396,6 +493,12 @@ def respond(db, call, raw):
     call["intent"] = intent
     if intent == "emergency":
         return urgent(call)
+    # Count consecutive unclear turns so the caller is offered concrete
+    # choices instead of hearing the same clarifying question in a loop.
+    if intent in {"clarify", "clarify_action", "other"} and not step:
+        s["unclear"] = s.get("unclear", 0) + 1
+    elif intent not in {"greeting", "wellbeing", "thanks"}:
+        s.pop("unclear", None)
     if step and intent == "clarify_action" and not QUESTION.search(text):
         s.clear()
         return prompt(
@@ -454,6 +557,13 @@ def respond(db, call, raw):
         "clarify",
         "clarify_action",
     ):
+        if s.get("unclear", 0) >= 2:
+            return (
+                "Sorry, I still didn't catch that. You can say: book an "
+                "appointment, cancel my appointment, or ask about fees or "
+                "timings. Or say speak to staff and I will save a message "
+                "for them."
+            )
         return prompt(call, intent)
     if intent in ("cancel_appointment", "reschedule_appointment"):
         day = parse_day(text) if intent == "reschedule_appointment" else None
@@ -633,14 +743,109 @@ def continue_step(db, call, text):
         if not 1 <= len(ref) <= 9:
             return "Please say the numeric booking reference."
         s.update(ref=int(ref), step="phone")
-        return "What is the registered mobile number?"
+        return "What is the registered mobile number, one digit at a time?"
     if step == "phone":
+        if start_correction(text):
+            base = s.get("phone_partial") or s.get("phone_heard", "")
+            base = re.sub(r"^(?:0092|92|03|0)", "", base)
+            if len(base) == 9:
+                try:
+                    s["phone"] = phone("03" + base)
+                except ValueError:
+                    pass
+                else:
+                    s.pop("phone_partial", None)
+                    s.pop("phone_heard", None)
+                    return phone_readback(s)
+            s["phone_partial"] = "03" + base
+            return (
+                "Thank you, zero three at the start. "
+                "Please say the remaining digits."
+            )
+        heard = s.get("phone_partial", "") + digits(text)
+        if re.fullmatch(r"3\d{9}", heard):
+            heard = "0" + heard
+        if re.fullmatch(r"[1-9]\d{8}", heard) and not s.get("phone_partial"):
+            # Nine digits with no leading zero three: the start was
+            # probably clipped. Confirm the candidate; do not reject it.
+            try:
+                s["phone"] = phone("03" + heard)
+            except ValueError:
+                pass
+            else:
+                s["phone_inferred"] = True
+                return phone_readback(s, inferred=True)
+        try:
+            s["phone"] = phone(heard)
+        except ValueError:
+            # A pause mid-number splits it across turns. Keep a plausible
+            # prefix and ask for the rest instead of starting again.
+            if re.fullmatch(r"(?:0|03\d{0,8}|92\d{0,9}|0092\d{0,9})", heard):
+                s["phone_partial"] = heard
+                return (
+                    f"I have {len(heard)} digits so far. "
+                    "Please continue with the remaining digits."
+                )
+            s.pop("phone_partial", None)
+            if len(heard) >= 7:
+                # Keep what was heard so a correction can patch it.
+                s["phone_heard"] = heard
+                return (
+                    f"Sorry, I heard {len(heard)} digits but not the full "
+                    "number. Please say it again slowly, one digit at a time."
+                )
+            return (
+                "Sorry, I didn't catch the number. Please say it slowly, "
+                "one digit at a time."
+            )
+        s.pop("phone_partial", None)
+        s.pop("phone_heard", None)
+        return phone_readback(s)
+    if step == "phone_confirm":
+        if start_correction(text):
+            s.pop("phone_inferred", None)
+            return phone_readback(s)
+        # "nahi, akhri digit 5 hai" fixes one digit without a restart.
+        fix = re.search(
+            r"\b(?:last|akhri|aakhri)\b[^0-9a-z]*"
+            r"(?:digit\s*(?:is|hai)?\s*)?(\d|"
+            + "|".join(DIGITS)
+            + r")\b",
+            text,
+        )
+        if fix and re.search(r"\b(?:nahi|no|wrong|ghalat|galat|last|akhri|aakhri)\b", text):
+            last = DIGITS.get(fix[1], fix[1])
+            s["phone"] = s["phone"][:-1] + last
+            return phone_readback(s)
+        if text in (
+            "yes",
+            "yes please",
+            "correct",
+            "that is correct",
+            "thats correct",
+            "haan",
+            "ji haan",
+            "theek hai",
+            "sahi hai",
+        ):
+            s.pop("phone_inferred", None)
+            s.pop("phone_heard", None)
+            s["step"] = "dob"
+            return PERSONAL["dob"]
         try:
             s["phone"] = phone(digits(text))
+            return phone_readback(s)
         except ValueError:
-            return "Please give a Pakistani mobile number starting with zero three or plus ninety two."
-        s["step"] = "dob"
-        return PERSONAL["dob"]
+            pass
+        if re.search(r"\b(?:no|nahi|wrong|ghalat|galat|not correct)\b", text):
+            s.pop("phone", None)
+            s.pop("phone_partial", None)
+            s["step"] = "phone"
+            return (
+                "Sorry about that. Please say the full mobile number "
+                "again, one digit at a time."
+            )
+        return PERSONAL["phone_confirm"]
     if step == "dob":
         dob = parse_day(text, True)
         if not dob or not date(1900, 1, 1) <= dob <= now().date():
