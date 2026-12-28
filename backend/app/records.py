@@ -13,7 +13,7 @@ from pydantic import (
     field_validator,
 )
 
-from .auth import DB, STAFF, USER
+from .auth import DB, STAFF, USER, hasher
 from .database import audit, now, one, rows
 
 router = APIRouter(prefix="/api")
@@ -143,6 +143,39 @@ def save(table: str, data: dict, rid: int | None = None, u=STAFF, db=DB):
         raise HTTPException(404)
     if table != "patients" and u["role"] != "Administrator":
         raise HTTPException(403)
+    login = {}
+    if table == "doctors" and not rid:
+        login = {
+            "username": (data.pop("login_username", "") or "").strip().lower(),
+            "password": data.pop("login_password", "") or "",
+        }
+        if bool(login["username"]) != bool(login["password"]):
+            raise HTTPException(
+                422,
+                "Give both a login username and password, or leave both "
+                "blank to create the profile only.",
+            )
+        if login["username"]:
+            if not re.fullmatch(r"[a-z0-9._-]{3,64}", login["username"]):
+                raise HTTPException(
+                    422,
+                    "Login username must be 3-64 letters, numbers, dots, "
+                    "dashes or underscores.",
+                )
+            if len(login["password"]) < 12:
+                raise HTTPException(
+                    422, "Login password must be at least 12 characters."
+                )
+            if one(
+                db,
+                "select id from users where username=:u",
+                u=login["username"],
+            ):
+                raise HTTPException(
+                    409,
+                    "That username is already taken. Choose a different "
+                    "username.",
+                )
     try:
         item = TYPES[table].model_validate(data).model_dump(mode="json")
     except ValidationError as e:
@@ -222,6 +255,17 @@ def save(table: str, data: dict, rid: int | None = None, u=STAFF, db=DB):
             + ") returning *"
         )
     result = one(db, sql, **item, rid=rid)
+    if login.get("username"):
+        one(
+            db,
+            "insert into users(username,password_hash,name,role,doctor_id) "
+            "values(:u,:p,:n,'Doctor',:d) returning id",
+            u=login["username"],
+            p=hasher.hash(login["password"]),
+            n=result["name"],
+            d=result["id"],
+        )
+        result = {**result, "login_username": login["username"]}
     audit(db, u["username"], f"{'Updated' if rid else 'Added'} {table} #{result['id']}")
     db.commit()
     return result
